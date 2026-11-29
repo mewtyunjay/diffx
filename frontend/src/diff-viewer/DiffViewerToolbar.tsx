@@ -181,7 +181,7 @@ export function DiffViewerToolbar({
     <div className="flex items-center justify-between gap-3 border-b border-border/60 bg-background/94 px-4 py-2 backdrop-blur">
       <div className="flex min-w-0 items-center gap-3">
         <div
-          className="surface-segmented flex items-center gap-0.5 p-0.5"
+          className="surface-field flex items-center gap-0.5 p-0.5"
           role="group"
           aria-label="View mode"
         >
@@ -219,7 +219,7 @@ export function DiffViewerToolbar({
               type="button"
               size="icon-sm"
               variant={renderMode === "preview" ? "secondary" : "ghost"}
-              className="surface-segmented p-0.5"
+              className="surface-field p-0.5"
               aria-label={previewLabel}
               aria-pressed={renderMode === "preview"}
               disabled={!canPreview}
@@ -241,7 +241,7 @@ export function DiffViewerToolbar({
                 type="button"
                 size="icon-sm"
                 variant={isExpanded ? "secondary" : "ghost"}
-                className="surface-segmented p-0.5"
+                className="surface-field p-0.5"
                 aria-label={expandLabel}
                 aria-pressed={isExpanded}
                 onClick={onToggleExpandAll}
@@ -320,7 +320,7 @@ export function DiffViewerToolbar({
                   className={cn(
                     "surface-field shrink-0 gap-1.5 px-2 shadow-none",
                     stageIsActive
-                      ? "border-[var(--toggle-staged-border)] bg-[var(--toggle-staged-bg)] text-[var(--toggle-staged-text)] hover:bg-[var(--toggle-staged-bg-hover)] hover:text-[var(--toggle-staged-text)]"
+                      ? "border-diff-add-border bg-diff-add-soft text-diff-add hover:bg-diff-add-soft-hover hover:text-diff-add"
                       : "text-muted-foreground hover:text-foreground",
                   )}
                   disabled={stageIsDisabled || isDiscardPending}

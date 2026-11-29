@@ -233,14 +233,14 @@ export function AISettingsModal({
               </p>
 
               {selectedProvider !== "" && !selectedProviderIsSelectable ? (
-                <p className="type-meta text-amber-300">
+                <p className="type-meta text-warning">
                   {agents.find((agent) => agent.id === selectedProvider)?.reason ??
                     "Selected provider is not currently selectable."}
                 </p>
               ) : null}
 
               {commitFeatureState && !commitFeatureState.providerValid ? (
-                <p className="type-meta text-amber-300">
+                <p className="type-meta text-warning">
                   {agents.find((agent) => agent.id === commitFeatureState.provider)?.reason ??
                     "Configured provider is currently invalid."}
                 </p>
@@ -258,10 +258,10 @@ export function AISettingsModal({
                   <p className="type-meta text-muted-foreground">{agent.label}</p>
                   <span
                     className={cn(
-                      "rounded-md px-2 py-0.5 text-[11px] font-medium",
+                      "rounded-md px-2 py-0.5 text-2xs font-medium",
                       agent.selectable
-                        ? "bg-emerald-500/15 text-emerald-300"
-                        : "bg-amber-500/15 text-amber-300",
+                        ? "bg-success-soft text-success"
+                        : "bg-warning-soft text-warning",
                     )}
                   >
                     {agent.selectable ? "Headless ready" : "Unavailable"}

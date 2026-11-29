@@ -109,9 +109,8 @@ export function CommitsPanel({
                     aria-current={isActive ? "true" : undefined}
                     aria-label={`${commit.subject || "No subject"}, ${commit.shortHash}${formattedDate ? `, ${formattedDate}` : ""}`}
                     className={cn(
-                      "flex h-11 w-full items-start gap-2 rounded-md px-1.5 py-1.5 text-left transition-colors hover:bg-[var(--surface-sidebar-hover)] focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 focus-visible:outline-none",
-                      isActive &&
-                        "bg-[var(--surface-selected)] text-sidebar-foreground hover:bg-[var(--surface-selected)]",
+                      "flex h-11 w-full items-start gap-2 rounded-md px-1.5 py-1.5 text-left transition-colors hover:bg-surface-sidebar-hover focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 focus-visible:outline-none",
+                      isActive && "bg-primary-soft text-sidebar-foreground hover:bg-primary-soft",
                     )}
                     data-active={isActive}
                     onClick={() => onSelectCommit(commit)}

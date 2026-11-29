@@ -55,7 +55,7 @@
   border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
   border-radius: 8px;
   background: color-mix(in oklab, var(--popover) 88%, transparent);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.22);
+  box-shadow: var(--shadow-floating);
   color: var(--foreground);
   font-family: var(--font-sans);
   font-size: 0.8125rem;

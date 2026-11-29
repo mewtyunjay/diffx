@@ -52,20 +52,20 @@ function statusLabel(pr: PullRequestListItemType) {
 }
 
 function statusClassName(pr: PullRequestListItemType) {
-  if (pr.state === "MERGED") return "border-violet-500/25 bg-violet-500/10 text-violet-300"
+  if (pr.state === "MERGED") return "border-merged-border bg-merged-soft text-merged"
   if (pr.state === "CLOSED")
     return "border-sidebar-border bg-sidebar-accent/45 text-sidebar-foreground/72"
   if (pr.isDraft) {
     return "border-sidebar-border bg-sidebar-accent/55 text-sidebar-foreground/62"
   }
   if (pr.reviewDecision === "APPROVED" || pr.checkConclusion === "success") {
-    return "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
+    return "border-success-border bg-success-soft text-success"
   }
   if (pr.reviewDecision === "CHANGES_REQUESTED" || pr.checkConclusion === "failure") {
-    return "border-rose-500/25 bg-rose-500/10 text-rose-300"
+    return "border-danger-border bg-danger-soft text-danger"
   }
   if (pr.reviewDecision === "REVIEW_REQUIRED" || pr.checkConclusion === "pending") {
-    return "border-amber-500/25 bg-amber-500/10 text-amber-300"
+    return "border-warning-border bg-warning-soft text-warning"
   }
 
   return "border-sidebar-border bg-sidebar-accent/45 text-sidebar-foreground/72"
@@ -90,9 +90,8 @@ export function PullRequestListItem({
       type="button"
       aria-current={isActive ? "true" : undefined}
       className={cn(
-        "flex w-full min-w-0 flex-col rounded-md px-1.5 py-2 text-left transition-colors hover:bg-[var(--surface-sidebar-hover)] focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 focus-visible:outline-none",
-        isActive &&
-          "bg-[var(--surface-selected)] text-sidebar-foreground hover:bg-[var(--surface-selected)]",
+        "flex w-full min-w-0 flex-col rounded-md px-1.5 py-2 text-left transition-colors hover:bg-surface-sidebar-hover focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 focus-visible:outline-none",
+        isActive && "bg-primary-soft text-sidebar-foreground hover:bg-primary-soft",
       )}
       onClick={() => onSelectPullRequest(pr)}
     >

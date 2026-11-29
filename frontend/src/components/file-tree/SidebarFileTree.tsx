@@ -81,7 +81,7 @@ export function SidebarFileTree<T>({
               size={density === "compact" ? "sm" : "default"}
               isActive={isSelected}
               onClick={() => (isFile ? onSelectFile(row.path, row.data) : onToggleFolder(row.path))}
-              className="justify-start gap-2 rounded-md font-normal text-sidebar-foreground/86 transition-colors hover:bg-[var(--surface-sidebar-hover)] data-active:bg-[var(--surface-selected)] data-active:!font-normal data-active:text-sidebar-foreground"
+              className="justify-start gap-2 rounded-md font-normal text-sidebar-foreground/86 transition-colors hover:bg-surface-sidebar-hover data-active:bg-primary-soft data-active:!font-normal data-active:text-sidebar-foreground"
               style={{
                 paddingLeft: `${2 + row.depth * indent}px`,
               }}

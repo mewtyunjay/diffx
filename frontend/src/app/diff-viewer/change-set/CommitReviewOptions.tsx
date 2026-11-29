@@ -38,7 +38,7 @@ export function CommitReviewOptions({
   return (
     <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
       <div
-        className="surface-segmented flex items-center gap-0.5 p-0.5"
+        className="surface-field flex items-center gap-0.5 p-0.5"
         role="group"
         aria-label="Commit diff layout"
       >
@@ -75,7 +75,7 @@ export function CommitReviewOptions({
             type="button"
             size="icon-sm"
             variant={isExpanded ? "secondary" : "ghost"}
-            className="surface-segmented p-0.5"
+            className="surface-field p-0.5"
             aria-label={expandLabel}
             aria-pressed={isExpanded}
             onClick={onToggleExpandAll}

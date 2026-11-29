@@ -38,6 +38,10 @@ Use the Go version in [go.mod](go.mod), Bun (v1.4.4+), and Git. Run commands fro
 - Use a worktree-local dependency directory before running `bun install` or `go generate ./frontend`, so installs do not mutate a shared symlinked `node_modules`.
 - Diffx reuses a reachable Vite server on port `5173`. Before checking a UI change or capturing screenshots, verify that Vite is serving the intended worktree. Changing the Go port leaves the Vite port at `5173`.
 
+## Design System
+
+Read [DESIGN.md](DESIGN.md) before any UI change. Use its role tokens and `components/ui/` primitives; never add raw colors, Tailwind palette classes, arbitrary values, or one-off font sizes. If a value is missing, add a role token in `frontend/src/index.css` and document it in DESIGN.md. `frontend/src/design-system.test.ts` enforces this in `bun test`.
+
 ## Coding Style & Naming Conventions
 Frontend code uses TypeScript, JSX, and Bun's native formatter/linter configured in `frontend/bunfig.toml` (2-space indentation, no semicolons, 100-char print width). Use PascalCase for React components (`SiteHeader.tsx`) and camelCase for helpers. Keep feature code near its UI entrypoint and prefer `@/` imports inside the frontend.
 

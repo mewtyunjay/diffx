@@ -136,7 +136,7 @@ function CopyableCommitShortHash({ fullHash, shortHash }: { fullHash: string; sh
       <TooltipTrigger asChild>
         <button
           type="button"
-          className="inline-flex h-6 translate-y-[-0.0625rem] items-center gap-1.5 rounded-sm border border-border/70 bg-muted/35 px-2 align-baseline type-mono-meta font-medium text-muted-foreground transition-colors hover:border-primary/35 hover:bg-[var(--accent-soft)] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          className="inline-flex h-6 translate-y-[-0.0625rem] items-center gap-1.5 rounded-sm border border-border/70 bg-muted/35 px-2 align-baseline type-mono-meta font-medium text-muted-foreground transition-colors hover:border-primary/35 hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
           aria-label={`Copy full commit hash ${fullHash}`}
           onClick={() => void copyFullCommitHash(fullHash, shortHash)}
         >
@@ -195,7 +195,7 @@ export function CommitDetailPane({
         <header className="border-b border-border/70 bg-background px-5 py-4">
           <div className="flex min-w-0 flex-wrap items-start justify-between gap-4">
             <div className="flex min-w-0 flex-1 items-center gap-3">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary/30 bg-[var(--accent-soft)] text-primary">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary/30 bg-primary-soft text-primary">
                 <GitCommitHorizontal className="size-4" />
               </div>
               <div className="min-w-0 flex-1">

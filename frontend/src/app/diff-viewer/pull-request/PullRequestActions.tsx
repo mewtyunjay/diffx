@@ -179,7 +179,7 @@ export function PullRequestActions({
           {detail.merge.allowedMethods.length > 1 ? (
             <div className="grid gap-1.5">
               <p className="type-section-label text-muted-foreground/70">Merge method</p>
-              <div className="surface-segmented flex flex-wrap items-center gap-0.5 p-0.5">
+              <div className="surface-field flex flex-wrap items-center gap-0.5 p-0.5">
                 {detail.merge.allowedMethods.map((method) => {
                   const isActive = method === selectedMergeMethod
 
@@ -200,7 +200,7 @@ export function PullRequestActions({
             </div>
           ) : null}
           {mergeDisabledReason ? (
-            <div className="rounded-md border border-amber-500/25 bg-amber-500/10 px-3 py-2 type-meta text-amber-200">
+            <div className="rounded-md border border-warning-border bg-warning-soft px-3 py-2 type-meta text-warning">
               {mergeDisabledReason}
             </div>
           ) : null}

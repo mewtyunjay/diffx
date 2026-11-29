@@ -21,10 +21,10 @@ const toastClassNames = {
   description: "type-meta text-muted-foreground whitespace-normal break-words",
   content: "min-w-0 flex-1 space-y-1",
   icon: "text-current",
-  success: "border-emerald-500/25 bg-background text-emerald-300",
-  warning: "border-amber-500/25 bg-background text-amber-300",
-  error: "border-rose-500/25 bg-background text-rose-300",
-  loading: "border-amber-500/25 bg-background text-amber-300",
+  success: "border-success-border bg-background text-success",
+  warning: "border-warning-border bg-background text-warning",
+  error: "border-danger-border bg-background text-danger",
+  loading: "border-warning-border bg-background text-warning",
   closeButton: "hidden",
 }
 

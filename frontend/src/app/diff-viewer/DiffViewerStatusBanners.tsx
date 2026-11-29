@@ -33,7 +33,7 @@ export function DiffViewerStatusBanners({
               {isConflictMode ? mergeModeSummary : "Viewing all changed files during merge."}
             </p>
             <div
-              className="surface-segmented flex items-center gap-0.5 p-0.5"
+              className="surface-field flex items-center gap-0.5 p-0.5"
               role="group"
               aria-label="Merge view mode"
             >

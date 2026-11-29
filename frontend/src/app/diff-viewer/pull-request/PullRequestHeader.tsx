@@ -51,13 +51,13 @@ function stateClassName(detail: PullRequestDetailResult) {
     return "border-border bg-muted/45 text-muted-foreground"
   }
   if (detail.pr.state === "MERGED") {
-    return "border-purple-500/25 bg-purple-500/10 text-purple-200"
+    return "border-merged-border bg-merged-soft text-merged"
   }
   if (detail.pr.state === "CLOSED") {
-    return "border-rose-500/25 bg-rose-500/10 text-rose-300"
+    return "border-danger-border bg-danger-soft text-danger"
   }
 
-  return "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
+  return "border-success-border bg-success-soft text-success"
 }
 
 async function copyBranchName(branchName: string) {
@@ -98,7 +98,7 @@ function BranchBadge({
           type="button"
           className={cn(
             badgeClassName,
-            "transition-colors hover:border-primary/35 hover:bg-[var(--accent-soft)] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+            "transition-colors hover:border-primary/35 hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
             className,
           )}
           aria-label={copyLabel ?? `Copy branch name ${branchName}`}
@@ -138,7 +138,7 @@ export function PullRequestHeader({
   return (
     <header className="border-b border-border/70 bg-background px-5 py-4">
       <div className="flex min-w-0 items-start gap-3">
-        <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-md border border-primary/30 bg-[var(--accent-soft)] text-primary">
+        <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-md border border-primary/30 bg-primary-soft text-primary">
           <GitPullRequest className="size-4" />
         </div>
         <div className="min-w-0 flex-1">
@@ -193,12 +193,12 @@ export function PullRequestHeader({
 
           <div className="mt-3 flex min-w-0 flex-wrap items-center gap-2">
             {detail.outsideScopeCount ? (
-              <span className="inline-flex h-6 items-center rounded-sm border border-amber-500/25 bg-amber-500/10 px-2 type-meta text-amber-200">
+              <span className="inline-flex h-6 items-center rounded-sm border border-warning-border bg-warning-soft px-2 type-meta text-warning">
                 {detail.outsideScopeCount} outside scope
               </span>
             ) : null}
             {detail.merge.blockedReason ? (
-              <span className="inline-flex h-6 max-w-full items-center truncate rounded-sm border border-amber-500/25 bg-amber-500/10 px-2 type-meta text-amber-200">
+              <span className="inline-flex h-6 max-w-full items-center truncate rounded-sm border border-warning-border bg-warning-soft px-2 type-meta text-warning">
                 {detail.merge.blockedReason}
               </span>
             ) : null}

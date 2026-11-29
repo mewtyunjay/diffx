@@ -477,7 +477,7 @@ export function DiffViewerPage() {
           <SidebarHeader className="relative h-(--header-height) justify-center gap-0 px-0 py-0">
             <div className="flex h-full items-center px-4">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl border border-sidebar-border/70 bg-[var(--surface-sidebar-accent)] p-1.5 text-sidebar-primary">
+                <div className="rounded-xl border border-sidebar-border/70 bg-surface-sidebar-accent p-1.5 text-sidebar-primary">
                   <FolderTree className="size-4" />
                 </div>
                 <div className="min-w-0">

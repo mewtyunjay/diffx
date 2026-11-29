@@ -214,8 +214,8 @@ export function PullRequestDetailPane({
           <PullRequestCommitList detail={detail} />
 
           {detail.localDiff ? (
-            <div className="border-b border-amber-500/20 bg-amber-500/8 px-5 py-3">
-              <p className="type-meta text-amber-200">{detail.localDiff.message}</p>
+            <div className="border-b border-warning-border bg-warning-soft px-5 py-3">
+              <p className="type-meta text-warning">{detail.localDiff.message}</p>
             </div>
           ) : null}
         </>

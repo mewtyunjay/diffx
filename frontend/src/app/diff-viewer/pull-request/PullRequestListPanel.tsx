@@ -113,7 +113,7 @@ export function PullRequestListPanel({
           </Tooltip>
         </div>
         <div
-          className="surface-segmented mt-2 flex gap-0.5 p-0.5"
+          className="surface-field mt-2 flex gap-0.5 p-0.5"
           role="group"
           aria-label="Pull request state"
         >
