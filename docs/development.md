@@ -1,6 +1,6 @@
 # Development
 
-Requirements: Go 1.27.4 or newer, Node.js 24 LTS with npm, Git, and Python 3 for the standalone smoke test.
+Requirements: Go 1.27.4 or newer, Node.js 24 LTS with npm, and Git.
 
 From the repository root:
 
@@ -26,10 +26,7 @@ go generate ./frontend
 npm --prefix frontend run lint
 go test -count=1 ./cmd/... ./internal/... ./scripts/...
 CGO_ENABLED=0 go build -o /tmp/diffx-dev ./cmd/diffx
-python3 scripts/smoke-test.py /tmp/diffx-dev
 ```
-
-The smoke test uses a temporary home directory and Git repository. It verifies version reporting outside a repository, current-directory selection, the Git API, and the embedded HTML, JavaScript, and CSS, then stops the server and removes its temporary files. It does not open a browser.
 
 `go test -count=1 ./scripts/...` covers installer behavior and the optional maintainer release helper. Installer tests fake network responses and OS/CPU detection while exercising real archive extraction, checksums, PATH hints, cleanup, and executable replacement.
 

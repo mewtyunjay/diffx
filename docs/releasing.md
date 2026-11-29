@@ -9,7 +9,6 @@
 | `.goreleaser.yml` | Builds the embedded frontend, cross-compiles binaries, and packages archives/checksums. |
 | `scripts/install.sh` | Downloads and installs one platform's binary on the user's machine. |
 | `scripts/install_test.go` | Offline installer regression tests. |
-| `scripts/smoke-test.py` | Exercises a standalone binary in an isolated repository. |
 | `scripts/release/` | Optional maintainer helper for creating version tags; never shipped. |
 
 The application stays in `cmd/diffx`, `internal`, and `frontend`. Only `cmd/diffx` is included in release binaries. Version metadata is injected at build time.
@@ -35,7 +34,6 @@ Test the actual installer against those local archives, using an isolated destin
 diffx_test_dir="$(mktemp -d)"
 INSTALL_DIR="$diffx_test_dir/bin" bash scripts/install.sh --from-dir "$PWD/dist"
 "$diffx_test_dir/bin/diffx" --version
-python3 scripts/smoke-test.py "$diffx_test_dir/bin/diffx"
 ```
 
 For a manual browser check, run the installed executable from a Git repository:
@@ -48,7 +46,7 @@ Confirm the expected repository opens, then press Ctrl+C. To test upgrading, rer
 
 ## What CI verifies
 
-Linux and macOS jobs build the frontend, lint, run Go/installer tests, and smoke-test a native binary. The Linux job also builds all four release archives and installs/smoke-tests its archive. macOS Intel and Linux ARM64 binaries are cross-compiled but do not currently get native runtime tests.
+Linux and macOS jobs build the frontend, lint, run Go and installer tests, and build a native binary. The Linux job also builds all four release archives, installs its native archive, and checks that the installed binary reports a version.
 
 CI's snapshot build skips GoReleaser's frontend hook because that job already built the UI. The publishing job runs the hook normally. Node 24 is used for frontend builds; the Go version comes from `go.mod`.
 

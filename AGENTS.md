@@ -12,7 +12,7 @@
 
 ## Local Development
 
-Run commands from the repo root. See [the development guide](docs/development.md) for prerequisites, clean builds, and smoke tests.
+Run commands from the repo root. See [the development guide](docs/development.md) for prerequisites and clean builds.
 
 - `go run ./cmd/diffx --dev` serves the API and Vite with hot reload.
 - `go run ./cmd/diffx` serves the built frontend and API. Pass a path such as `./frontend` to scope Diffx to that folder.
@@ -58,7 +58,7 @@ Go code should stay `gofmt`-formatted, use standard mixedCaps names, and keep ha
 - Add regression tests for bug fixes when feasible.
 - Use table-driven tests for Go parsing, mapping, and status logic.
 - Add frontend tests for non-trivial pure logic and custom hooks.
-- Start with checks for the code you changed. Use `npm --prefix frontend run lint` and the frontend build for UI changes, and `go test` on affected packages for Go changes. See [full verification](docs/development.md#verification) for the clean build, test suite, and smoke test.
+- Start with checks for the code you changed. Use `npm --prefix frontend run lint` and the frontend build for UI changes, and `go test` on affected packages for Go changes. See [full verification](docs/development.md#verification) for the clean build and test suite.
 
 ## Commit & Pull Request Guidelines
 Keep commits focused and use short, imperative subjects. Keep the PR diff easy to review by leaving unrelated changes and formatting out.
