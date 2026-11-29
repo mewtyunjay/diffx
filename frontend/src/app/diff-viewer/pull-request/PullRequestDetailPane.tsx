@@ -1,3 +1,4 @@
+import type { Ref } from "react"
 import { AlertCircle, GitCommitHorizontal, GitPullRequest, LoaderCircle } from "lucide-react"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
@@ -19,6 +20,7 @@ type PullRequestDetailPaneProps = {
   isRefreshPending: boolean
   loadFileDiff: ChangeSetFileDiffLoader
   scopePath: string
+  scrollContainerRef?: Ref<HTMLDivElement>
   sourceKey: string
   viewMode: DiffViewMode
   onApprove: (body?: string) => Promise<void>
@@ -156,6 +158,7 @@ export function PullRequestDetailPane({
   isRefreshPending,
   loadFileDiff,
   scopePath,
+  scrollContainerRef,
   sourceKey,
   viewMode,
   onApprove,
@@ -197,33 +200,35 @@ export function PullRequestDetailPane({
   }
 
   return (
-    <div className="no-scrollbar flex h-full min-h-0 flex-col overflow-y-auto overscroll-none bg-background">
-      <PullRequestHeader
-        detail={detail}
-        isApprovePending={isApprovePending}
-        isMergePending={isMergePending}
-        isRefreshPending={isRefreshPending}
-        onApprove={onApprove}
-        onMerge={onMerge}
-        onRefresh={onRefresh}
-      />
-      <PullRequestBody detail={detail} />
-      <PullRequestCommitList detail={detail} />
+    <StackedChangeSetDiffs
+      header={(
+        <>
+          <PullRequestHeader
+            detail={detail}
+            isApprovePending={isApprovePending}
+            isMergePending={isMergePending}
+            isRefreshPending={isRefreshPending}
+            onApprove={onApprove}
+            onMerge={onMerge}
+            onRefresh={onRefresh}
+          />
+          <PullRequestBody detail={detail} />
+          <PullRequestCommitList detail={detail} />
 
-      {detail.localDiff ? (
-        <div className="border-b border-amber-500/20 bg-amber-500/8 px-5 py-3">
-          <p className="type-meta text-amber-200">{detail.localDiff.message}</p>
-        </div>
-      ) : null}
-
-      <StackedChangeSetDiffs
-        expandAll={detailMode === "fullFile"}
-        files={detail.files}
-        loadFileDiff={loadFileDiff}
-        scopePath={detail.scopePath || scopePath}
-        sourceKey={sourceKey}
-        viewMode={viewMode}
-      />
-    </div>
+          {detail.localDiff ? (
+            <div className="border-b border-amber-500/20 bg-amber-500/8 px-5 py-3">
+              <p className="type-meta text-amber-200">{detail.localDiff.message}</p>
+            </div>
+          ) : null}
+        </>
+      )}
+      expandAll={detailMode === "fullFile"}
+      files={detail.files}
+      loadFileDiff={loadFileDiff}
+      scopePath={detail.scopePath || scopePath}
+      sourceKey={sourceKey}
+      scrollContainerRef={scrollContainerRef}
+      viewMode={viewMode}
+    />
   )
 }

@@ -1,3 +1,4 @@
+import type { PostRenderPhase } from "@pierre/diffs"
 import { FileDiff, type DiffLineEventBaseProps } from "@pierre/diffs/react"
 import { useCallback, useMemo, useRef, type MouseEvent as ReactMouseEvent } from "react"
 
@@ -36,7 +37,6 @@ type DiffPaneRendererProps = {
     comment: string
   ) => void
   onDeleteAnnotation: (target: Pick<SavedDiffAnnotation, "side" | "lineNumber">) => void
-  enableAnnotations?: boolean
   enableHunkActions: boolean
   hunkActionPendingKey: string | null
   onAcceptHunk: (input: HunkActionInput) => void
@@ -63,7 +63,6 @@ function DiffPaneRenderer({
   savedAnnotations,
   onSaveAnnotation,
   onDeleteAnnotation,
-  enableAnnotations = true,
   enableHunkActions,
   hunkActionPendingKey,
   onAcceptHunk,
@@ -110,16 +109,16 @@ function DiffPaneRenderer({
     () => ({
       diffStyle: viewMode,
       diffIndicators: "bars" as const,
-      enableGutterUtility: enableAnnotations,
+      enableGutterUtility: true,
       disableFileHeader: true,
       overflow: "wrap" as const,
       hunkSeparators: "line-info" as const,
-      onPostRender: (node: HTMLElement) => {
+      onPostRender: (node: HTMLElement, _instance: unknown, phase: PostRenderPhase) => {
         syncHunkActionOverlays({
           node,
           diff,
           viewMode,
-          enableHunkActions,
+          enableHunkActions: enableHunkActions && phase !== "unmount",
           hunkActionPendingKey,
           onAcceptHunk,
           onRejectHunk,
@@ -131,10 +130,6 @@ function DiffPaneRenderer({
         ? LARGE_DIFF_INLINE_DIFF_MAX_LINE_LENGTH
         : FAST_INLINE_DIFF_MAX_LINE_LENGTH,
       onLineNumberClick: (line: DiffLinePointerEvent) => {
-        if (!enableAnnotations) {
-          return
-        }
-
         line.event.preventDefault()
         line.event.stopPropagation()
         openDraft({
@@ -151,7 +146,6 @@ function DiffPaneRenderer({
     }),
     [
       diff,
-      enableAnnotations,
       enableHunkActions,
       expandAll,
       openDraft,
@@ -167,50 +161,40 @@ function DiffPaneRenderer({
       fileDiff={diff.parsedDiff}
       options={options}
       lineAnnotations={lineAnnotations}
-      renderAnnotation={
-        enableAnnotations
-          ? (annotation) => {
-              if (annotation.metadata?.kind === "saved") {
-                return (
-                  <DiffSavedComment
-                    comment={annotation.metadata.comment}
-                    onOpen={() => openDraft(annotation)}
-                  />
-                )
-              }
+      renderAnnotation={(annotation) => {
+        if (annotation.metadata?.kind === "saved") {
+          return (
+            <DiffSavedComment
+              comment={annotation.metadata.comment}
+              onOpen={() => openDraft(annotation)}
+            />
+          )
+        }
 
-              return (
-                <DiffCommentDraft
-                  focusKey={focusKey}
-                  value={draftText}
-                  canSave={canSaveDraft}
-                  isEditingExisting={isEditingExisting}
-                  onChange={changeDraft}
-                  onDelete={isEditingExisting ? deleteDraft : undefined}
-                  onSave={saveDraft}
-                  onEscape={closeDraft}
-                />
-              )
-            }
-          : undefined
-      }
-      renderGutterUtility={
-        enableAnnotations
-          ? (getHoveredLine) => {
-              return (
-                <button
-                  type="button"
-                  className="diff-gutter-comment-button"
-                  aria-label="Comment on line"
-                  title="Comment on line"
-                  onClick={(event) => handleUtilityOpenDraft(event, getHoveredLine)}
-                >
-                  <GutterPlusIcon />
-                </button>
-              )
-            }
-          : undefined
-      }
+        return (
+          <DiffCommentDraft
+            focusKey={focusKey}
+            value={draftText}
+            canSave={canSaveDraft}
+            isEditingExisting={isEditingExisting}
+            onChange={changeDraft}
+            onDelete={isEditingExisting ? deleteDraft : undefined}
+            onSave={saveDraft}
+            onEscape={closeDraft}
+          />
+        )
+      }}
+      renderGutterUtility={(getHoveredLine) => (
+        <button
+          type="button"
+          className="diff-gutter-comment-button"
+          aria-label="Comment on line"
+          title="Comment on line"
+          onClick={(event) => handleUtilityOpenDraft(event, getHoveredLine)}
+        >
+          <GutterPlusIcon />
+        </button>
+      )}
       className="diff-pane-theme block h-full min-h-full min-w-0"
     />
   )
