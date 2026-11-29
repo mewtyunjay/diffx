@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, type ReactNode } from "react"
+import { useCallback, useMemo, useRef, type ReactElement } from "react"
 import { ChevronDown, ChevronRight, Folder, FolderOpen } from "lucide-react"
 
 import {
@@ -25,7 +25,7 @@ type SidebarFileTreeProps<T> = {
   density?: "compact" | "comfortable"
   getFileIndicatorClassName?: (data: T) => string | null
   getFileLanguage?: (data: T) => string | undefined
-  renderFileAction?: (data: T) => ReactNode
+  renderFileAction?: (data: T) => ReactElement | null
   onToggleFolder: (path: string) => void
   onSelectFile: (path: string, data: T | undefined) => void
 }
@@ -112,7 +112,7 @@ export function SidebarFileTree<T>({
               )}
               <span className="min-w-0 truncate">{row.name}</span>
             </SidebarMenuButton>
-            {fileAction ? <SidebarMenuAction asChild>{fileAction}</SidebarMenuAction> : null}
+            {fileAction ? <SidebarMenuAction render={fileAction} /> : null}
           </SidebarMenuItem>
         )
       })}
