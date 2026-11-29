@@ -1,6 +1,5 @@
-import type { PostRenderPhase } from "@pierre/diffs"
-import { FileDiff, type DiffLineEventBaseProps } from "@pierre/diffs/react"
-import { useCallback, useMemo, useRef, type MouseEvent as ReactMouseEvent } from "react"
+import { CodeView, type CodeViewProps } from "@pierre/diffs/react"
+import { useCallback, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type Ref } from "react"
 
 import {
   useAnnotationDraftState,
@@ -22,8 +21,8 @@ const DIFF_EXPANSION_LINE_COUNT = 20
 const FAST_INLINE_DIFF_MAX_LINE_LENGTH = 300
 const LARGE_DIFF_INLINE_DIFF_MAX_LINE_LENGTH = 120
 
-type DiffLinePointerEvent = DiffLineEventBaseProps & { event: PointerEvent }
-type GetHoveredDiffLine = () => DraftTarget | undefined
+type DiffCodeViewProps = CodeViewProps<RenderedAnnotationMetadata, undefined>
+type GetHoveredLine = Parameters<NonNullable<DiffCodeViewProps["renderGutterUtility"]>>[0]
 
 type DiffPaneRendererProps = {
   diff: RenderablePreparedDiff
@@ -37,6 +36,7 @@ type DiffPaneRendererProps = {
     comment: string
   ) => void
   onDeleteAnnotation: (target: Pick<SavedDiffAnnotation, "side" | "lineNumber">) => void
+  scrollContainerRef: Ref<HTMLDivElement>
   enableHunkActions: boolean
   hunkActionPendingKey: string | null
   onAcceptHunk: (input: HunkActionInput) => void
@@ -63,14 +63,17 @@ function DiffPaneRenderer({
   savedAnnotations,
   onSaveAnnotation,
   onDeleteAnnotation,
+  scrollContainerRef,
   enableHunkActions,
   hunkActionPendingKey,
   onAcceptHunk,
   onRejectHunk,
 }: DiffPaneRendererProps) {
   const lastHoveredTargetRef = useRef<DraftTarget | null>(null)
+  const focusRequested = useRef(false)
 
   const {
+    draftTarget,
     draftText,
     lineAnnotations,
     canSaveDraft,
@@ -90,22 +93,57 @@ function DiffPaneRenderer({
     onDraftChange,
   })
 
+  const requestDraft = useCallback((target: DraftTarget) => {
+    focusRequested.current =
+      draftTarget?.lineNumber !== target.lineNumber || draftTarget.side !== target.side
+    openDraft(target)
+  }, [draftTarget, openDraft])
+
+  const consumeFocusRequest = useCallback(() => {
+    // Scrolling can remount an existing draft without opening it again.
+    const requested = focusRequested.current
+    focusRequested.current = false
+    return requested
+  }, [])
+
   const handleUtilityOpenDraft = useCallback(
-    (event: ReactMouseEvent<HTMLButtonElement>, getHoveredLine: GetHoveredDiffLine) => {
+    (event: ReactMouseEvent<HTMLButtonElement>, getHoveredLine: GetHoveredLine) => {
       event.preventDefault()
       event.stopPropagation()
 
-      const hoveredLine = getHoveredLine() ?? lastHoveredTargetRef.current
+      const hovered = getHoveredLine()
+      const side = hovered && "side" in hovered ? hovered.side : undefined
+      const hoveredLine: DraftTarget | null =
+        hovered && (side === "additions" || side === "deletions")
+          ? { lineNumber: hovered.lineNumber, side }
+          : lastHoveredTargetRef.current
       if (!hoveredLine) {
         return
       }
 
-      openDraft(hoveredLine)
+      requestDraft(hoveredLine)
     },
-    [openDraft]
+    [requestDraft]
   )
 
-  const options = useMemo(
+  const [item, setItem] = useState(() => ({
+    id: diff.path,
+    type: "diff" as const,
+    fileDiff: diff.parsedDiff,
+    annotations: lineAnnotations,
+    version: 0,
+  }))
+  if (item.fileDiff !== diff.parsedDiff || item.annotations !== lineAnnotations) {
+    setItem({
+      ...item,
+      fileDiff: diff.parsedDiff,
+      annotations: lineAnnotations,
+      version: item.version + 1,
+    })
+  }
+  const items = useMemo(() => [item], [item])
+
+  const options = useMemo<NonNullable<DiffCodeViewProps["options"]>>(
     () => ({
       diffStyle: viewMode,
       diffIndicators: "bars" as const,
@@ -113,7 +151,9 @@ function DiffPaneRenderer({
       disableFileHeader: true,
       overflow: "wrap" as const,
       hunkSeparators: "line-info" as const,
-      onPostRender: (node: HTMLElement, _instance: unknown, phase: PostRenderPhase) => {
+      layout: { paddingTop: 0, paddingBottom: 0, gap: 0 },
+      itemMetrics: { lineHeight: 21 },
+      onPostRender: (node, _instance, phase) => {
         syncHunkActionOverlays({
           node,
           diff,
@@ -129,15 +169,23 @@ function DiffPaneRenderer({
       maxLineDiffLength: diff.isLargeDiff
         ? LARGE_DIFF_INLINE_DIFF_MAX_LINE_LENGTH
         : FAST_INLINE_DIFF_MAX_LINE_LENGTH,
-      onLineNumberClick: (line: DiffLinePointerEvent) => {
+      onLineNumberClick: (line) => {
+        if (line.type !== "diff-line") {
+          return
+        }
+
         line.event.preventDefault()
         line.event.stopPropagation()
-        openDraft({
+        requestDraft({
           lineNumber: line.lineNumber,
           side: line.annotationSide,
         })
       },
-      onLineEnter: (line: DiffLinePointerEvent) => {
+      onLineEnter: (line) => {
+        if (line.type !== "diff-line") {
+          return
+        }
+
         lastHoveredTargetRef.current = {
           lineNumber: line.lineNumber,
           side: line.annotationSide,
@@ -148,7 +196,7 @@ function DiffPaneRenderer({
       diff,
       enableHunkActions,
       expandAll,
-      openDraft,
+      requestDraft,
       hunkActionPendingKey,
       onAcceptHunk,
       onRejectHunk,
@@ -157,16 +205,19 @@ function DiffPaneRenderer({
   )
 
   return (
-    <FileDiff<RenderedAnnotationMetadata>
-      fileDiff={diff.parsedDiff}
+    <CodeView<RenderedAnnotationMetadata>
+      containerRef={scrollContainerRef}
+      items={items}
       options={options}
-      lineAnnotations={lineAnnotations}
-      renderAnnotation={(annotation) => {
-        if (annotation.metadata?.kind === "saved") {
+      renderAnnotation={(...[annotation]) => {
+        if (!("side" in annotation)) {
+          return null
+        }
+        if (annotation.metadata.kind === "saved") {
           return (
             <DiffSavedComment
               comment={annotation.metadata.comment}
-              onOpen={() => openDraft(annotation)}
+              onOpen={() => requestDraft(annotation)}
             />
           )
         }
@@ -174,6 +225,7 @@ function DiffPaneRenderer({
         return (
           <DiffCommentDraft
             focusKey={focusKey}
+            consumeFocusRequest={consumeFocusRequest}
             value={draftText}
             canSave={canSaveDraft}
             isEditingExisting={isEditingExisting}
@@ -195,7 +247,7 @@ function DiffPaneRenderer({
           <GutterPlusIcon />
         </button>
       )}
-      className="diff-pane-theme block h-full min-h-full min-w-0"
+      className="diff-pane-theme min-h-0 min-w-0 flex-1 overflow-auto overscroll-none"
     />
   )
 }

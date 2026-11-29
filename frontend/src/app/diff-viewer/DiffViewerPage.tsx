@@ -449,6 +449,12 @@ export function DiffViewerPage() {
   const isSelectedFileDiscardPending =
     selectedFile != null && gitActions.discardPendingPaths.includes(selectedFile.path)
   const isBranchCompareLoading = isFilesLoading && selectedBaseRef !== "HEAD"
+  const shouldUseCodeScroller =
+    isWorkingTreeSource &&
+    !isBranchCompareLoading &&
+    !isConflictMode &&
+    Boolean(currentDisplayedDiff?.parsedDiff) &&
+    (renderMode === "code" || !canPreviewSelectedFile)
   const commitDetail = commitChangeSetState.detail
   const pullRequestDiffFiles =
     !isPullRequestDetailLoading && !pullRequestDetail?.localDiff &&
@@ -634,9 +640,11 @@ export function DiffViewerPage() {
         <div
           ref={fileWindowScrollRef}
           className={
-            isWorkingTreeSource
-              ? "min-h-0 min-w-0 flex-1 overflow-auto overscroll-none px-[2px]"
-              : "min-h-0 min-w-0 flex-1 overflow-hidden overscroll-none"
+            shouldUseCodeScroller
+              ? "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden px-[2px]"
+              : isWorkingTreeSource
+                ? "min-h-0 min-w-0 flex-1 overflow-auto overscroll-none px-[2px]"
+                : "min-h-0 min-w-0 flex-1 overflow-hidden overscroll-none"
           }
         >
           {isPullRequestSurface ? (
@@ -686,6 +694,7 @@ export function DiffViewerPage() {
             ) : null
           ) : (
             <WorkingTreeSurface
+              scrollContainerRef={diffScrollRef}
               isBranchCompareLoading={isBranchCompareLoading}
               selectedBaseRef={selectedBaseRef}
               selectedFile={selectedFile}

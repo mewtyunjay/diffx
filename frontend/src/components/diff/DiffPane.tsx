@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, type Ref } from "react"
 
 import {
   createDiffAnnotationIdentityKey,
@@ -17,6 +17,7 @@ type DiffPaneProps = {
   renderMode: "code" | "preview"
   viewMode: "split" | "unified"
   expandAll: boolean
+  scrollContainerRef: Ref<HTMLDivElement>
   savedAnnotations: SavedDiffAnnotation[]
   clearDraftToken: number
   onSaveAnnotation: (
@@ -40,6 +41,7 @@ export function DiffPane({
   renderMode,
   viewMode,
   expandAll,
+  scrollContainerRef,
   savedAnnotations,
   clearDraftToken,
   onSaveAnnotation,
@@ -107,6 +109,7 @@ export function DiffPane({
       }}
       viewMode={viewMode}
       expandAll={expandAll}
+      scrollContainerRef={scrollContainerRef}
       savedAnnotations={savedAnnotations}
       onSaveAnnotation={onSaveAnnotation}
       onDeleteAnnotation={onDeleteAnnotation}
