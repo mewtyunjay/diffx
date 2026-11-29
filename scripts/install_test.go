@@ -211,7 +211,7 @@ func TestInstallerDownloadsOneVersion(t *testing.T) {
 			if version == "latest" {
 				resolved = "v1.2.3"
 			}
-			base := "https://github.com/mewtyunjay/diffx-v2/releases/download/" + resolved + "/"
+			base := "https://github.com/mewtyunjay/diffx/releases/download/" + resolved + "/"
 			if !strings.Contains(string(requests), base+"diffx_linux_x86_64.tar.gz\n"+base+"SHA256SUMS.txt\n") {
 				t.Fatalf("incorrect download URLs: %s", requests)
 			}

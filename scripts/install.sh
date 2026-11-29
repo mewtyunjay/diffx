@@ -2,7 +2,7 @@
 set -euo pipefail
 
 INSTALL_DIR="${INSTALL_DIR:-${HOME}/.local/bin}"
-REPO_SLUG="mewtyunjay/diffx-v2"
+REPO_SLUG="mewtyunjay/diffx"
 VERSION="latest"
 FROM_DIR=""
 TEMP_DIR=""

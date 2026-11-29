@@ -7,12 +7,12 @@ A local Git diff review app with a browser UI. Review changes, switch comparison
 macOS and Linux, on Intel/AMD or ARM64:
 
 ```sh
-curl -fsSL https://github.com/mewtyunjay/diffx-v2/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/mewtyunjay/diffx/releases/latest/download/install.sh | bash
 ```
 
 The installer downloads a prebuilt binary, verifies its SHA-256 checksum, and installs it to `~/.local/bin/diffx`. It prints a command if that directory is missing from your `PATH`; it never edits shell configuration or sets up coding agents.
 
-You need Git and a browser. Node and Go are only needed to build from source.
+You need Git and a browser. Bun and Go are only needed to build from source.
 
 ## Use
 
@@ -48,17 +48,17 @@ Diffx purges log files older than 30 days at startup and hourly while running. L
 Rerun the install command to upgrade. To pin a release (replace the example tag with a published version):
 
 ```sh
-curl -fsSL https://github.com/mewtyunjay/diffx-v2/releases/download/v0.1.0/install.sh | bash -s -- --version v0.1.0
+curl -fsSL https://github.com/mewtyunjay/diffx/releases/download/v0.1.0/install.sh | bash -s -- --version v0.1.0
 ```
 
 To choose a writable install directory:
 
 ```sh
-curl -fsSL https://github.com/mewtyunjay/diffx-v2/releases/latest/download/install.sh | env INSTALL_DIR="$HOME/bin" bash
+curl -fsSL https://github.com/mewtyunjay/diffx/releases/latest/download/install.sh | env INSTALL_DIR="$HOME/bin" bash
 ```
 
 To uninstall, remove the executable from the install directory. Remove `~/.diffx` separately only if you also want to delete your settings.
 
 ## Development and releases
 
-See [AGENTS.md](AGENTS.md#local-development) for local builds and checks and the [release workflow](.github/workflows/release.yml) for publishing.
+Run `make help` for local checks, builds, and maintainer release commands (`make check`, `make fmt`, `make build`, `make release-patch`). See [AGENTS.md](AGENTS.md#local-development) and the [release workflow](.github/workflows/release.yml) for details.

@@ -10,45 +10,187 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  verify:
-    name: Verify (${{ matrix.os }})
+  changes:
+    name: Detect affected stacks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      frontend: ${{ steps.filter.outputs.frontend }}
+      go: ${{ steps.filter.outputs.go }}
+      release: ${{ steps.filter.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 0
+
+      - name: Filter changed paths on pull requests
+        id: filter
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" != "pull_request" ]]; then
+            echo "frontend=true" >> "$GITHUB_OUTPUT"
+            echo "go=true" >> "$GITHUB_OUTPUT"
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          changed="$(git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD)"
+          frontend=false
+          go=false
+          release=false
+
+          while IFS= read -r path; do
+            [[ -n "$path" ]] || continue
+            case "$path" in
+              Makefile|scripts/check.sh|.github/workflows/*)
+                frontend=true
+                go=true
+                release=true
+                ;;
+              frontend/embed.go)
+                go=true
+                release=true
+                ;;
+              frontend/*)
+                frontend=true
+                release=true
+                ;;
+              cmd/*|internal/*|scripts/*|go.mod|go.sum|.goreleaser.yml)
+                go=true
+                release=true
+                ;;
+            esac
+          done <<< "$changed"
+
+          echo "frontend=$frontend" >> "$GITHUB_OUTPUT"
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+
+  frontend:
+    name: Frontend (Bun checks & build)
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true' || needs.changes.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Cache Bun packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('frontend/bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: bun install --frozen-lockfile
+
+      - name: Format, lint, typecheck, and unit test
+        if: needs.changes.outputs.frontend == 'true'
+        run: bash scripts/check.sh --frontend
+
+      - name: Build production frontend bundle
+        working-directory: frontend
+        run: |
+          bun run build
+          mkdir -p dist && touch dist/.keep
+
+      - name: Upload built frontend bundle
+        if: needs.changes.outputs.release == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          include-hidden-files: true
+          retention-days: 1
+
+  go:
+    name: Go (${{ matrix.os }})
+    needs: changes
+    if: needs.changes.outputs.go == 'true'
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - name: Build embedded frontend
-        run: go generate ./frontend
-      - name: Lint frontend
-        run: npm --prefix frontend run lint
-      - name: Test backend and installer
-        run: go test -count=1 ./cmd/... ./internal/... ./scripts/...
+
+      - name: Format, vet, and race-tested Go suite
+        run: bash scripts/check.sh --go
+
       - name: Build native binary
         env:
           CGO_ENABLED: '0'
         run: go build -trimpath -o "$RUNNER_TEMP/diffx" ./cmd/diffx
+
+  release-smoke:
+    name: Release archives & installer smoke test
+    needs: [changes, frontend]
+    if: needs.changes.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+
+      - name: Download built frontend bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+
       - name: Build all release archives without publishing
-        if: runner.os == 'Linux'
         uses: goreleaser/goreleaser-action@v7
         with:
           version: v2.18.1
           args: release --snapshot --clean --skip=before
+
       - name: Test installation from release archive
-        if: runner.os == 'Linux'
         run: |
           INSTALL_DIR="$RUNNER_TEMP/diffx-install" bash scripts/install.sh --from-dir dist
           "$RUNNER_TEMP/diffx-install/diffx" --version
+
+  ci-gate:
+    name: CI
+    needs: [changes, frontend, go, release-smoke]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify all required jobs succeeded or were legitimately skipped
+        run: |
+          for result in \
+            "${{ needs.changes.result }}" \
+            "${{ needs.frontend.result }}" \
+            "${{ needs.go.result }}" \
+            "${{ needs.release-smoke.result }}"; do
+            case "$result" in
+              success|skipped) ;;
+              *)
+                echo "CI gate failed: job result was '$result'" >&2
+                exit 1
+                ;;
+            esac
+          done

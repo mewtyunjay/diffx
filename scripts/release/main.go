@@ -9,10 +9,13 @@ import (
 	"io"
 	"os"
 	"os/exec"
-	"regexp"
-	"strconv"
+	"path/filepath"
 	"strings"
 )
+
+const releaseUsageText = "Usage: go run ./scripts/release <patch|minor|major|x.y.z> [--yes] [--dry-run] [--remote origin] [--skip-checks] [--allow-dirty] [--allow-non-main] [--allow-unsynced] [--skip-fetch-tags]"
+
+const maxPreviewCommits = 20
 
 func main() {
 	if err := runRelease(os.Args[1:], os.Stdout, os.Stderr); err != nil {
@@ -28,8 +31,10 @@ type releaseConfig struct {
 	yes           bool
 	dryRun        bool
 	remote        string
+	skipChecks    bool
 	allowDirty    bool
 	allowNonMain  bool
+	allowUnsynced bool
 	skipFetchTags bool
 }
 
@@ -67,13 +72,28 @@ func runRelease(args []string, stdout, stderr io.Writer) error {
 	}
 
 	if !cfg.dryRun && !cfg.skipFetchTags {
-		fmt.Fprintf(stdout, "release: fetching tags from %s...\n", cfg.remote)
-		if _, err := runGit("fetch", "--tags", cfg.remote); err != nil {
+		fmt.Fprintf(stdout, "release: fetching tags and %s from %s...\n", branch, cfg.remote)
+		if _, err := runGit("fetch", "--tags", cfg.remote, branch); err != nil {
 			return err
 		}
 	}
 
-	tag, err := resolveReleaseTag(versionArg)
+	if !cfg.dryRun && !cfg.allowUnsynced && !cfg.skipFetchTags {
+		if err := verifySyncedWithRemote(cfg.remote, branch); err != nil {
+			return err
+		}
+	}
+
+	tags, err := listSemverTags()
+	if err != nil {
+		return err
+	}
+	prevTag, err := latestTag(tags)
+	if err != nil {
+		return err
+	}
+
+	tag, err := resolveReleaseTag(versionArg, tags)
 	if err != nil {
 		return err
 	}
@@ -88,14 +108,29 @@ func runRelease(args []string, stdout, stderr io.Writer) error {
 
 	fmt.Fprintf(stdout, "release: repository: %s\n", repoRoot)
 	fmt.Fprintf(stdout, "release: branch: %s\n", branch)
-	fmt.Fprintf(stdout, "release: tag: %s\n", tag)
+	if prevTag != "" {
+		fmt.Fprintf(stdout, "release: previous tag: %s\n", prevTag)
+	}
+	fmt.Fprintf(stdout, "release: next tag: %s\n", tag)
 	fmt.Fprintf(stdout, "release: remote: %s\n", cfg.remote)
+
+	printCommitPreview(stdout, prevTag)
 
 	if cfg.dryRun {
 		fmt.Fprintf(stdout, "\nrelease: dry-run, would execute:\n")
+		if !cfg.skipChecks {
+			fmt.Fprintf(stdout, "  bash scripts/check.sh\n")
+		}
 		fmt.Fprintf(stdout, "  git tag -a %s -m \"Release %s\"\n", tag, tag)
 		fmt.Fprintf(stdout, "  git push %s %s\n", cfg.remote, tag)
 		return nil
+	}
+
+	if !cfg.skipChecks {
+		fmt.Fprintln(stdout, "\nrelease: running scripts/check.sh before tagging...")
+		if err := runPreReleaseChecks(repoRoot, stdout, stderr); err != nil {
+			return fmt.Errorf("pre-release checks failed (pass --skip-checks to override): %w", err)
+		}
 	}
 
 	if !cfg.yes {
@@ -116,7 +151,7 @@ func runRelease(args []string, stdout, stderr io.Writer) error {
 	}
 
 	fmt.Fprintf(stdout, "release: created and pushed %s\n", tag)
-	fmt.Fprintln(stdout, "release: GitHub Actions will publish release assets for installer downloads.")
+	fmt.Fprintln(stdout, "release: GitHub Actions will run CI and publish release assets.")
 
 	return nil
 }
@@ -132,14 +167,18 @@ func parseReleaseConfig(args []string, stderr io.Writer) (releaseConfig, string,
 		arg := args[index]
 
 		switch {
-		case arg == "--yes":
+		case arg == "--yes" || arg == "-y":
 			cfg.yes = true
 		case arg == "--dry-run":
 			cfg.dryRun = true
+		case arg == "--skip-checks":
+			cfg.skipChecks = true
 		case arg == "--allow-dirty":
 			cfg.allowDirty = true
 		case arg == "--allow-non-main":
 			cfg.allowNonMain = true
+		case arg == "--allow-unsynced":
+			cfg.allowUnsynced = true
 		case arg == "--skip-fetch-tags":
 			cfg.skipFetchTags = true
 		case arg == "--remote":
@@ -166,54 +205,81 @@ func parseReleaseConfig(args []string, stderr io.Writer) (releaseConfig, string,
 	}
 	if len(versionArgs) != 1 {
 		fmt.Fprintln(stderr, releaseUsageText)
-		return releaseConfig{}, "", errors.New("expected exactly one release version argument: major/minor/patch")
+		return releaseConfig{}, "", errors.New("expected exactly one release version argument: patch, minor, major, or x.y.z")
 	}
 
 	return cfg, versionArgs[0], nil
 }
 
-func parseReleaseTag(versionArg string) (string, error) {
-	normalized := strings.TrimSpace(versionArg)
-	normalized = strings.TrimPrefix(normalized, "v")
-
-	var parts []string
-	switch {
-	case strings.Count(normalized, "/") == 2:
-		parts = strings.Split(normalized, "/")
-	case strings.Count(normalized, ".") == 2:
-		parts = strings.Split(normalized, ".")
-	default:
-		return "", fmt.Errorf("invalid version %q. Expected major/minor/patch", versionArg)
+func verifySyncedWithRemote(remote, branch string) error {
+	headSHA, err := runGit("rev-parse", "HEAD")
+	if err != nil {
+		return err
 	}
-
-	if len(parts) != 3 {
-		return "", fmt.Errorf("invalid version %q. Expected major/minor/patch", versionArg)
+	remoteRef := fmt.Sprintf("refs/remotes/%s/%s", remote, branch)
+	remoteSHA, err := runGit("rev-parse", remoteRef)
+	if err != nil {
+		return fmt.Errorf("could not resolve %s/%s (use --allow-unsynced to override): %w", remote, branch, err)
 	}
-
-	values := make([]int, 3)
-	for index, part := range parts {
-		value, err := strconv.Atoi(part)
-		if err != nil || value < 0 {
-			return "", fmt.Errorf("invalid version component %q in %q", part, versionArg)
-		}
-		values[index] = value
+	if headSHA != remoteSHA {
+		return fmt.Errorf("HEAD (%s) does not match %s/%s (%s). Pull or push first, or use --allow-unsynced", shortSHA(headSHA), remote, branch, shortSHA(remoteSHA))
 	}
-
-	return fmt.Sprintf("v%d.%d.%d", values[0], values[1], values[2]), nil
+	return nil
 }
 
-func resolveReleaseTag(versionArg string) (string, error) {
-	normalized := strings.TrimSpace(strings.ToLower(versionArg))
-	switch normalized {
-	case "major", "minor", "patch":
-		tags, err := listSemverTags()
-		if err != nil {
-			return "", err
-		}
-		return nextTagForBump(tags, normalized)
-	default:
-		return parseReleaseTag(versionArg)
+func shortSHA(sha string) string {
+	if len(sha) > 7 {
+		return sha[:7]
 	}
+	return sha
+}
+
+func printCommitPreview(stdout io.Writer, prevTag string) {
+	revRange := "HEAD"
+	header := "commits in this release:"
+	if prevTag != "" {
+		revRange = prevTag + "..HEAD"
+		header = fmt.Sprintf("commits since %s:", prevTag)
+	}
+
+	logOutput, err := runGit("log", "--oneline", "--no-decorate", revRange)
+	if err != nil {
+		return
+	}
+	lines := formatCommitPreview(logOutput, maxPreviewCommits)
+	if len(lines) == 0 {
+		fmt.Fprintf(stdout, "\nrelease: warning: no new commits since %s\n", prevTag)
+		return
+	}
+
+	fmt.Fprintf(stdout, "\nrelease: %s\n", header)
+	for _, line := range lines {
+		fmt.Fprintf(stdout, "  %s\n", line)
+	}
+}
+
+func formatCommitPreview(logOutput string, limit int) []string {
+	trimmed := strings.TrimSpace(logOutput)
+	if trimmed == "" {
+		return nil
+	}
+	raw := strings.Split(trimmed, "\n")
+	if limit <= 0 || len(raw) <= limit {
+		return raw
+	}
+	result := make([]string, 0, limit+1)
+	result = append(result, raw[:limit]...)
+	result = append(result, fmt.Sprintf("... and %d more commits", len(raw)-limit))
+	return result
+}
+
+func runPreReleaseChecks(repoRoot string, stdout, stderr io.Writer) error {
+	checkScript := filepath.Join(repoRoot, "scripts", "check.sh")
+	command := exec.Command("bash", checkScript)
+	command.Dir = repoRoot
+	command.Stdout = stdout
+	command.Stderr = stderr
+	return command.Run()
 }
 
 func confirmRelease(stdout io.Writer, tag string) (bool, error) {
@@ -221,7 +287,7 @@ func confirmRelease(stdout io.Writer, tag string) (bool, error) {
 		return false, errors.New("non-interactive terminal. Use --yes to confirm release creation")
 	}
 
-	fmt.Fprintf(stdout, "Confirm release %s? This will create and push the tag. [y/N]: ", tag)
+	fmt.Fprintf(stdout, "\nConfirm release %s? This will create and push the tag. [y/N]: ", tag)
 
 	reader := bufio.NewReader(os.Stdin)
 	response, err := reader.ReadString('\n')
@@ -280,73 +346,6 @@ func listSemverTags() ([]string, error) {
 	return valid, nil
 }
 
-func nextTagForBump(tags []string, bump string) (string, error) {
-	major, minor, patch, err := latestVersion(tags)
-	if err != nil {
-		return "", err
-	}
-
-	switch bump {
-	case "major":
-		major++
-		minor = 0
-		patch = 0
-	case "minor":
-		minor++
-		patch = 0
-	case "patch":
-		patch++
-	default:
-		return "", fmt.Errorf("invalid bump type %q", bump)
-	}
-
-	return fmt.Sprintf("v%d.%d.%d", major, minor, patch), nil
-}
-
-func latestVersion(tags []string) (int, int, int, error) {
-	if len(tags) == 0 {
-		return 0, 0, 0, nil
-	}
-
-	bestMajor := -1
-	bestMinor := -1
-	bestPatch := -1
-
-	for _, tag := range tags {
-		match := semverTagPattern.FindStringSubmatch(tag)
-		if len(match) != 4 {
-			continue
-		}
-
-		major, err := strconv.Atoi(match[1])
-		if err != nil {
-			return 0, 0, 0, err
-		}
-		minor, err := strconv.Atoi(match[2])
-		if err != nil {
-			return 0, 0, 0, err
-		}
-		patch, err := strconv.Atoi(match[3])
-		if err != nil {
-			return 0, 0, 0, err
-		}
-
-		if major > bestMajor ||
-			(major == bestMajor && minor > bestMinor) ||
-			(major == bestMajor && minor == bestMinor && patch > bestPatch) {
-			bestMajor = major
-			bestMinor = minor
-			bestPatch = patch
-		}
-	}
-
-	if bestMajor < 0 {
-		return 0, 0, 0, nil
-	}
-
-	return bestMajor, bestMinor, bestPatch, nil
-}
-
 func runGit(args ...string) (string, error) {
 	command := exec.Command("git", args...)
 	var stdout bytes.Buffer
@@ -364,7 +363,3 @@ func runGit(args ...string) (string, error) {
 
 	return strings.TrimSpace(stdout.String()), nil
 }
-
-const releaseUsageText = "Usage: diffx-release <major/minor/patch> [--yes] [--dry-run] [--remote origin] [--allow-dirty] [--allow-non-main]"
-
-var semverTagPattern = regexp.MustCompile(`^v([0-9]+)\.([0-9]+)\.([0-9]+)$`)

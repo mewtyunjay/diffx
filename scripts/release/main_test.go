@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"reflect"
 	"testing"
 )
 
@@ -50,14 +51,17 @@ func TestParseReleaseConfig(t *testing.T) {
 	t.Parallel()
 
 	stderr := &bytes.Buffer{}
-	cfg, version, err := parseReleaseConfig([]string{"1/2/3", "--yes", "--remote", "upstream", "--dry-run"}, stderr)
+	cfg, version, err := parseReleaseConfig(
+		[]string{"1/2/3", "--yes", "--remote", "upstream", "--dry-run", "--skip-checks", "--allow-unsynced"},
+		stderr,
+	)
 	if err != nil {
 		t.Fatalf("parseReleaseConfig returned error: %v", err)
 	}
 	if version != "1/2/3" {
 		t.Fatalf("parseReleaseConfig version = %q, want %q", version, "1/2/3")
 	}
-	if !cfg.yes || !cfg.dryRun {
+	if !cfg.yes || !cfg.dryRun || !cfg.skipChecks || !cfg.allowUnsynced {
 		t.Fatalf("parseReleaseConfig flags not parsed as expected: %#v", cfg)
 	}
 	if cfg.remote != "upstream" {
@@ -133,5 +137,44 @@ func TestNextTagForBump(t *testing.T) {
 				t.Fatalf("nextTagForBump(tags=%v, bump=%q) = %q, want %q", tt.tags, tt.bump, got, tt.want)
 			}
 		})
+	}
+}
+
+func TestLatestTag(t *testing.T) {
+	t.Parallel()
+
+	got, err := latestTag([]string{"v0.2.1", "v0.2.10", "v0.2.9", "not-a-semver"})
+	if err != nil {
+		t.Fatalf("latestTag returned error: %v", err)
+	}
+	if got != "v0.2.10" {
+		t.Fatalf("latestTag = %q, want %q", got, "v0.2.10")
+	}
+
+	empty, err := latestTag(nil)
+	if err != nil {
+		t.Fatalf("latestTag(nil) returned error: %v", err)
+	}
+	if empty != "" {
+		t.Fatalf("latestTag(nil) = %q, want empty", empty)
+	}
+}
+
+func TestFormatCommitPreview(t *testing.T) {
+	t.Parallel()
+
+	if got := formatCommitPreview("  \n ", 5); got != nil {
+		t.Fatalf("expected nil for empty log, got %#v", got)
+	}
+
+	short := formatCommitPreview("abc1234 feat: one\ndef5678 fix: two", 5)
+	if !reflect.DeepEqual(short, []string{"abc1234 feat: one", "def5678 fix: two"}) {
+		t.Fatalf("unexpected short preview: %#v", short)
+	}
+
+	truncated := formatCommitPreview("1 a\n2 b\n3 c\n4 d", 2)
+	want := []string{"1 a", "2 b", "... and 2 more commits"}
+	if !reflect.DeepEqual(truncated, want) {
+		t.Fatalf("formatCommitPreview truncated = %#v, want %#v", truncated, want)
 	}
 }
