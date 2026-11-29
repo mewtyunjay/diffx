@@ -53,6 +53,13 @@ func TestAppHandlerKeepsAPIOnGoInFrontendDevMode(t *testing.T) {
 	if !strings.Contains(recorder.Body.String(), "path is required") {
 		t.Fatalf("expected API response body, got %q", recorder.Body.String())
 	}
+
+	request = httptest.NewRequest(http.MethodGet, "/api/unknown", nil)
+	recorder = httptest.NewRecorder()
+	app.Handler().ServeHTTP(recorder, request)
+	if recorder.Code != http.StatusNotFound {
+		t.Fatalf("expected unknown API status 404, got %d", recorder.Code)
+	}
 }
 
 func TestAppHandlerProxiesFrontendRoutesInDevMode(t *testing.T) {

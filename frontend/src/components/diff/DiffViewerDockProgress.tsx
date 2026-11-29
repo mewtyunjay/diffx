@@ -1,6 +1,5 @@
-import { CheckCircle2, Circle, Sparkles } from "lucide-react"
+import { CheckCircle2, Circle } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 export type DiffViewerDockProgressItem = {
@@ -13,32 +12,23 @@ export type DiffViewerDockProgressItem = {
 type DiffViewerDockProgressProps = {
   items: DiffViewerDockProgressItem[]
   onToggleItem: (itemId: string) => void
-  onOpenQuiz: () => void
 }
 
 export function DiffViewerDockProgress({
   items,
   onToggleItem,
-  onOpenQuiz,
 }: DiffViewerDockProgressProps) {
   const completedCount = items.filter((item) => item.done).length
 
   return (
     <div className="space-y-3">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="type-title text-foreground type-data">
-            {completedCount} of {items.length} checkpoints cleared
-          </p>
-          <p className="measure-readable mt-1 type-meta text-muted-foreground">
-            Keep this slot for progress, notes, staging cues, or any other diff-scoped context.
-          </p>
-        </div>
-
-        <Button type="button" size="sm" variant="outline" onClick={onOpenQuiz}>
-          <Sparkles className="size-3.5" />
-          Quick quiz
-        </Button>
+      <div>
+        <p className="type-title text-foreground type-data">
+          {completedCount} of {items.length} checkpoints cleared
+        </p>
+        <p className="measure-readable mt-1 type-meta text-muted-foreground">
+          Keep this slot for progress, notes, staging cues, or any other diff-scoped context.
+        </p>
       </div>
 
       <div className="space-y-1.5">

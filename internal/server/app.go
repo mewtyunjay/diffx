@@ -12,7 +12,6 @@ import (
 	"diffx/internal/ai"
 	githubservice "diffx/internal/github"
 	"diffx/internal/gitstatus"
-	"diffx/internal/quiz"
 	"diffx/internal/userconfig"
 )
 
@@ -51,7 +50,6 @@ type App struct {
 	githubService     *githubservice.Service
 	pullRequestReview *pullRequestReview
 	aiService         *ai.Service
-	quizService       *quiz.Service
 	repoEvents        *repoEventHub
 	repoWatcher       *repoWatcher
 	reviewFeedback    *reviewFeedbackCoordinator
@@ -182,7 +180,6 @@ func newApp(cfg Config, repoEvents *repoEventHub) (*App, error) {
 		githubService:     githubService,
 		pullRequestReview: newPullRequestReview(githubService, service),
 		aiService:         aiService,
-		quizService:       quiz.NewService(),
 		repoEvents:        repoEvents,
 		repoWatcher:       watcher,
 		logger:            loggerWithComponent(logger, "api"),
