@@ -4,10 +4,7 @@ import "strings"
 
 type ProviderID string
 
-const (
-	ProviderCodex  ProviderID = "codex"
-	ProviderClaude ProviderID = "claude"
-)
+const ProviderCodex ProviderID = "codex"
 
 type FeatureID string
 
@@ -21,7 +18,6 @@ var allFeatures = []FeatureID{
 
 var allProviders = []ProviderID{
 	ProviderCodex,
-	ProviderClaude,
 }
 
 type FeatureProviders struct {

@@ -20,10 +20,7 @@ const (
 	maxCommitPromptFileDiffChars = 20000
 )
 
-const (
-	defaultCodexCommitModel  = "gpt-5.6-luna"
-	defaultClaudeCommitModel = "claude-sonnet-4-6"
-)
+const defaultCodexCommitModel = "gpt-5.6-luna"
 
 type Service struct {
 	repoRoot  string
@@ -221,7 +218,9 @@ func (s *Service) SuggestCommitMessage(ctx context.Context) (CommitMessageSugges
 		return CommitMessageSuggestion{}, err
 	}
 
-	message, err := s.generateCommitMessageWithProvider(ctx, provider, diffText)
+	// Use the refreshed snapshot: shared agent state can be reset to "checking"
+	// by a concurrent refresh, which clears BinaryPath.
+	message, err := s.generateCommitMessage(ctx, agentStatus.BinaryPath, diffText)
 	if err != nil {
 		return CommitMessageSuggestion{}, err
 	}
@@ -232,56 +231,22 @@ func (s *Service) SuggestCommitMessage(ctx context.Context) (CommitMessageSugges
 	}, nil
 }
 
-func (s *Service) generateCommitMessageWithProvider(
+func (s *Service) generateCommitMessage(
 	ctx context.Context,
-	provider ProviderID,
+	codexPath string,
 	diffText string,
 ) (string, error) {
-	spec, ok := s.specForProvider(provider)
-	if !ok {
-		return "", fmt.Errorf("unsupported provider %q", provider)
-	}
-
-	agents, _ := s.GetAgents()
-	agentStatus := findAgentStatus(agents, provider)
-	if agentStatus == nil || agentStatus.BinaryPath == "" {
-		return "", fmt.Errorf("provider %q is not available", provider)
-	}
-
-	prompt := buildCommitMessagePrompt(diffText)
-
-	var args []string
-	workingDir := s.repoRoot
-	switch spec.ID {
-	case ProviderCodex:
-		args = []string{
-			"exec",
-			"--model",
-			defaultCodexCommitModel,
-			"--sandbox",
-			"read-only",
-			"--skip-git-repo-check",
-			"--cd",
-			s.repoRoot,
-			prompt,
-		}
-		workingDir = ""
-	case ProviderClaude:
-		args = []string{
-			"--model",
-			defaultClaudeCommitModel,
-			"-p",
-			prompt,
-			"--output-format",
-			"text",
-			"--max-turns",
-			"2",
-			"--setting-sources",
-			"user",
-		}
-		workingDir = os.TempDir()
-	default:
-		return "", fmt.Errorf("unsupported provider %q", provider)
+	const provider = ProviderCodex
+	args := []string{
+		"exec",
+		"--model",
+		defaultCodexCommitModel,
+		"--sandbox",
+		"read-only",
+		"--skip-git-repo-check",
+		"--cd",
+		s.repoRoot,
+		buildCommitMessagePrompt(diffText),
 	}
 
 	runCtx, cancel := context.WithTimeout(ctx, 45*time.Second)
@@ -289,11 +254,11 @@ func (s *Service) generateCommitMessageWithProvider(
 
 	logger := s.logger
 	if logger != nil {
-		logger = logger.With("provider", provider, "binary", agentStatus.BinaryPath)
+		logger = logger.With("provider", provider, "binary", codexPath)
 		logger.Debug("generating commit message", "diff_chars", len(diffText))
 	}
 	started := time.Now()
-	stdout, stderr, err := s.runner.Run(runCtx, agentStatus.BinaryPath, args, workingDir)
+	stdout, stderr, err := s.runner.Run(runCtx, codexPath, args, "")
 	if err != nil {
 		diagnostic := providerFailureDiagnostic(stderr, stdout, err)
 		diagnostics.Command(runCtx, logger, "generate commit message", started, err, []byte(diagnostic))
@@ -528,16 +493,6 @@ func (s *Service) snapshotAgentsLocked() []AgentStatus {
 	}
 
 	return agents
-}
-
-func (s *Service) specForProvider(provider ProviderID) (providerSpec, bool) {
-	for _, spec := range s.specs {
-		if spec.ID == provider {
-			return spec, true
-		}
-	}
-
-	return providerSpec{}, false
 }
 
 func suggestProvider(agents []AgentStatus) ProviderID {

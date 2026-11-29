@@ -1,4 +1,4 @@
-export type AIProviderID = "codex" | "claude"
+export type AIProviderID = "codex"
 export type AIFeatureID = "commitMessage"
 
 export type FeatureProviders = {
@@ -40,11 +40,10 @@ export type AICommitMessageSuggestion = {
   message: string
 }
 
-export const AI_PROVIDER_IDS: AIProviderID[] = ["codex", "claude"]
+export const AI_PROVIDER_IDS: AIProviderID[] = ["codex"]
 
 export const AI_PROVIDER_LABELS: Record<AIProviderID, string> = {
   codex: "Codex",
-  claude: "Claude",
 }
 
 export const EMPTY_FEATURE_PROVIDERS: FeatureProviders = {
