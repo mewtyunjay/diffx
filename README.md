@@ -10,6 +10,12 @@ macOS and Linux, on Intel/AMD or ARM64:
 curl -fsSL https://github.com/mewtyunjay/diffx/releases/latest/download/install.sh | bash
 ```
 
+Or with Homebrew (once published to `mewtyunjay/homebrew-tap`):
+
+```sh
+brew install mewtyunjay/tap/diffx
+```
+
 The installer downloads a prebuilt binary, verifies its SHA-256 checksum, and installs it to `~/.local/bin/diffx`. It prints a command if that directory is missing from your `PATH`; it never edits shell configuration or sets up coding agents.
 
 You need Git and a browser. Bun and Go are only needed to build from source.
