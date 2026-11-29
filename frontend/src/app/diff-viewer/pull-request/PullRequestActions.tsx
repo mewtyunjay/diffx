@@ -136,11 +136,13 @@ export function PullRequestActions({
             />
           </label>
           <div className="flex justify-end gap-2">
-            <DialogClose asChild>
-              <Button type="button" size="sm" variant="outline">
-                Cancel
-              </Button>
-            </DialogClose>
+            <DialogClose
+              render={
+                <Button type="button" size="sm" variant="outline">
+                  Cancel
+                </Button>
+              }
+            />
             <Button type="button" size="sm" disabled={isApprovePending} onClick={handleApprove}>
               {isApprovePending ? <LoaderCircle className="size-3.5 animate-spin" /> : null}
               Approve
@@ -155,6 +157,7 @@ export function PullRequestActions({
             type="button"
             size="sm"
             disabled={isMergeDisabled}
+            aria-description={mergeDisabledReason}
             onClick={() => setMergeOpen(true)}
           >
             {isMergePending ? (
@@ -208,11 +211,13 @@ export function PullRequestActions({
             </div>
           ) : null}
           <div className="flex justify-end gap-2">
-            <DialogClose asChild>
-              <Button type="button" size="sm" variant="outline">
-                Cancel
-              </Button>
-            </DialogClose>
+            <DialogClose
+              render={
+                <Button type="button" size="sm" variant="outline">
+                  Cancel
+                </Button>
+              }
+            />
             <Button
               type="button"
               size="sm"
