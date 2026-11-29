@@ -35,11 +35,6 @@ func TestServiceUpdateSettingsRejectsUnavailableProvider(t *testing.T) {
 	t.Parallel()
 
 	homeDir := t.TempDir()
-	codexPath := filepath.Join(homeDir, "codex")
-	if err := os.WriteFile(codexPath, []byte("#!/bin/sh\n"), 0o755); err != nil {
-		t.Fatalf("write codex stub: %v", err)
-	}
-
 	service := &Service{
 		repoRoot:        t.TempDir(),
 		scopePath:       ".",
@@ -53,17 +48,6 @@ func TestServiceUpdateSettingsRejectsUnavailableProvider(t *testing.T) {
 				Label:      "Codex",
 				BinaryName: "codex-test",
 				KnownPathFunc: func(_ string) []string {
-					return []string{codexPath}
-				},
-				Probe: func(_ context.Context, _ runner, _ string) (string, error) {
-					return "headless via codex exec", nil
-				},
-			},
-			{
-				ID:         ProviderClaude,
-				Label:      "Claude",
-				BinaryName: "claude-test",
-				KnownPathFunc: func(_ string) []string {
 					return nil
 				},
 				Probe: func(_ context.Context, _ runner, _ string) (string, error) {
@@ -75,7 +59,7 @@ func TestServiceUpdateSettingsRejectsUnavailableProvider(t *testing.T) {
 	service.setCheckingStateLocked()
 
 	_, err := service.UpdateSettings(context.Background(), FeatureProviders{
-		CommitMessage: ProviderClaude,
+		CommitMessage: ProviderCodex,
 	})
 	if err == nil {
 		t.Fatal("expected validation error, got nil")
@@ -152,64 +136,6 @@ func TestServiceSuggestCommitMessageUsesConfiguredProvider(t *testing.T) {
 
 }
 
-func TestServiceSuggestCommitMessageUsesClaudeDefaultModel(t *testing.T) {
-	t.Parallel()
-
-	homeDir := t.TempDir()
-	repoRoot := createRepoWithStagedChange(t)
-	claudePath := filepath.Join(homeDir, "claude")
-	if err := os.WriteFile(claudePath, []byte("#!/bin/sh\n"), 0o755); err != nil {
-		t.Fatalf("write claude stub: %v", err)
-	}
-
-	store := configStore{store: userconfig.NewStore(homeDir)}
-	if err := store.SaveFeatureProviders(FeatureProviders{
-		CommitMessage: ProviderClaude,
-	}); err != nil {
-		t.Fatalf("save providers: %v", err)
-	}
-
-	service := &Service{
-		repoRoot:  repoRoot,
-		scopePath: ".",
-		homeDir:   homeDir,
-		store:     store,
-		runner: stubRunner{
-			stdoutByCommand: map[string]string{},
-		},
-		agentStatusByID: make(map[ProviderID]AgentStatus),
-		specs: []providerSpec{
-			{
-				ID:         ProviderClaude,
-				Label:      "Claude",
-				BinaryName: "claude-test",
-				KnownPathFunc: func(_ string) []string {
-					return []string{claudePath}
-				},
-				Probe: func(_ context.Context, _ runner, _ string) (string, error) {
-					return "headless via claude -p", nil
-				},
-			},
-		},
-	}
-	service.setCheckingStateLocked()
-
-	service.runner = serviceClaudeCommitRunner{
-		binaryPath: claudePath,
-	}
-
-	suggestion, err := service.SuggestCommitMessage(context.Background())
-	if err != nil {
-		t.Fatalf("SuggestCommitMessage returned error: %v", err)
-	}
-	if suggestion.Provider != ProviderClaude {
-		t.Fatalf("expected claude provider, got %#v", suggestion)
-	}
-	if suggestion.Message != "fix: clarify settings model defaults" {
-		t.Fatalf("unexpected commit message suggestion: %#v", suggestion)
-	}
-}
-
 func TestProviderFailureDiagnosticPrefersCodexErrorLine(t *testing.T) {
 	t.Parallel()
 
@@ -284,55 +210,6 @@ func (runner serviceCommitRunner) Run(
 	}
 
 	return "feat: improve notes content\n\nextra details", "", nil
-}
-
-type serviceClaudeCommitRunner struct {
-	binaryPath string
-}
-
-func (runner serviceClaudeCommitRunner) Run(
-	_ context.Context,
-	binaryPath string,
-	args []string,
-	_ string,
-) (string, string, error) {
-	if binaryPath != runner.binaryPath {
-		return "", "", fmt.Errorf("unexpected binary path: %s", binaryPath)
-	}
-	if len(args) < 7 {
-		return "", "", fmt.Errorf("unexpected args: %v", args)
-	}
-
-	modelValue, ok := readStringFlagValue(args, "--model")
-	if !ok {
-		return "", "", fmt.Errorf("expected --model flag in args: %v", args)
-	}
-	if modelValue != defaultClaudeCommitModel {
-		return "", "", fmt.Errorf("expected claude model %q, got %q", defaultClaudeCommitModel, modelValue)
-	}
-
-	printPromptIndex := -1
-	for index := 0; index < len(args)-1; index++ {
-		if args[index] == "-p" {
-			printPromptIndex = index + 1
-			break
-		}
-	}
-	if printPromptIndex == -1 {
-		return "", "", fmt.Errorf("expected -p prompt flag in args: %v", args)
-	}
-
-	prompt := args[printPromptIndex]
-	if !strings.Contains(prompt, "diff --git") {
-		return "", "", fmt.Errorf("expected staged diff in prompt")
-	}
-	if !strings.Contains(prompt, "Repository context:") ||
-		!strings.Contains(prompt, "Staged files:") ||
-		!strings.Contains(prompt, "Do not imitate previous commit messages") {
-		return "", "", fmt.Errorf("expected staged summary and quality rules in prompt")
-	}
-
-	return "fix: clarify settings model defaults\n\nextra context", "", nil
 }
 
 func readStringFlagValue(args []string, flag string) (string, bool) {
