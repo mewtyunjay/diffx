@@ -40,7 +40,7 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -53,11 +53,32 @@ jobs:
           bun-version: latest
 
       - name: Cache Bun packages
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('frontend/bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
+
+      - name: Install GoReleaser
+        uses: goreleaser/goreleaser-action@v7
+        with:
+          version: v2.20.3
+          install-only: true
+
+      - name: Preflight release config and Homebrew tap access
+        env:
+          HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}
+        run: |
+          goreleaser check
+          if [[ -z "${HOMEBREW_TAP_GITHUB_TOKEN}" ]]; then
+            echo "HOMEBREW_TAP_GITHUB_TOKEN secret is not set" >&2
+            exit 1
+          fi
+          can_push="$(GH_TOKEN="$HOMEBREW_TAP_GITHUB_TOKEN" gh api repos/mewtyunjay/homebrew-tap --jq '.permissions.push')"
+          if [[ "$can_push" != "true" ]]; then
+            echo "HOMEBREW_TAP_GITHUB_TOKEN does not have push access to mewtyunjay/homebrew-tap (permissions.push=$can_push)" >&2
+            exit 1
+          fi
 
       - name: Create and push tag for manual release
         if: github.event_name == 'workflow_dispatch'
@@ -67,20 +88,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch --tags origin
-          go run ./scripts/release "$RELEASE_TARGET" --yes --skip-checks --allow-unsynced --skip-fetch-tags
+          go run ./scripts/release "$RELEASE_TARGET" --yes --no-watch --skip-checks --allow-unsynced --skip-fetch-tags
 
       # GoReleaser's before hook builds the frontend once via `go generate ./frontend`.
-      - name: Publish binaries, checksums, and installer
-        uses: goreleaser/goreleaser-action@v7
-        with:
-          version: v2.20.3
-          args: release --clean
+      - name: Publish binaries, checksums, installer, and Homebrew cask
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}
+        run: goreleaser release --clean
 
       - name: Attest release artifact provenance
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: |
             dist/*.tar.gz

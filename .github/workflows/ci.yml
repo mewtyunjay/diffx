@@ -24,7 +24,7 @@ jobs:
       go: ${{ steps.filter.outputs.go }}
       release: ${{ steps.filter.outputs.release }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: github.event_name == 'pull_request'
         with:
           fetch-depth: 0
@@ -79,14 +79,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 
       - name: Cache Bun packages
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('frontend/bun.lock') }}
@@ -108,7 +108,7 @@ jobs:
 
       - name: Upload built frontend bundle
         if: needs.changes.outputs.release == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: frontend-dist
           path: frontend/dist
@@ -126,7 +126,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-go@v6
         with:
@@ -147,7 +147,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -156,16 +156,27 @@ jobs:
           go-version-file: go.mod
 
       - name: Download built frontend bundle
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: frontend-dist
           path: frontend/dist
 
-      - name: Build all release archives without publishing
+      - name: Install GoReleaser
         uses: goreleaser/goreleaser-action@v7
         with:
           version: v2.20.3
-          args: release --snapshot --clean --skip=before
+          install-only: true
+
+      - name: Validate GoReleaser config and build snapshot archives
+        run: |
+          goreleaser check
+          goreleaser release --snapshot --clean --skip=before
+
+      - name: Validate generated Homebrew cask
+        run: |
+          test -s dist/homebrew/Casks/diffx.rb
+          ruby -c dist/homebrew/Casks/diffx.rb
+          cat dist/homebrew/Casks/diffx.rb
 
       - name: Test installation from release archive
         run: |

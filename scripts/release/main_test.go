@@ -52,7 +52,7 @@ func TestParseReleaseConfig(t *testing.T) {
 
 	stderr := &bytes.Buffer{}
 	cfg, version, err := parseReleaseConfig(
-		[]string{"1/2/3", "--yes", "--remote", "upstream", "--dry-run", "--skip-checks", "--allow-unsynced"},
+		[]string{"1/2/3", "--yes", "--remote", "upstream", "--dry-run", "--no-watch", "--skip-checks", "--allow-unsynced"},
 		stderr,
 	)
 	if err != nil {
@@ -61,7 +61,7 @@ func TestParseReleaseConfig(t *testing.T) {
 	if version != "1/2/3" {
 		t.Fatalf("parseReleaseConfig version = %q, want %q", version, "1/2/3")
 	}
-	if !cfg.yes || !cfg.dryRun || !cfg.skipChecks || !cfg.allowUnsynced {
+	if !cfg.yes || !cfg.dryRun || !cfg.noWatch || !cfg.skipChecks || !cfg.allowUnsynced {
 		t.Fatalf("parseReleaseConfig flags not parsed as expected: %#v", cfg)
 	}
 	if cfg.remote != "upstream" {

@@ -46,12 +46,11 @@ homebrew_casks:
       - diffx
     homepage: https://github.com/mewtyunjay/diffx
     description: Local Git diff review app with a browser UI
-    directory: Casks
     repository:
       owner: mewtyunjay
       name: homebrew-tap
-      token: '{{ index .Env "HOMEBREW_TAP_GITHUB_TOKEN" }}'
-    skip_upload: '{{ if index .Env "HOMEBREW_TAP_GITHUB_TOKEN" }}auto{{ else }}true{{ end }}'
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    skip_upload: auto
     hooks:
       post:
         install_steps: |
