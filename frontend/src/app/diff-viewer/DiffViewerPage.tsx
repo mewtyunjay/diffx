@@ -27,7 +27,13 @@ import { useFileTreeNav } from "@/diff-viewer/hooks/useFileTreeNav"
 import { useGitActionCommands } from "@/diff-viewer/hooks/useGitActionCommands"
 import { useMergeConflictState } from "@/diff-viewer/hooks/useMergeConflictState"
 import { useSelectedDiff } from "@/diff-viewer/hooks/useSelectedDiff"
-import type { ChangedFilesResult, CommitItem, MergeMethod, PullRequestFilter, PullRequestListItem } from "@/git/types"
+import type {
+  ChangedFilesResult,
+  CommitItem,
+  MergeMethod,
+  PullRequestFilter,
+  PullRequestListItem,
+} from "@/git/types"
 import { fuzzyFilterChangedFiles } from "@/components/file-tree/fuzzy-search"
 import { AppShell } from "@/components/app-shell"
 import { FileTreePanel } from "@/components/sidebar/FileTreePanel"
@@ -49,23 +55,18 @@ export function DiffViewerPage() {
   const [renderMode, setRenderMode] = useState<"code" | "preview">("code")
   const [sidebarTab, setSidebarTab] = useState<SidebarPanelTab>("current")
   const [pullRequestFilter, setPullRequestFilter] = useState<PullRequestFilter>("open")
-  const [selectedChangeSet, setSelectedChangeSet] =
-    useState<ChangeSetSource>({ kind: "working-tree" })
-  const isPullRequestSurface = sidebarTab === "pull-request" || selectedChangeSet.kind === "pull-request"
-  const isWorkingTreeSource =
-    selectedChangeSet.kind === "working-tree" && !isPullRequestSurface
-  const selectedCommitHash =
-    selectedChangeSet.kind === "commit" ? selectedChangeSet.hash : null
+  const [selectedChangeSet, setSelectedChangeSet] = useState<ChangeSetSource>({
+    kind: "working-tree",
+  })
+  const isPullRequestSurface =
+    sidebarTab === "pull-request" || selectedChangeSet.kind === "pull-request"
+  const isWorkingTreeSource = selectedChangeSet.kind === "working-tree" && !isPullRequestSurface
+  const selectedCommitHash = selectedChangeSet.kind === "commit" ? selectedChangeSet.hash : null
   const selectedPullRequestNumber =
     selectedChangeSet.kind === "pull-request" ? selectedChangeSet.number : null
 
-  const {
-    branches,
-    branchesError,
-    isBranchesLoading,
-    refreshBranches,
-    setBranchesError,
-  } = useBranchesState()
+  const { branches, branchesError, isBranchesLoading, refreshBranches, setBranchesError } =
+    useBranchesState()
 
   const {
     baseCommit,
@@ -113,7 +114,7 @@ export function DiffViewerPage() {
 
   const filteredVisibleFiles = useMemo(
     () => fuzzyFilterChangedFiles(visibleFiles, fileSearchQuery),
-    [fileSearchQuery, visibleFiles]
+    [fileSearchQuery, visibleFiles],
   )
   const selectedFile =
     filteredVisibleFiles.find((file) => file.path === selectedFilePath) ??
@@ -129,7 +130,7 @@ export function DiffViewerPage() {
         (candidate) =>
           candidate.path === diff.path &&
           (candidate.previousPath ?? "") === (diff.previousPath ?? "") &&
-          candidate.status === diff.status
+          candidate.status === diff.status,
       )
 
       return file ? [{ file, diff }] : []
@@ -183,11 +184,7 @@ export function DiffViewerPage() {
     scrollFileWindowBy(120)
   })
 
-  const {
-    currentDisplayedDiff,
-    diffError,
-    isDiffLoading,
-  } = useSelectedDiff({
+  const { currentDisplayedDiff, diffError, isDiffLoading } = useSelectedDiff({
     baseCommit,
     initialDiffs: initialDiffPreloads,
     initialDiff: latestChangedFilesResult?.initialDiff ?? null,
@@ -235,22 +232,16 @@ export function DiffViewerPage() {
     refreshBranches,
     refreshChangedFiles,
   })
-  const {
-    commits,
-    commitsError,
-    hasMoreCommits,
-    isCommitsLoading,
-    loadMoreCommits,
-  } = useCommitsState({
-    enabled: sidebarTab === "commits",
-    currentRef,
-  })
+  const { commits, commitsError, hasMoreCommits, isCommitsLoading, loadMoreCommits } =
+    useCommitsState({
+      enabled: sidebarTab === "commits",
+      currentRef,
+    })
   const commitChangeSetState = useCommitDetailState({
     hash: selectedCommitHash,
   })
   const showConflictsTab = mergeState.inProgress && mergeState.unresolvedCount > 0
-  const activeSidebarTab =
-    sidebarTab === "conflicts" && !showConflictsTab ? "current" : sidebarTab
+  const activeSidebarTab = sidebarTab === "conflicts" && !showConflictsTab ? "current" : sidebarTab
   const {
     repo: pullRequestRepo,
     prs: pullRequests,
@@ -284,8 +275,7 @@ export function DiffViewerPage() {
   })
   const aiSettingsState = useAISettings()
   const diffViewerPreferencesState = useDiffViewerPreferences()
-  const { preferences: diffViewerPreferences, updateActivePreferences } =
-    diffViewerPreferencesState
+  const { preferences: diffViewerPreferences, updateActivePreferences } = diffViewerPreferencesState
   const commitFeatureState = aiSettingsState.featureStateByID.commitMessage
   const commitProviderStatus = commitFeatureState?.provider
     ? aiSettingsState.agentByID[commitFeatureState.provider]
@@ -309,7 +299,7 @@ export function DiffViewerPage() {
         setSelectedChangeSet({ kind: "working-tree" })
       }
     },
-    [showConflictsTab]
+    [showConflictsTab],
   )
 
   const handleSelectCommit = useCallback((commit: CommitItem) => {
@@ -336,7 +326,7 @@ export function DiffViewerPage() {
 
       return approveSelectedPullRequest(selectedPullRequestNumber, body)
     },
-    [approveSelectedPullRequest, selectedPullRequestNumber]
+    [approveSelectedPullRequest, selectedPullRequestNumber],
   )
 
   const handleMergePullRequest = useCallback(
@@ -347,7 +337,7 @@ export function DiffViewerPage() {
 
       return mergeSelectedPullRequest(selectedPullRequestNumber, method)
     },
-    [mergeSelectedPullRequest, selectedPullRequestNumber]
+    [mergeSelectedPullRequest, selectedPullRequestNumber],
   )
 
   const suggestCommitDisabledReason = resolveCommitSuggestionDisabledReason({
@@ -413,7 +403,7 @@ export function DiffViewerPage() {
 
       setBranchesError(error.message)
     },
-    [setBranchesError, setFilesError]
+    [setBranchesError, setFilesError],
   )
 
   useRepoEventsRefresh({
@@ -433,7 +423,7 @@ export function DiffViewerPage() {
     (nextViewMode: "split" | "unified") => {
       void updateActivePreferences({ viewMode: nextViewMode })
     },
-    [updateActivePreferences]
+    [updateActivePreferences],
   )
 
   const headerError =
@@ -457,14 +447,17 @@ export function DiffViewerPage() {
     (renderMode === "code" || !canPreviewSelectedFile)
   const commitDetail = commitChangeSetState.detail
   const pullRequestDiffFiles =
-    !isPullRequestDetailLoading && !pullRequestDetail?.localDiff &&
+    !isPullRequestDetailLoading &&
+    !pullRequestDetail?.localDiff &&
     pullRequestDetail?.pr.number === selectedPullRequestNumber
       ? pullRequestDetail?.files
       : undefined
   const diffFiles = isPullRequestSurface
     ? pullRequestDiffFiles
     : isWorkingTreeSource
-      ? !isFilesLoading && !filesError ? filteredVisibleFiles : undefined
+      ? !isFilesLoading && !filesError
+        ? filteredVisibleFiles
+        : undefined
       : !commitChangeSetState.isLoading && commitDetail?.commit.hash === selectedCommitHash
         ? commitDetail?.files
         : undefined
@@ -488,9 +481,7 @@ export function DiffViewerPage() {
                   <FolderTree className="size-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate type-title text-sidebar-foreground">
-                    {repoLabel}
-                  </p>
+                  <p className="truncate type-title text-sidebar-foreground">{repoLabel}</p>
                 </div>
               </div>
             </div>

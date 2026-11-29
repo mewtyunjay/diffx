@@ -59,7 +59,7 @@ export function CommitsPanel({
       {
         root: scrollRoot instanceof Element ? scrollRoot : null,
         rootMargin: "160px 0px",
-      }
+      },
     )
 
     observer.observe(sentinel)
@@ -111,7 +111,7 @@ export function CommitsPanel({
                     className={cn(
                       "flex h-11 w-full items-start gap-2 rounded-md px-1.5 py-1.5 text-left transition-colors hover:bg-[var(--surface-sidebar-hover)] focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 focus-visible:outline-none",
                       isActive &&
-                        "bg-[var(--surface-selected)] text-sidebar-foreground hover:bg-[var(--surface-selected)]"
+                        "bg-[var(--surface-selected)] text-sidebar-foreground hover:bg-[var(--surface-selected)]",
                     )}
                     data-active={isActive}
                     onClick={() => onSelectCommit(commit)}
@@ -119,14 +119,14 @@ export function CommitsPanel({
                     <GitCommitHorizontal
                       className={cn(
                         "mt-0.5 size-3.5 shrink-0 text-sidebar-foreground/38",
-                        isActive && "text-sidebar-primary/90"
+                        isActive && "text-sidebar-primary/90",
                       )}
                     />
                     <span className="min-w-0 flex-1">
                       <span
                         className={cn(
                           "block truncate type-meta font-medium text-sidebar-foreground/86",
-                          isActive && "text-sidebar-foreground"
+                          isActive && "text-sidebar-foreground",
                         )}
                       >
                         {commit.subject || "(no subject)"}
@@ -134,7 +134,7 @@ export function CommitsPanel({
                       <span
                         className={cn(
                           "mt-0.5 flex min-w-0 items-center type-mono-meta text-sidebar-foreground/45",
-                          isActive && "text-sidebar-foreground/62"
+                          isActive && "text-sidebar-foreground/62",
                         )}
                       >
                         <span className="shrink-0 text-[0.625rem] leading-none text-sidebar-primary/70">
@@ -145,7 +145,7 @@ export function CommitsPanel({
                     <span
                       className={cn(
                         "shrink-0 pt-0.5 type-mono-meta text-sidebar-foreground/38",
-                        isActive && "text-sidebar-foreground/58"
+                        isActive && "text-sidebar-foreground/58",
                       )}
                     >
                       {formattedDate}

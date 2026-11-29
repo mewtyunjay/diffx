@@ -53,7 +53,8 @@ function statusLabel(pr: PullRequestListItemType) {
 
 function statusClassName(pr: PullRequestListItemType) {
   if (pr.state === "MERGED") return "border-violet-500/25 bg-violet-500/10 text-violet-300"
-  if (pr.state === "CLOSED") return "border-sidebar-border bg-sidebar-accent/45 text-sidebar-foreground/72"
+  if (pr.state === "CLOSED")
+    return "border-sidebar-border bg-sidebar-accent/45 text-sidebar-foreground/72"
   if (pr.isDraft) {
     return "border-sidebar-border bg-sidebar-accent/55 text-sidebar-foreground/62"
   }
@@ -81,7 +82,8 @@ export function PullRequestListItem({
       ? null
       : `${pr.changedFilesCount} ${pr.changedFilesCount === 1 ? "file" : "files"}`
   const branchLabel = `${pr.headRefName} -> ${pr.baseRefName}`
-  const StatusIcon = pr.state === "MERGED" ? GitMerge : pr.state === "CLOSED" ? GitPullRequestClosed : GitPullRequest
+  const StatusIcon =
+    pr.state === "MERGED" ? GitMerge : pr.state === "CLOSED" ? GitPullRequestClosed : GitPullRequest
 
   return (
     <button
@@ -90,7 +92,7 @@ export function PullRequestListItem({
       className={cn(
         "flex w-full min-w-0 flex-col rounded-md px-1.5 py-2 text-left transition-colors hover:bg-[var(--surface-sidebar-hover)] focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 focus-visible:outline-none",
         isActive &&
-          "bg-[var(--surface-selected)] text-sidebar-foreground hover:bg-[var(--surface-selected)]"
+          "bg-[var(--surface-selected)] text-sidebar-foreground hover:bg-[var(--surface-selected)]",
       )}
       onClick={() => onSelectPullRequest(pr)}
     >
@@ -98,14 +100,14 @@ export function PullRequestListItem({
         <StatusIcon
           className={cn(
             "mt-0.5 size-3.5 shrink-0 text-sidebar-primary/70",
-            isActive && "text-sidebar-primary"
+            isActive && "text-sidebar-primary",
           )}
         />
         <span className="min-w-0 flex-1">
           <span
             className={cn(
               "block truncate type-meta font-medium text-sidebar-foreground/88",
-              isActive && "text-sidebar-foreground"
+              isActive && "text-sidebar-foreground",
             )}
             title={pr.title}
           >
@@ -129,7 +131,7 @@ export function PullRequestListItem({
         <span
           className={cn(
             "inline-flex h-5 max-w-full items-center rounded-sm border px-1.5 type-meta font-medium",
-            statusClassName(pr)
+            statusClassName(pr),
           )}
         >
           {statusLabel(pr)}

@@ -49,15 +49,7 @@ export function formatSavedAnnotationsForCopy(annotations: SavedDiffAnnotation[]
   const sorted = [...annotations].sort(sortAnnotations)
   const issueBlocks = sorted.map((annotation, index) => {
     const patch = formatPatch(annotation)
-    const patchLines =
-      patch === "none"
-        ? ["patch: none"]
-        : [
-            "patch:",
-            "```diff",
-            patch,
-            "```",
-          ]
+    const patchLines = patch === "none" ? ["patch: none"] : ["patch:", "```diff", patch, "```"]
 
     return [
       `ISSUE ${index + 1}`,

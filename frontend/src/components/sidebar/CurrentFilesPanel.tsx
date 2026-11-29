@@ -136,7 +136,7 @@ function CurrentFilesPanelControls({
               variant="outline"
               className={cn(
                 "min-w-[5.75rem] border-sidebar-border/70 bg-sidebar/60 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                isBulkStagePending && "disabled:opacity-100"
+                isBulkStagePending && "disabled:opacity-100",
               )}
               disabled={bulkActionDisabled}
               onClick={onBulkAction}
@@ -221,11 +221,11 @@ export function CurrentFilesPanel({
     : `${totalFileCount} changed ${changedFileLabel}`
   const stageAllCount = React.useMemo(
     () => files.filter((file) => file.hasUnstagedChanges).length,
-    [files]
+    [files],
   )
   const unstageAllCount = React.useMemo(
     () => files.filter((file) => file.hasStagedChanges).length,
-    [files]
+    [files],
   )
   const showUnstageAll = stageAllCount === 0 && unstageAllCount > 0
   const bulkActionLabel = showUnstageAll ? "Unstage All" : "Stage All"
@@ -298,7 +298,7 @@ export function CurrentFilesPanel({
                       "flex size-5 items-center justify-center rounded-md text-sidebar-foreground/75 transition-colors",
                       isDisabled
                         ? "cursor-not-allowed opacity-45"
-                        : "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                        : "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
                     )}
                     disabled={isDisabled}
                     onClick={(event) => {

@@ -14,9 +14,7 @@ export type DraftTarget = {
   side: AnnotationSide
 }
 
-export type RenderedAnnotationMetadata =
-  | { kind: "draft" }
-  | { kind: "saved"; comment: string }
+export type RenderedAnnotationMetadata = { kind: "draft" } | { kind: "saved"; comment: string }
 
 type AnnotationDraftDiff = Pick<PreparedFileDiffResult, "path" | "previousPath" | "status">
 
@@ -52,15 +50,17 @@ export function useAnnotationDraftState({
   const lineNumber = draft?.lineNumber
   const side = draft?.side
   const draftTarget = useMemo<DraftTarget | null>(
-    () => lineNumber == null || side == null ? null : { lineNumber, side },
-    [lineNumber, side]
+    () => (lineNumber == null || side == null ? null : { lineNumber, side }),
+    [lineNumber, side],
   )
   const draftText = draft?.comment ?? ""
 
   const savedAnnotationMap = useMemo(
     () =>
-      new Map(savedAnnotations.map((annotation) => [createAnnotationTargetKey(annotation), annotation])),
-    [savedAnnotations]
+      new Map(
+        savedAnnotations.map((annotation) => [createAnnotationTargetKey(annotation), annotation]),
+      ),
+    [savedAnnotations],
   )
 
   const setStoredDraft = useCallback(
@@ -68,7 +68,7 @@ export function useAnnotationDraftState({
       setDraft(nextDraft)
       onDraftChange?.(nextDraft)
     },
-    [onDraftChange]
+    [onDraftChange],
   )
 
   const openDraft = useCallback(
@@ -85,7 +85,7 @@ export function useAnnotationDraftState({
       const existingAnnotation = savedAnnotationMap.get(createAnnotationTargetKey(target))
       setStoredDraft(createDraftDiffAnnotation(diff, target, existingAnnotation?.comment ?? ""))
     },
-    [diff, draftTarget, savedAnnotationMap, setStoredDraft]
+    [diff, draftTarget, savedAnnotationMap, setStoredDraft],
   )
 
   const lineAnnotations = useMemo<DiffLineAnnotation<RenderedAnnotationMetadata>[]>(() => {
@@ -126,7 +126,7 @@ export function useAnnotationDraftState({
 
       setStoredDraft(createDraftDiffAnnotation(diff, draftTarget, value))
     },
-    [diff, draftTarget, setStoredDraft]
+    [diff, draftTarget, setStoredDraft],
   )
 
   const saveDraft = useCallback(() => {

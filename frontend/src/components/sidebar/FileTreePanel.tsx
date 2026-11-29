@@ -95,9 +95,8 @@ export function FileTreePanel({
   })
 
   const visiblePanelTabs = React.useMemo(
-    () =>
-      SIDEBAR_PANEL_TABS.filter((tab) => tab.id !== "conflicts" || showConflictsTab),
-    [showConflictsTab]
+    () => SIDEBAR_PANEL_TABS.filter((tab) => tab.id !== "conflicts" || showConflictsTab),
+    [showConflictsTab],
   )
   const activeTabDefinition =
     visiblePanelTabs.find((tab) => tab.id === activeTab) ?? visiblePanelTabs[0]
@@ -114,7 +113,7 @@ export function FileTreePanel({
       setTabDirection(nextIndex > currentIndex ? "forward" : "backward")
       onActiveTabChange(nextTab)
     },
-    [activeTab, onActiveTabChange, visiblePanelTabs]
+    [activeTab, onActiveTabChange, visiblePanelTabs],
   )
 
   return (
@@ -134,7 +133,7 @@ export function FileTreePanel({
           aria-label={activeTabDefinition.label}
           className={cn(
             "px-2 pb-2 duration-200 ease-out animate-in fade-in-0 motion-reduce:animate-none",
-            tabDirection === "forward" ? "slide-in-from-right-2" : "slide-in-from-left-2"
+            tabDirection === "forward" ? "slide-in-from-right-2" : "slide-in-from-left-2",
           )}
         >
           {activeTab === "current" ? (

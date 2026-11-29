@@ -46,10 +46,7 @@ export function normalizeKeys(keys: readonly ShortcutKey[]): ShortcutKey[] {
   return [...modifiers, ...literals]
 }
 
-export function matchesShortcut(
-  event: KeyboardEvent,
-  keys: readonly ShortcutKey[]
-): boolean {
+export function matchesShortcut(event: KeyboardEvent, keys: readonly ShortcutKey[]): boolean {
   const wantMeta = keys.includes("meta")
   const wantCtrl = keys.includes("ctrl")
   const wantAlt = keys.includes("alt")

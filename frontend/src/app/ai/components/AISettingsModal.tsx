@@ -74,12 +74,11 @@ export function AISettingsModal({
   const selectedProvider = draftProviders.commitMessage
   const selectableProviderCount = useMemo(
     () => agents.filter((agent) => agent.selectable).length,
-    [agents]
+    [agents],
   )
 
   const isSelectDisabled = isLoading || isSaving || isCheckingAgents || agents.length === 0
-  const isDiffViewerSelectDisabled =
-    isDiffViewerPreferencesLoading || isDiffViewerPreferencesSaving
+  const isDiffViewerSelectDisabled = isDiffViewerPreferencesLoading || isDiffViewerPreferencesSaving
   const isAnySaving = isSaving || isDiffViewerPreferencesSaving
   const hasAnyLocalEdits = hasLocalEdits || hasDiffViewerPreferenceEdits
   const selectedProviderIsSelectable =
@@ -262,7 +261,7 @@ export function AISettingsModal({
                       "rounded-md px-2 py-0.5 text-[11px] font-medium",
                       agent.selectable
                         ? "bg-emerald-500/15 text-emerald-300"
-                        : "bg-amber-500/15 text-amber-300"
+                        : "bg-amber-500/15 text-amber-300",
                     )}
                   >
                     {agent.selectable ? "Headless ready" : "Unavailable"}

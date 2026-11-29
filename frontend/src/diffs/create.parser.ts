@@ -1,8 +1,4 @@
-import {
-  parseDiffFromFile,
-  type FileContents,
-  type SupportedLanguages,
-} from "@pierre/diffs"
+import { parseDiffFromFile, type FileContents, type SupportedLanguages } from "@pierre/diffs"
 
 import type { FileDiffResult } from "@/git/types"
 
@@ -22,7 +18,7 @@ function createFileVersion(
   name: string,
   contents: string,
   cacheKey: string,
-  language: SupportedLanguages
+  language: SupportedLanguages,
 ): FileContents {
   return {
     name,
@@ -45,7 +41,7 @@ export function prepareFileDiff(diff: FileDiffResult): PreparedFileDiffResult {
         createFileVersion(diff.after.name, diff.after.contents, diff.after.cacheKey, language),
         {
           context: DIFF_CONTEXT_LINES,
-        }
+        },
       )
     } catch {
       parsedDiff = null
@@ -59,11 +55,11 @@ export function prepareFileDiff(diff: FileDiffResult): PreparedFileDiffResult {
             diff.stagedAfter.name,
             diff.stagedAfter.contents,
             diff.stagedAfter.cacheKey,
-            language
+            language,
           ),
           {
             context: DIFF_CONTEXT_LINES,
-          }
+          },
         )
       } catch {
         stagedParsedDiff = null

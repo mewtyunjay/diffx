@@ -45,7 +45,11 @@ export function RenderedFilePane({ diff }: { diff: PreparedFileDiffResult }) {
   const kind = getFilePreviewKind(diff.path)
 
   if (diff.status === "deleted") {
-    return <DiffPlaceholder>This file was deleted, so there is no final file to preview.</DiffPlaceholder>
+    return (
+      <DiffPlaceholder>
+        This file was deleted, so there is no final file to preview.
+      </DiffPlaceholder>
+    )
   }
 
   const version = diff.after

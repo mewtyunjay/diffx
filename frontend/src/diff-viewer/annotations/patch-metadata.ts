@@ -18,7 +18,7 @@ function trimTrailingLineBreak(value: string) {
 
 export function renderHunkPatch(
   hunk: ParsedHunk,
-  linesBySide: { additions: string[]; deletions: string[] }
+  linesBySide: { additions: string[]; deletions: string[] },
 ) {
   const lines: string[] = []
   if (hunk.hunkSpecs) {
@@ -52,7 +52,7 @@ export function renderHunkPatch(
 
 export function findPatchMetadataForAnnotation(
   diff: Pick<PreparedFileDiffResult, "parsedDiff">,
-  target: Pick<SavedAnnotationTarget, "lineNumber" | "side">
+  target: Pick<SavedAnnotationTarget, "lineNumber" | "side">,
 ): SavedDiffPatchMetadata | undefined {
   const hunks = diff.parsedDiff?.hunks
   if (!hunks) {
@@ -62,7 +62,7 @@ export function findPatchMetadataForAnnotation(
   const hunkIndex = hunks.findIndex((hunk) =>
     target.side === "additions"
       ? isLineWithinRange(target.lineNumber, hunk.additionStart, hunk.additionCount)
-      : isLineWithinRange(target.lineNumber, hunk.deletionStart, hunk.deletionCount)
+      : isLineWithinRange(target.lineNumber, hunk.deletionStart, hunk.deletionCount),
   )
 
   if (hunkIndex < 0) {

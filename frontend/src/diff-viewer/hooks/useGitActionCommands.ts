@@ -62,7 +62,7 @@ export function useGitActionCommands({
         setStagePendingPaths((current) => current.filter((path) => path !== file.path))
       }
     },
-    [refreshChangedFiles]
+    [refreshChangedFiles],
   )
 
   const handleBulkStage = useCallback(
@@ -89,7 +89,7 @@ export function useGitActionCommands({
             error,
             mode === "unstage"
               ? "Unable to update the staged files."
-              : "Unable to stage the changed files."
+              : "Unable to stage the changed files.",
           ),
         })
       } finally {
@@ -97,20 +97,20 @@ export function useGitActionCommands({
         setIsBulkStagePending(false)
       }
     },
-    [refreshChangedFiles]
+    [refreshChangedFiles],
   )
 
   const handleStageAll = useCallback(() => {
     void handleBulkStage(
       files.filter((file) => file.hasUnstagedChanges),
-      "stage"
+      "stage",
     )
   }, [files, handleBulkStage])
 
   const handleUnstageAll = useCallback(() => {
     void handleBulkStage(
       files.filter((file) => file.hasStagedChanges),
-      "unstage"
+      "unstage",
     )
   }, [files, handleBulkStage])
 
@@ -132,7 +132,7 @@ export function useGitActionCommands({
         setDiscardPendingPaths((current) => current.filter((path) => path !== file.path))
       }
     },
-    [refreshChangedFiles]
+    [refreshChangedFiles],
   )
 
   const handleHunkAction = useCallback(
@@ -160,28 +160,28 @@ export function useGitActionCommands({
             error,
             mode === "accept"
               ? `Unable to stage the selected hunk in ${input.path}.`
-              : `Unable to revert the selected hunk in ${input.path}.`
+              : `Unable to revert the selected hunk in ${input.path}.`,
           ),
         })
       } finally {
         setHunkActionPendingKey((current) => (current === pendingKey ? null : current))
       }
     },
-    [refreshChangedFiles]
+    [refreshChangedFiles],
   )
 
   const handleAcceptHunk = useCallback(
     (input: HunkActionInput) => {
       void handleHunkAction(input, "accept")
     },
-    [handleHunkAction]
+    [handleHunkAction],
   )
 
   const handleRejectHunk = useCallback(
     (input: HunkActionInput) => {
       void handleHunkAction(input, "reject")
     },
-    [handleHunkAction]
+    [handleHunkAction],
   )
 
   const handleCommit = useCallback(async () => {
@@ -223,7 +223,7 @@ export function useGitActionCommands({
           : `Pushed ${result.remoteRef}.`,
         {
           id: pushToastId,
-        }
+        },
       )
       await Promise.all([refreshChangedFiles(), refreshBranches()])
     } catch (error) {
@@ -317,7 +317,7 @@ export function useGitActionCommands({
         setIsCheckoutPending(false)
       }
     },
-    [currentBranch, files.length, refreshBranches, refreshChangedFiles]
+    [currentBranch, files.length, refreshBranches, refreshChangedFiles],
   )
 
   return useMemo(
@@ -367,6 +367,6 @@ export function useGitActionCommands({
       hunkActionPendingKey,
       discardPendingPaths,
       stagePendingPaths,
-    ]
+    ],
   )
 }

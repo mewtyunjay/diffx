@@ -18,8 +18,12 @@ export function DiffTotals({ files }: { files: ChangedFileItem[] }) {
       title={label}
       className="flex shrink-0 items-center gap-2 whitespace-nowrap type-meta type-data font-medium"
     >
-      <span aria-hidden="true" className="diff-toolbar-additions">+{additions}</span>
-      <span aria-hidden="true" className="diff-toolbar-deletions">−{deletions}</span>
+      <span aria-hidden="true" className="diff-toolbar-additions">
+        +{additions}
+      </span>
+      <span aria-hidden="true" className="diff-toolbar-deletions">
+        −{deletions}
+      </span>
     </span>
   )
 }

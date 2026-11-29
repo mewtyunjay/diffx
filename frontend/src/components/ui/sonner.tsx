@@ -1,10 +1,5 @@
 import type { ReactNode } from "react"
-import {
-  AlertTriangle,
-  CheckCircle2,
-  LoaderCircle,
-  OctagonX,
-} from "lucide-react"
+import { AlertTriangle, CheckCircle2, LoaderCircle, OctagonX } from "lucide-react"
 import {
   Toaster as Sonner,
   toast as sonnerToast,
@@ -20,7 +15,7 @@ const toastClassNames = {
     "data-[swipe=move]:transition-none data-[swipe=cancel]:transition-[transform,opacity]",
     "data-[swipe=end]:animate-out data-[swipe=end]:fade-out-0 data-[swipe=end]:slide-out-to-right-full",
     "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-right-2",
-    "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-right-2"
+    "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-right-2",
   ),
   title: "type-meta leading-5 font-medium tracking-[-0.01em] whitespace-normal break-words",
   description: "type-meta text-muted-foreground whitespace-normal break-words",

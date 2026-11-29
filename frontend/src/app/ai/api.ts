@@ -46,6 +46,6 @@ export async function suggestCommitMessage(signal?: AbortSignal) {
   return postJSON<AICommitMessageSuggestion>(
     "/api/ai/features/commit-message/suggest",
     undefined,
-    signal
+    signal,
   )
 }

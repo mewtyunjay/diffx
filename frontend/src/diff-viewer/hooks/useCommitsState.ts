@@ -36,7 +36,7 @@ export function useCommitsState({ enabled, currentRef }: UseCommitsStateOptions)
       }
 
       setCommits((currentCommits) =>
-        offset === 0 ? result.commits : [...currentCommits, ...result.commits]
+        offset === 0 ? result.commits : [...currentCommits, ...result.commits],
       )
       setCommitsError(null)
       setHasMoreCommits(result.hasMore)
@@ -67,7 +67,7 @@ export function useCommitsState({ enabled, currentRef }: UseCommitsStateOptions)
       setHasMoreCommits(false)
       return loadCommitPage(0, signal)
     },
-    [loadCommitPage]
+    [loadCommitPage],
   )
 
   const loadMoreCommits = useCallback(async () => {

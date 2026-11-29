@@ -55,7 +55,7 @@ type WorkingTreeSurfaceProps = {
   savedAnnotations: SavedDiffAnnotation[]
   onSaveAnnotation: (
     target: Pick<SavedDiffAnnotation, "side" | "lineNumber">,
-    comment: string
+    comment: string,
   ) => void
   onDeleteAnnotation: (target: Pick<SavedDiffAnnotation, "side" | "lineNumber">) => void
   hunkActionPendingKey: string | null

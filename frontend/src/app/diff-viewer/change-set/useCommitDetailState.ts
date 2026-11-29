@@ -66,7 +66,7 @@ export function useCommitDetailState({ hash }: UseCommitDetailStateOptions) {
 
       return fetchDiffForSource({ kind: "commit", hash }, file, signal)
     },
-    [hash]
+    [hash],
   )
 
   return {

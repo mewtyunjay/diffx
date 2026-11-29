@@ -26,7 +26,7 @@ export function FileTreeFileIcon({ path, language, className }: FileIconProps) {
       aria-hidden="true"
       className={cn(
         "inline-flex size-4 shrink-0 items-center justify-center [&_svg]:block [&_svg]:size-4",
-        className
+        className,
       )}
       dangerouslySetInnerHTML={{ __html: icon.svg }}
     />

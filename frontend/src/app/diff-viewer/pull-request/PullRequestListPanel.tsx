@@ -1,10 +1,4 @@
-import {
-  AlertCircle,
-  CheckCircle2,
-  GitBranch,
-  LoaderCircle,
-  RefreshCw,
-} from "lucide-react"
+import { AlertCircle, CheckCircle2, GitBranch, LoaderCircle, RefreshCw } from "lucide-react"
 
 import { PullRequestListItem as PullRequestListRow } from "@/app/diff-viewer/pull-request/PullRequestListItem"
 import type {
@@ -95,9 +89,7 @@ export function PullRequestListPanel({
                 {prs.length} {filter} {prs.length === 1 ? "PR" : "PRs"}
               </p>
             </div>
-            <p className="mt-0.5 truncate type-mono-meta text-sidebar-foreground/38">
-              {repoLabel}
-            </p>
+            <p className="mt-0.5 truncate type-mono-meta text-sidebar-foreground/38">{repoLabel}</p>
           </div>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -120,7 +112,11 @@ export function PullRequestListPanel({
             </TooltipContent>
           </Tooltip>
         </div>
-        <div className="surface-segmented mt-2 flex gap-0.5 p-0.5" role="group" aria-label="Pull request state">
+        <div
+          className="surface-segmented mt-2 flex gap-0.5 p-0.5"
+          role="group"
+          aria-label="Pull request state"
+        >
           {(["open", "closed"] as const).map((option) => (
             <Button
               key={option}
@@ -152,10 +148,7 @@ export function PullRequestListPanel({
       ) : null}
 
       {!isLoading && !error && !hasIntegrationError && prs.length === 0 ? (
-        <PullRequestListMessage
-          Icon={CheckCircle2}
-          title={`No ${filter} pull requests`}
-        />
+        <PullRequestListMessage Icon={CheckCircle2} title={`No ${filter} pull requests`} />
       ) : null}
 
       {prs.length > 0 ? (
@@ -178,7 +171,6 @@ export function PullRequestListPanel({
           <p className="type-meta">Refreshing PRs</p>
         </div>
       ) : null}
-
     </div>
   )
 }

@@ -22,7 +22,7 @@ type DiffPaneProps = {
   clearDraftToken: number
   onSaveAnnotation: (
     target: Pick<SavedDiffAnnotation, "side" | "lineNumber">,
-    comment: string
+    comment: string,
   ) => void
   onDeleteAnnotation: (target: Pick<SavedDiffAnnotation, "side" | "lineNumber">) => void
   enableHunkActions: boolean
@@ -51,7 +51,9 @@ export function DiffPane({
   onAcceptHunk,
   onRejectHunk,
 }: DiffPaneProps) {
-  const [draftsByDiff, setDraftsByDiff] = useState<Record<string, DraftDiffAnnotation | undefined>>({})
+  const [draftsByDiff, setDraftsByDiff] = useState<Record<string, DraftDiffAnnotation | undefined>>(
+    {},
+  )
 
   if (!diff) {
     if (hasSelectedFile) {
@@ -66,11 +68,19 @@ export function DiffPane({
   }
 
   if (diff.binary) {
-    return <DiffPlaceholder>Binary files are not rendered in the inline diff viewer yet.</DiffPlaceholder>
+    return (
+      <DiffPlaceholder>
+        Binary files are not rendered in the inline diff viewer yet.
+      </DiffPlaceholder>
+    )
   }
 
   if (diff.tooLarge) {
-    return <DiffPlaceholder>This file is too large for the fast inline diff path right now.</DiffPlaceholder>
+    return (
+      <DiffPlaceholder>
+        This file is too large for the fast inline diff path right now.
+      </DiffPlaceholder>
+    )
   }
 
   if (diff.isPureRename) {

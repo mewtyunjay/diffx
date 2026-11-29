@@ -1,10 +1,7 @@
 import type { FileDiffResult } from "@/git/types"
 
 import PrepareDiffWorker from "@/diffs/create.worker.ts?worker"
-import {
-  type PreparedFileDiffResult,
-  type PrepareDiffWorkerResponse,
-} from "@/diffs/create"
+import { type PreparedFileDiffResult, type PrepareDiffWorkerResponse } from "@/diffs/create"
 
 type PendingRequest = {
   resolve: (diff: PreparedFileDiffResult) => void

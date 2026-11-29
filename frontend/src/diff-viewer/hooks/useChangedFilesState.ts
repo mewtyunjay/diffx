@@ -49,9 +49,10 @@ export function useChangedFilesState({ onApplyResult }: UseChangedFilesStateOpti
   const applyChangedFilesResult = useCallback(
     (result: ChangedFilesResult) => {
       const nextSelectedPath =
-        selectedFilePathRef.current && result.files.some((file) => file.path === selectedFilePathRef.current)
+        selectedFilePathRef.current &&
+        result.files.some((file) => file.path === selectedFilePathRef.current)
           ? selectedFilePathRef.current
-          : result.files[0]?.path ?? null
+          : (result.files[0]?.path ?? null)
 
       setComparisonMode(result.mode)
       setBaseCommit(result.baseCommit)
@@ -68,7 +69,7 @@ export function useChangedFilesState({ onApplyResult }: UseChangedFilesStateOpti
 
       onApplyResult?.(result)
     },
-    [onApplyResult]
+    [onApplyResult],
   )
 
   const refreshChangedFiles = useCallback(
@@ -77,7 +78,7 @@ export function useChangedFilesState({ onApplyResult }: UseChangedFilesStateOpti
       applyChangedFilesResult(result)
       return result
     },
-    [applyChangedFilesResult, selectedBaseRef]
+    [applyChangedFilesResult, selectedBaseRef],
   )
 
   useEffect(() => {

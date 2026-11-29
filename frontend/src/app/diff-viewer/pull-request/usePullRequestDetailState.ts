@@ -13,37 +13,42 @@ export function usePullRequestDetailState({ number }: UsePullRequestDetailStateO
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
 
-  const refresh = useCallback(async (signal?: AbortSignal) => {
-    if (number == null) {
-      setDetail(null)
-      setError(null)
-      setIsLoading(false)
-      return
-    }
-
-    setIsLoading(true)
-    setError(null)
-
-    try {
-      const result = await fetchPullRequestDetail(number, signal)
-      if (signal?.aborted) {
-        return
-      }
-
-      setDetail(result)
-    } catch (requestError) {
-      if (signal?.aborted) {
-        return
-      }
-
-      setDetail(null)
-      setError(requestError instanceof Error ? requestError.message : "Unable to load pull request.")
-    } finally {
-      if (!signal?.aborted) {
+  const refresh = useCallback(
+    async (signal?: AbortSignal) => {
+      if (number == null) {
+        setDetail(null)
+        setError(null)
         setIsLoading(false)
+        return
       }
-    }
-  }, [number])
+
+      setIsLoading(true)
+      setError(null)
+
+      try {
+        const result = await fetchPullRequestDetail(number, signal)
+        if (signal?.aborted) {
+          return
+        }
+
+        setDetail(result)
+      } catch (requestError) {
+        if (signal?.aborted) {
+          return
+        }
+
+        setDetail(null)
+        setError(
+          requestError instanceof Error ? requestError.message : "Unable to load pull request.",
+        )
+      } finally {
+        if (!signal?.aborted) {
+          setIsLoading(false)
+        }
+      }
+    },
+    [number],
+  )
 
   useEffect(() => {
     if (number == null) {
@@ -69,7 +74,7 @@ export function usePullRequestDetailState({ number }: UsePullRequestDetailStateO
 
       return fetchDiffForSource({ kind: "pull-request", number }, file, signal)
     },
-    [number]
+    [number],
   )
 
   return {

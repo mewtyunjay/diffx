@@ -16,7 +16,7 @@ export function SidebarPanelStickyHeader({
       className={cn(
         "sticky top-0 z-20 -mx-2 mb-2 border-b bg-sidebar px-2 pb-2 transition-colors",
         showDivider ? "border-sidebar-border/50" : "border-transparent",
-        className
+        className,
       )}
       {...props}
     />

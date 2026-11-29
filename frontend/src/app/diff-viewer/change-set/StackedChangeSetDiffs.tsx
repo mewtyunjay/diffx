@@ -5,7 +5,10 @@ import { CodeView } from "@pierre/diffs/react"
 import type { ChangedFileItem } from "@/git/types"
 import type { ChangeSetFileDiffLoader } from "@/app/diff-viewer/change-set/types"
 import { useStackedChangeSetDiffs } from "@/app/diff-viewer/change-set/useStackedChangeSetDiffs"
-import { StackedDiffFileHeader, StackedDiffFileStatus } from "@/app/diff-viewer/change-set/StackedDiffFileSection"
+import {
+  StackedDiffFileHeader,
+  StackedDiffFileStatus,
+} from "@/app/diff-viewer/change-set/StackedDiffFileSection"
 import "@/components/diff/diff-pane-theme.css"
 
 type StackedChangeSetDiffsProps = {
@@ -43,71 +46,86 @@ function StackedDiffViewer({
   const filesByPath = useMemo(() => new Map(files.map((file) => [file.path, file])), [files])
 
   const updateReviewState = useCallback((path: string, updates: Partial<FileReviewState>) => {
-    setReviewedFiles((current) => new Map(current).set(path, {
-      ...(current.get(path) ?? INITIAL_REVIEW_STATE),
-      ...updates,
-    }))
+    setReviewedFiles((current) =>
+      new Map(current).set(path, {
+        ...(current.get(path) ?? INITIAL_REVIEW_STATE),
+        ...updates,
+      }),
+    )
   }, [])
 
-  const items = useMemo<CodeViewItem<undefined>[]>(() => files.map((file) => {
-    const state = diffStates.get(file.path)
-    const diff = state?.status === "loaded" ? state.diff.parsedDiff : null
-    const collapsed = reviewedFiles.get(file.path)?.collapsed ?? false
+  const items = useMemo<CodeViewItem<undefined>[]>(
+    () =>
+      files.map((file) => {
+        const state = diffStates.get(file.path)
+        const diff = state?.status === "loaded" ? state.diff.parsedDiff : null
+        const collapsed = reviewedFiles.get(file.path)?.collapsed ?? false
 
-    return {
-      id: file.path,
-      type: "diff",
-      fileDiff: diff ?? EMPTY_DIFF,
-      annotations: diff ? undefined : FILE_STATUS_ANNOTATION,
-      collapsed,
-      version: (diff ? 2 : 0) + Number(collapsed),
-    }
-  }), [files, diffStates, reviewedFiles])
+        return {
+          id: file.path,
+          type: "diff",
+          fileDiff: diff ?? EMPTY_DIFF,
+          annotations: diff ? undefined : FILE_STATUS_ANNOTATION,
+          collapsed,
+          version: (diff ? 2 : 0) + Number(collapsed),
+        }
+      }),
+    [files, diffStates, reviewedFiles],
+  )
 
-  const options = useMemo(() => ({
-    stickyHeaders: true,
-    diffStyle: viewMode,
-    diffIndicators: "bars" as const,
-    overflow: "wrap" as const,
-    hunkSeparators: "line-info" as const,
-    expandUnchanged: expandAll,
-    expansionLineCount: 20,
-    maxLineDiffLength: 300,
-    layout: { paddingTop: 0, paddingBottom: 0, gap: 0 },
-    itemMetrics: { lineHeight: 21, diffHeaderHeight: 37 },
-  }), [expandAll, viewMode])
+  const options = useMemo(
+    () => ({
+      stickyHeaders: true,
+      diffStyle: viewMode,
+      diffIndicators: "bars" as const,
+      overflow: "wrap" as const,
+      hunkSeparators: "line-info" as const,
+      expandUnchanged: expandAll,
+      expansionLineCount: 20,
+      maxLineDiffLength: 300,
+      layout: { paddingTop: 0, paddingBottom: 0, gap: 0 },
+      itemMetrics: { lineHeight: 21, diffHeaderHeight: 37 },
+    }),
+    [expandAll, viewMode],
+  )
 
-  const renderReviewHeader = useCallback(() => (
-    <>
-      {header}
-      {files.length === 0 ? (
-        <div className="flex min-h-64 items-center justify-center px-6 text-center type-meta text-muted-foreground">
-          No changed files.
-        </div>
-      ) : null}
-    </>
-  ), [files.length, header])
+  const renderReviewHeader = useCallback(
+    () => (
+      <>
+        {header}
+        {files.length === 0 ? (
+          <div className="flex min-h-64 items-center justify-center px-6 text-center type-meta text-muted-foreground">
+            No changed files.
+          </div>
+        ) : null}
+      </>
+    ),
+    [files.length, header],
+  )
 
-  const renderFileHeader = useCallback((item: CodeViewItem<undefined>) => {
-    const file = filesByPath.get(item.id)
-    if (!file) {
-      return null
-    }
+  const renderFileHeader = useCallback(
+    (item: CodeViewItem<undefined>) => {
+      const file = filesByPath.get(item.id)
+      if (!file) {
+        return null
+      }
 
-    const { collapsed, viewed } = reviewedFiles.get(item.id) ?? INITIAL_REVIEW_STATE
-    return (
-      <StackedDiffFileHeader
-        file={file}
-        state={diffStates.get(item.id)}
-        collapsed={collapsed}
-        viewed={viewed}
-        scopePath={scopePath}
-        onToggle={() => updateReviewState(item.id, { collapsed: !collapsed })}
-        onViewedChange={(viewed) => updateReviewState(item.id, { viewed, collapsed: viewed })}
-        onVisible={ensureDiff}
-      />
-    )
-  }, [diffStates, ensureDiff, filesByPath, reviewedFiles, scopePath, updateReviewState])
+      const { collapsed, viewed } = reviewedFiles.get(item.id) ?? INITIAL_REVIEW_STATE
+      return (
+        <StackedDiffFileHeader
+          file={file}
+          state={diffStates.get(item.id)}
+          collapsed={collapsed}
+          viewed={viewed}
+          scopePath={scopePath}
+          onToggle={() => updateReviewState(item.id, { collapsed: !collapsed })}
+          onViewedChange={(viewed) => updateReviewState(item.id, { viewed, collapsed: viewed })}
+          onVisible={ensureDiff}
+        />
+      )
+    },
+    [diffStates, ensureDiff, filesByPath, reviewedFiles, scopePath, updateReviewState],
+  )
 
   return (
     <CodeView
@@ -117,7 +135,9 @@ function StackedDiffViewer({
       options={options}
       renderCodeViewHeader={renderReviewHeader}
       renderCustomHeader={renderFileHeader}
-      renderAnnotation={(_annotation, _file, item) => <StackedDiffFileStatus state={diffStates.get(item.id)} />}
+      renderAnnotation={(_annotation, _file, item) => (
+        <StackedDiffFileStatus state={diffStates.get(item.id)} />
+      )}
     />
   )
 }

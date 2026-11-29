@@ -130,13 +130,7 @@ function CommitFact({ Icon, label, value, isMono = false }: CommitFactProps) {
   )
 }
 
-function CopyableCommitShortHash({
-  fullHash,
-  shortHash,
-}: {
-  fullHash: string
-  shortHash: string
-}) {
+function CopyableCommitShortHash({ fullHash, shortHash }: { fullHash: string; shortHash: string }) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -176,11 +170,7 @@ export function CommitDetailPane({
 
   if (error) {
     return (
-      <CommitPaneMessage
-        Icon={AlertCircle}
-        title="Unable to load commit"
-        description={error}
-      />
+      <CommitPaneMessage Icon={AlertCircle} title="Unable to load commit" description={error} />
     )
   }
 
@@ -201,7 +191,7 @@ export function CommitDetailPane({
 
   return (
     <StackedChangeSetDiffs
-      header={(
+      header={
         <header className="border-b border-border/70 bg-background px-5 py-4">
           <div className="flex min-w-0 flex-wrap items-start justify-between gap-4">
             <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -229,12 +219,16 @@ export function CommitDetailPane({
           </div>
 
           <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2">
-            <CommitFact Icon={UserRound} label="Author" value={detail.commit.authorName || "Unknown"} />
+            <CommitFact
+              Icon={UserRound}
+              label="Author"
+              value={detail.commit.authorName || "Unknown"}
+            />
             <CommitFact Icon={CalendarClock} label="Date" value={formattedDate || "Unknown"} />
             <CommitFact Icon={GitCommitHorizontal} label="Files" value={fileCountLabel} />
           </div>
         </header>
-      )}
+      }
       expandAll={detailMode === "fullFile"}
       files={detail.files}
       loadFileDiff={loadFileDiff}

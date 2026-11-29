@@ -1,6 +1,4 @@
-import {
-  subscribeRepoEvents,
-} from "@/git/api"
+import { subscribeRepoEvents } from "@/git/api"
 import type { RepoChangedEvent } from "@/git/types"
 import { useEffect, useRef } from "react"
 
@@ -91,7 +89,7 @@ export function useRepoEventsRefresh({
               "files",
               controller.signal,
               onErrorRef.current,
-              cancelled
+              cancelled,
             )
             break
           }
@@ -103,7 +101,7 @@ export function useRepoEventsRefresh({
               "branches",
               controller.signal,
               onErrorRef.current,
-              cancelled
+              cancelled,
             )
             break
           }
@@ -115,7 +113,7 @@ export function useRepoEventsRefresh({
               "commits",
               controller.signal,
               onErrorRef.current,
-              cancelled
+              cancelled,
             )
             break
           }

@@ -23,7 +23,7 @@ export async function fetchDiffViewerPreferences(signal?: AbortSignal) {
 
 export async function updateDiffViewerPreferences(
   preferences: DiffViewerPreferences,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ) {
   const response = await fetch("/api/settings/diff-viewer/update", {
     method: "POST",

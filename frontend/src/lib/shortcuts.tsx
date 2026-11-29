@@ -229,7 +229,7 @@ export function ShortcutsProvider({ children }: { children: ReactNode }) {
       }, SEQUENCE_TIMEOUT_MS)
       pendingSequenceRef.current = { shortcut, index, timeoutID }
     },
-    [clearPendingSequence]
+    [clearPendingSequence],
   )
 
   const registerHandler = useCallback((id: ShortcutId, handler: () => void) => {
@@ -251,7 +251,7 @@ export function ShortcutsProvider({ children }: { children: ReactNode }) {
           }
 
           return shortcut.scope === "global" || shortcut.scope === activeModeScope
-        }
+        },
       )
       const pending = pendingSequenceRef.current
       if (pending) {
@@ -308,7 +308,7 @@ export function ShortcutsProvider({ children }: { children: ReactNode }) {
       helpOpen,
       setHelpOpen,
     }),
-    [activeModeScope, helpOpen, registerHandler]
+    [activeModeScope, helpOpen, registerHandler],
   )
 
   return (
