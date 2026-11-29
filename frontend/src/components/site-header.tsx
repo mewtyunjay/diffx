@@ -101,9 +101,7 @@ export function SiteHeader({
       <div className="flex w-full items-center justify-between gap-4 px-6">
         <div className="flex min-w-0 items-center gap-3">
           <Tooltip>
-            <TooltipTrigger asChild>
-              <SidebarTrigger className="-ml-1" />
-            </TooltipTrigger>
+            <TooltipTrigger render={<SidebarTrigger className="-ml-1" />} />
             <TooltipContent side="bottom" sideOffset={6}>
               Toggle sidebar
               <Kbd keys={SHORTCUTS.toggleSidebar.keys} />
@@ -122,37 +120,41 @@ export function SiteHeader({
         </div>
         <div className="ml-auto flex items-center gap-3">
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                size="icon-sm"
-                onClick={onSendAnnotations}
-                disabled={!canSendAnnotations || sendState === "sending"}
-                aria-label={sendButton.label}
-              >
-                {sendButton.icon}
-                <span className="sr-only">{sendButton.label}</span>
-              </Button>
-            </TooltipTrigger>
+            <TooltipTrigger
+              render={
+                <Button
+                  type="button"
+                  size="icon-sm"
+                  onClick={onSendAnnotations}
+                  disabled={!canSendAnnotations || sendState === "sending"}
+                  aria-label={sendButton.label}
+                >
+                  {sendButton.icon}
+                  <span className="sr-only">{sendButton.label}</span>
+                </Button>
+              }
+            />
             <TooltipContent side="bottom" sideOffset={6}>
               {sendButton.label}
               <Kbd keys={SHORTCUTS.sendToAgent.keys} />
             </TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                size="icon-sm"
-                variant="outline"
-                onClick={onCopyAnnotations}
-                disabled={!canCopyAnnotations || copyState === "copying"}
-                aria-label={copyButton.label}
-              >
-                {copyButton.icon}
-                <span className="sr-only">{copyButton.label}</span>
-              </Button>
-            </TooltipTrigger>
+            <TooltipTrigger
+              render={
+                <Button
+                  type="button"
+                  size="icon-sm"
+                  variant="outline"
+                  onClick={onCopyAnnotations}
+                  disabled={!canCopyAnnotations || copyState === "copying"}
+                  aria-label={copyButton.label}
+                >
+                  {copyButton.icon}
+                  <span className="sr-only">{copyButton.label}</span>
+                </Button>
+              }
+            />
             <TooltipContent side="bottom" sideOffset={6}>
               {copyButton.label}
               <Kbd keys={SHORTCUTS.copyAnnotations.keys} />

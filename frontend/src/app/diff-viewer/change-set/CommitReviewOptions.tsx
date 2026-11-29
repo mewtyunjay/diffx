@@ -47,19 +47,21 @@ export function CommitReviewOptions({
 
           return (
             <Tooltip key={value}>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  size="icon-sm"
-                  variant={isActive ? "secondary" : "ghost"}
-                  aria-label={label}
-                  aria-pressed={isActive}
-                  onClick={() => onViewModeChange(value)}
-                >
-                  <Icon className="size-3.5" />
-                  <span className="sr-only">{label}</span>
-                </Button>
-              </TooltipTrigger>
+              <TooltipTrigger
+                render={
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    variant={isActive ? "secondary" : "ghost"}
+                    aria-label={label}
+                    aria-pressed={isActive}
+                    onClick={() => onViewModeChange(value)}
+                  >
+                    <Icon className="size-3.5" />
+                    <span className="sr-only">{label}</span>
+                  </Button>
+                }
+              />
               <TooltipContent side="bottom" sideOffset={6}>
                 {label}
                 <Kbd keys={SHORTCUTS.toggleViewMode.keys} />
@@ -70,19 +72,21 @@ export function CommitReviewOptions({
       </div>
 
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            type="button"
-            size="icon-sm"
-            variant={isExpanded ? "secondary" : "ghost"}
-            className="surface-segmented p-0.5"
-            aria-label={expandLabel}
-            aria-pressed={isExpanded}
-            onClick={onToggleExpandAll}
-          >
-            <ChevronsUpDown className="size-3.5" />
-          </Button>
-        </TooltipTrigger>
+        <TooltipTrigger
+          render={
+            <Button
+              type="button"
+              size="icon-sm"
+              variant={isExpanded ? "secondary" : "ghost"}
+              className="surface-segmented p-0.5"
+              aria-label={expandLabel}
+              aria-pressed={isExpanded}
+              onClick={onToggleExpandAll}
+            >
+              <ChevronsUpDown className="size-3.5" />
+            </Button>
+          }
+        />
         <TooltipContent side="bottom" sideOffset={6}>
           {expandLabel}
           <Kbd keys={SHORTCUTS.toggleExpandFile.keys} />

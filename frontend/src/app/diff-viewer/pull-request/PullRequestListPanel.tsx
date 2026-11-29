@@ -92,21 +92,23 @@ export function PullRequestListPanel({
             <p className="mt-0.5 truncate type-mono-meta text-sidebar-foreground/38">{repoLabel}</p>
           </div>
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                size="icon-xs"
-                variant="ghost"
-                aria-label="Refresh pull requests"
-                onClick={onRefresh}
-              >
-                {isLoading ? (
-                  <LoaderCircle className="size-3.5 animate-spin" />
-                ) : (
-                  <RefreshCw className="size-3.5" />
-                )}
-              </Button>
-            </TooltipTrigger>
+            <TooltipTrigger
+              render={
+                <Button
+                  type="button"
+                  size="icon-xs"
+                  variant="ghost"
+                  aria-label="Refresh pull requests"
+                  onClick={onRefresh}
+                >
+                  {isLoading ? (
+                    <LoaderCircle className="size-3.5 animate-spin" />
+                  ) : (
+                    <RefreshCw className="size-3.5" />
+                  )}
+                </Button>
+              }
+            />
             <TooltipContent side="bottom" sideOffset={6}>
               Refresh pull requests
             </TooltipContent>
