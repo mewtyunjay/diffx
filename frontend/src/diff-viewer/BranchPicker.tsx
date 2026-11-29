@@ -125,51 +125,53 @@ export function BranchPicker({
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          className={cn(
-            "interactive-soft justify-between gap-2 px-3 text-left shadow-none",
-            isHeader
-              ? "surface-field-quiet h-8 min-w-0 max-w-56 text-foreground hover:bg-muted/80"
-              : "surface-sidebar-field interactive-sidebar h-7 w-full text-sidebar-foreground",
-          )}
-          disabled={disabled}
-          aria-label="Select diff base branch"
-        >
-          <span className="flex min-w-0 items-center gap-2">
-            <GitBranch
+      <PopoverTrigger
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            className={cn(
+              "interactive-soft justify-between gap-2 px-3 text-left shadow-none",
+              isHeader
+                ? "surface-field-quiet h-8 min-w-0 max-w-56 text-foreground hover:bg-muted/80"
+                : "surface-sidebar-field interactive-sidebar h-7 w-full text-sidebar-foreground",
+            )}
+            disabled={disabled}
+            aria-label="Select diff base branch"
+          >
+            <span className="flex min-w-0 items-center gap-2">
+              <GitBranch
+                className={cn(
+                  "size-3.5 shrink-0",
+                  isHeader ? "text-muted-foreground" : "text-sidebar-foreground/42",
+                )}
+              />
+              <span
+                className={cn(
+                  "min-w-0 truncate type-meta font-medium",
+                  isHeader ? "text-foreground" : "text-sidebar-foreground",
+                )}
+              >
+                {selectedLabel}
+              </span>
+            </span>
+            <ChevronDown
+              data-icon="inline-end"
               className={cn(
-                "size-3.5 shrink-0",
+                "size-3.5 shrink-0 transition-transform duration-200 ease-in-out motion-reduce:transition-none",
                 isHeader ? "text-muted-foreground" : "text-sidebar-foreground/42",
+                open && "rotate-180",
               )}
             />
-            <span
-              className={cn(
-                "min-w-0 truncate type-meta font-medium",
-                isHeader ? "text-foreground" : "text-sidebar-foreground",
-              )}
-            >
-              {selectedLabel}
-            </span>
-          </span>
-          <ChevronDown
-            data-icon="inline-end"
-            className={cn(
-              "size-3.5 shrink-0 transition-transform duration-200 ease-in-out motion-reduce:transition-none",
-              isHeader ? "text-muted-foreground" : "text-sidebar-foreground/42",
-              open && "rotate-180",
-            )}
-          />
-        </Button>
-      </PopoverTrigger>
+          </Button>
+        }
+      />
       <PopoverContent
         side="bottom"
         align="start"
         sideOffset={8}
         className={cn(
-          "min-w-[var(--radix-popover-trigger-width)] w-[min(22rem,calc(100vw-2rem))] overflow-hidden p-0",
+          "min-w-(--anchor-width) w-[min(22rem,calc(100vw-2rem))] overflow-hidden p-0",
           isHeader
             ? "surface-elevated text-foreground"
             : "surface-sidebar-elevated text-sidebar-foreground",

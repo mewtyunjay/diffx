@@ -272,18 +272,20 @@ export function GitActionsPanel({
                   </TooltipContent>
                 </Tooltip>
                 <Popover open={isPushMenuOpen} onOpenChange={setIsPushMenuOpen}>
-                  <PopoverTrigger asChild>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      aria-label="More push actions"
-                      className="w-6 rounded-l-none border-l-0 px-0"
-                      disabled={!canTriggerFetch && !canTriggerPull}
-                    >
-                      <ChevronDown className="size-3" />
-                    </Button>
-                  </PopoverTrigger>
+                  <PopoverTrigger
+                    render={
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        aria-label="More push actions"
+                        className="w-6 rounded-l-none border-l-0 px-0"
+                        disabled={!canTriggerFetch && !canTriggerPull}
+                      >
+                        <ChevronDown className="size-3" />
+                      </Button>
+                    }
+                  />
                   <PopoverContent side="top" align="end" sideOffset={6} className="w-40 p-1">
                     <button
                       type="button"

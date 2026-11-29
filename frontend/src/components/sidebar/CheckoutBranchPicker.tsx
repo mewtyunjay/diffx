@@ -83,37 +83,39 @@ export function CheckoutBranchPicker({
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          disabled={disabled}
-          className="surface-sidebar-field interactive-sidebar h-7 min-w-0 w-full max-w-full justify-between gap-2 px-2 text-sidebar-foreground"
-          aria-label="Switch current branch"
-        >
-          <span className="flex min-w-0 items-center gap-1.5">
-            <GitBranch className="size-3.5 shrink-0 text-sidebar-foreground/60" />
-            <span className="min-w-0 truncate type-meta font-medium text-sidebar-foreground type-data">
-              {branchName}
+      <PopoverTrigger
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            disabled={disabled}
+            className="surface-sidebar-field interactive-sidebar h-7 min-w-0 w-full max-w-full justify-between gap-2 px-2 text-sidebar-foreground"
+            aria-label="Switch current branch"
+          >
+            <span className="flex min-w-0 items-center gap-1.5">
+              <GitBranch className="size-3.5 shrink-0 text-sidebar-foreground/60" />
+              <span className="min-w-0 truncate type-meta font-medium text-sidebar-foreground type-data">
+                {branchName}
+              </span>
             </span>
-          </span>
-          {isSwitchPending ? (
-            <LoaderCircle className="size-3.5 shrink-0 animate-spin text-sidebar-foreground/60" />
-          ) : (
-            <ChevronDown
-              className={cn(
-                "size-3.5 shrink-0 text-sidebar-foreground/50 transition-transform duration-200 ease-in-out motion-reduce:transition-none",
-                open && "rotate-180",
-              )}
-            />
-          )}
-        </Button>
-      </PopoverTrigger>
+            {isSwitchPending ? (
+              <LoaderCircle className="size-3.5 shrink-0 animate-spin text-sidebar-foreground/60" />
+            ) : (
+              <ChevronDown
+                className={cn(
+                  "size-3.5 shrink-0 text-sidebar-foreground/50 transition-transform duration-200 ease-in-out motion-reduce:transition-none",
+                  open && "rotate-180",
+                )}
+              />
+            )}
+          </Button>
+        }
+      />
       <PopoverContent
         side="top"
         align="start"
         sideOffset={8}
-        className="surface-sidebar-elevated min-w-[var(--radix-popover-trigger-width)] w-[min(22rem,calc(100vw-2rem))] overflow-hidden p-0 text-sidebar-foreground"
+        className="surface-sidebar-elevated min-w-(--anchor-width) w-[min(22rem,calc(100vw-2rem))] overflow-hidden p-0 text-sidebar-foreground"
       >
         <Command shouldFilter={false} className="min-h-0 max-h-[min(30rem,calc(100vh-8rem))]">
           <CommandInput
