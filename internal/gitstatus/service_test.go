@@ -369,7 +369,7 @@ func TestReadPullRequestDiffUsesMergeBaseAndScope(t *testing.T) {
 	}
 }
 
-func TestReadPullRequestFileDiffDoesNotUseUnstagedLocalChanges(t *testing.T) {
+func TestReadPreparedPullRequestFileDiffDoesNotUseUnstagedLocalChanges(t *testing.T) {
 	t.Parallel()
 
 	repoRoot, refs := createPullRequestObjectRepo(t)
@@ -384,15 +384,20 @@ func TestReadPullRequestFileDiffDoesNotUseUnstagedLocalChanges(t *testing.T) {
 
 	writeFile(t, filepath.Join(repoRoot, "frontend", "app.tsx"), "local worktree should not appear\n")
 
-	diff, err := service.ReadPullRequestFileDiff(
+	prepared, err := service.ReadPullRequestDiff(context.Background(), refs)
+	if err != nil {
+		t.Fatalf("ReadPullRequestDiff returned error: %v", err)
+	}
+
+	diff, err := service.ReadPreparedPullRequestFileDiff(
 		context.Background(),
-		refs,
+		prepared.PullRequestDiffContext,
 		"frontend/app.tsx",
 		StatusModified,
 		"",
 	)
 	if err != nil {
-		t.Fatalf("ReadPullRequestFileDiff returned error: %v", err)
+		t.Fatalf("ReadPreparedPullRequestFileDiff returned error: %v", err)
 	}
 
 	if diff.BaseCommit != expectedMergeBase {

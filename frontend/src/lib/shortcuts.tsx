@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/dialog"
 import { isEditableElement, matchesShortcut, type ShortcutKey } from "@/lib/keyboard"
 
-export type ShortcutScope = "global" | "diff" | "quiz" | "walkthrough"
+export type ShortcutScope = "global" | "diff" | "walkthrough"
 
 type ShortcutDefinition = {
   id: string

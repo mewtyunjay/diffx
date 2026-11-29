@@ -38,11 +38,6 @@ export async function updateAISettings(features: FeatureProviders, signal?: Abor
   return postJSON<AISettingsResponse>("/api/ai/settings/update", { features }, signal)
 }
 
-export async function fetchAIAgents(signal?: AbortSignal) {
-  const response = await fetch("/api/ai/agents", { signal })
-  return readJSON<AIAgentsResponse>(response)
-}
-
 export async function refreshAIAgents(signal?: AbortSignal) {
   return postJSON<AIAgentsResponse>("/api/ai/agents/refresh", undefined, signal)
 }

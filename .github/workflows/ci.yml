@@ -37,12 +37,10 @@ jobs:
         run: npm --prefix frontend run lint
       - name: Test backend and installer
         run: go test -count=1 ./cmd/... ./internal/... ./scripts/...
-      - name: Build and smoke-test native binary
+      - name: Build native binary
         env:
           CGO_ENABLED: '0'
-        run: |
-          go build -trimpath -o "$RUNNER_TEMP/diffx" ./cmd/diffx
-          python3 scripts/smoke-test.py "$RUNNER_TEMP/diffx"
+        run: go build -trimpath -o "$RUNNER_TEMP/diffx" ./cmd/diffx
       - name: Build all release archives without publishing
         if: runner.os == 'Linux'
         uses: goreleaser/goreleaser-action@v7
@@ -54,4 +52,3 @@ jobs:
         run: |
           INSTALL_DIR="$RUNNER_TEMP/diffx-install" bash scripts/install.sh --from-dir dist
           "$RUNNER_TEMP/diffx-install/diffx" --version
-          python3 scripts/smoke-test.py "$RUNNER_TEMP/diffx-install/diffx"

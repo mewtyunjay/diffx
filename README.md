@@ -61,5 +61,4 @@ To uninstall, remove the executable from the install directory. Remove `~/.diffx
 
 ## Development and releases
 
-- [Development](docs/development.md): run from source and verify changes.
-- [Releasing](docs/releasing.md): test installation locally and publish a release.
+See [AGENTS.md](AGENTS.md#local-development) for local builds and checks and the [release workflow](.github/workflows/release.yml) for publishing.

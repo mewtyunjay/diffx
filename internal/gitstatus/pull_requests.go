@@ -53,39 +53,6 @@ func (s *Service) ReadPullRequestDiff(
 	}, nil
 }
 
-func (s *Service) ReadPullRequestFileDiff(
-	ctx context.Context,
-	refs PullRequestRefs,
-	path string,
-	status ChangedFileStatus,
-	previousPath string,
-) (FileDiffResult, error) {
-	if path == "" {
-		return FileDiffResult{}, ErrPathRequired
-	}
-	if !status.IsValid() {
-		return FileDiffResult{}, fmt.Errorf("invalid status %q", status)
-	}
-	if status == StatusConflicted {
-		return FileDiffResult{}, fmt.Errorf("invalid pull request file status %q", status)
-	}
-
-	localRefs, err := s.preparePullRequestRefs(ctx, refs)
-	if err != nil {
-		return FileDiffResult{}, err
-	}
-
-	return s.readPullRequestObjectDiff(
-		ctx,
-		localRefs.MergeBase,
-		localRefs.HeadRef,
-		localRefs.HeadCommit,
-		path,
-		status,
-		previousPath,
-	)
-}
-
 func (s *Service) ReadPreparedPullRequestFileDiff(
 	ctx context.Context,
 	localRefs PullRequestDiffContext,
