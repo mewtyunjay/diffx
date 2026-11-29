@@ -22,7 +22,7 @@ export async function applyAppConfig() {
 
   document.documentElement.style.setProperty(
     "--font-mono-override",
-    `${quoteFontFamily(fontFamily)}, ${fontFamilyFallback}`
+    `${quoteFontFamily(fontFamily)}, ${fontFamilyFallback}`,
   )
 }
 

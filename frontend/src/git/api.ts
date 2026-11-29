@@ -56,10 +56,9 @@ export async function fetchChangedFiles(baseRef?: string, signal?: AbortSignal) 
     params.set("baseRef", baseRef)
   }
 
-  const response = await fetch(
-    params.size > 0 ? `/api/files?${params.toString()}` : "/api/files",
-    { signal }
-  )
+  const response = await fetch(params.size > 0 ? `/api/files?${params.toString()}` : "/api/files", {
+    signal,
+  })
   if (!response.ok) {
     throw new Error(await readError(response))
   }
@@ -148,7 +147,7 @@ function diffSourceParams(source: DiffSource) {
 export async function fetchDiffForSource(
   source: DiffSource,
   file: Pick<ChangedFileItem, "path" | "previousPath" | "status">,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ) {
   const params = diffSourceParams(source)
   params.set("path", file.path)
@@ -157,10 +156,9 @@ export async function fetchDiffForSource(
     params.set("previousPath", file.previousPath)
   }
 
-  const response = await fetch(
-    `${DIFF_SOURCE_ENDPOINTS[source.kind]}?${params.toString()}`,
-    { signal }
-  )
+  const response = await fetch(`${DIFF_SOURCE_ENDPOINTS[source.kind]}?${params.toString()}`, {
+    signal,
+  })
   if (!response.ok) {
     throw new Error(await readError(response))
   }
@@ -170,7 +168,7 @@ export async function fetchDiffForSource(
 
 export async function stageFile(
   file: Pick<ChangedFileItem, "path" | "previousPath">,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ) {
   return postJSON<void>("/api/git/stage", toStageFileRequest(file), signal)
 }
@@ -181,7 +179,7 @@ export async function stageAll(signal?: AbortSignal) {
 
 export async function unstageFile(
   file: Pick<ChangedFileItem, "path" | "previousPath">,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ) {
   return postJSON<void>("/api/git/unstage", toStageFileRequest(file), signal)
 }
@@ -192,7 +190,7 @@ export async function unstageAll(signal?: AbortSignal) {
 
 export async function discardFile(
   file: Pick<ChangedFileItem, "path" | "previousPath">,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ) {
   return postJSON<void>("/api/git/discard", toStageFileRequest(file), signal)
 }
@@ -246,17 +244,10 @@ export async function fetchConflictFile(path: string, signal?: AbortSignal) {
 }
 
 export async function resolveConflictFile(path: string, contents: string, signal?: AbortSignal) {
-  return postJSON<ConflictResolveResult>(
-    "/api/git/conflict/resolve",
-    { path, contents },
-    signal
-  )
+  return postJSON<ConflictResolveResult>("/api/git/conflict/resolve", { path, contents }, signal)
 }
 
-export async function submitReviewFeedback(
-  input: SubmitReviewFeedbackInput,
-  signal?: AbortSignal
-) {
+export async function submitReviewFeedback(input: SubmitReviewFeedbackInput, signal?: AbortSignal) {
   return postJSON<{ ok: boolean }>("/api/feedback", input, signal)
 }
 

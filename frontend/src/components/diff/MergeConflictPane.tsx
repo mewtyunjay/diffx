@@ -30,14 +30,16 @@ type MergeConflictPaneProps = {
   savedAnnotations: SavedDiffAnnotation[]
   onSaveAnnotation: (
     target: Pick<SavedDiffAnnotation, "side" | "lineNumber">,
-    comment: string
+    comment: string,
   ) => void
   onDeleteAnnotation: (target: Pick<SavedDiffAnnotation, "side" | "lineNumber">) => void
   onResolveConflict: (contents: string) => Promise<void>
 }
 
 function hasMergeConflictMarkers(contents: string) {
-  return contents.includes("<<<<<<<") && contents.includes("=======") && contents.includes(">>>>>>>")
+  return (
+    contents.includes("<<<<<<<") && contents.includes("=======") && contents.includes(">>>>>>>")
+  )
 }
 
 function MergeConflictResolver({
@@ -57,7 +59,7 @@ function MergeConflictResolver({
   isResolvePending: boolean
   onSaveAnnotation: (
     target: Pick<SavedDiffAnnotation, "side" | "lineNumber">,
-    comment: string
+    comment: string,
   ) => void
   onDeleteAnnotation: (target: Pick<SavedDiffAnnotation, "side" | "lineNumber">) => void
   onResolveConflict: (contents: string) => Promise<void>
@@ -198,8 +200,8 @@ export function MergeConflictPane({
   if (!conflictFile || !conflictFile.exists) {
     return (
       <DiffPlaceholder>
-        This unmerged entry has no working tree file. Resolve it manually in your editor/terminal, then stage
-        it.
+        This unmerged entry has no working tree file. Resolve it manually in your editor/terminal,
+        then stage it.
       </DiffPlaceholder>
     )
   }
@@ -207,7 +209,8 @@ export function MergeConflictPane({
   if (conflictFile.binary) {
     return (
       <DiffPlaceholder>
-        This conflict involves binary content. Resolve it manually in your editor/terminal, then stage it.
+        This conflict involves binary content. Resolve it manually in your editor/terminal, then
+        stage it.
       </DiffPlaceholder>
     )
   }
@@ -215,8 +218,8 @@ export function MergeConflictPane({
   if (conflictFile.tooLarge) {
     return (
       <DiffPlaceholder>
-        This conflict file is too large for inline resolution. Resolve it manually in your editor/terminal, then
-        stage it.
+        This conflict file is too large for inline resolution. Resolve it manually in your
+        editor/terminal, then stage it.
       </DiffPlaceholder>
     )
   }
@@ -224,8 +227,8 @@ export function MergeConflictPane({
   if (!hasMergeConflictMarkers(conflictFile.contents)) {
     return (
       <DiffPlaceholder>
-        This unmerged file does not contain merge markers. Resolve it manually (edit/delete/restore), then stage
-        it.
+        This unmerged file does not contain merge markers. Resolve it manually
+        (edit/delete/restore), then stage it.
       </DiffPlaceholder>
     )
   }

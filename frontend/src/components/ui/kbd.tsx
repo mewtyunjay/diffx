@@ -16,7 +16,7 @@ export function Kbd({ keys, className }: KbdProps) {
       data-slot="kbd"
       className={cn(
         "inline-flex items-center gap-[0.125rem] font-sans text-[0.6875rem] leading-none tracking-tight",
-        className
+        className,
       )}
     >
       {ordered.map((key, index) => (

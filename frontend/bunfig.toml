@@ -1,0 +1,9 @@
+[fmt]
+printWidth = 100
+semi = false
+
+[lint]
+
+[lint.rules]
+"react-hooks/hooks" = "error"
+"react-hooks/exhaustive-deps" = "warn"

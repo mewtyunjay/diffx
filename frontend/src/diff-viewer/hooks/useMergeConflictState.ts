@@ -1,11 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { fetchConflictFile, resolveConflictFile } from "@/git/api"
-import type {
-  ChangedFileItem,
-  ConflictFileResult,
-  MergeState,
-} from "@/git/types"
+import type { ChangedFileItem, ConflictFileResult, MergeState } from "@/git/types"
 import { toast } from "@/components/ui/sonner"
 import { getToastErrorDescription } from "@/lib/toast-errors"
 
@@ -36,12 +32,14 @@ export function useMergeConflictState({
   const [conflictFileError, setConflictFileError] = useState<string | null>(null)
   const [isConflictFileLoading, setIsConflictFileLoading] = useState(false)
   const [isResolvePending, setIsResolvePending] = useState(false)
-  const [conflictInitialTotalsByPath, setConflictInitialTotalsByPath] = useState<Record<string, number>>({})
+  const [conflictInitialTotalsByPath, setConflictInitialTotalsByPath] = useState<
+    Record<string, number>
+  >({})
   const wasMergeInProgressRef = useRef(false)
 
   const conflictedFiles = useMemo(
     () => files.filter((file) => file.status === "conflicted"),
-    [files]
+    [files],
   )
 
   useEffect(() => {
@@ -193,7 +191,7 @@ export function useMergeConflictState({
         setIsResolvePending(false)
       }
     },
-    [refreshChangedFiles, selectedConflictPath]
+    [refreshChangedFiles, selectedConflictPath],
   )
 
   const showMergeResolvedState = mergeState.inProgress && mergeState.unresolvedCount === 0
@@ -225,7 +223,7 @@ export function useMergeConflictState({
 
       return `${progress.resolvedCount}/${progress.totalCount} resolved`
     },
-    [conflictProgressByPath]
+    [conflictProgressByPath],
   )
 
   const showAllFiles = useCallback(() => {

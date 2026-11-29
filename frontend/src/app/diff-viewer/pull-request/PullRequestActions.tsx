@@ -82,7 +82,13 @@ export function PullRequestActions({
           GitHub
         </a>
       </Button>
-      <Button type="button" size="icon-sm" variant="outline" aria-label="Refresh PR" onClick={onRefresh}>
+      <Button
+        type="button"
+        size="icon-sm"
+        variant="outline"
+        aria-label="Refresh PR"
+        onClick={onRefresh}
+      >
         {isRefreshPending ? (
           <LoaderCircle className="size-3.5 animate-spin" />
         ) : (
@@ -160,7 +166,8 @@ export function PullRequestActions({
           <DialogHeader>
             <DialogTitle>Merge PR #{detail.pr.number}</DialogTitle>
             <DialogDescription>
-              Merge into {detail.base.refName}. This does not checkout or merge into your local branch.
+              Merge into {detail.base.refName}. This does not checkout or merge into your local
+              branch.
             </DialogDescription>
           </DialogHeader>
           <div className="grid grid-cols-2 gap-2">
@@ -217,7 +224,12 @@ export function PullRequestActions({
       </Dialog>
 
       {detail.merge.allowedMethods.length > 0 ? (
-        <span className={cn("type-meta text-muted-foreground", detail.merge.canMerge && "hidden md:inline")}>
+        <span
+          className={cn(
+            "type-meta text-muted-foreground",
+            detail.merge.canMerge && "hidden md:inline",
+          )}
+        >
           {detail.merge.defaultMethod
             ? `${mergeMethodLabels[detail.merge.defaultMethod]} to ${detail.base.refName}`
             : `Merge to ${detail.base.refName}`}

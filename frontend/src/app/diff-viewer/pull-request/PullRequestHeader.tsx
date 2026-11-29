@@ -99,7 +99,7 @@ function BranchBadge({
           className={cn(
             badgeClassName,
             "transition-colors hover:border-primary/35 hover:bg-[var(--accent-soft)] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-            className
+            className,
           )}
           aria-label={copyLabel ?? `Copy branch name ${branchName}`}
           onClick={() => void copyBranchName(branchName)}
@@ -151,7 +151,7 @@ export function PullRequestHeader({
               <span
                 className={cn(
                   "inline-flex h-6 shrink-0 items-center rounded-sm border px-2 type-meta font-medium",
-                  stateClassName(detail)
+                  stateClassName(detail),
                 )}
               >
                 {stateLabel(detail)}

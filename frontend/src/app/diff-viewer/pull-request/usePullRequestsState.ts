@@ -9,7 +9,10 @@ type ListSnapshot = {
   isLoading?: boolean
 }
 
-export function usePullRequestsState({ enabled, filter }: {
+export function usePullRequestsState({
+  enabled,
+  filter,
+}: {
   enabled: boolean
   filter: PullRequestFilter
 }) {
@@ -32,7 +35,8 @@ export function usePullRequestsState({ enabled, filter }: {
       setSnapshots((current) => ({ ...current, [filter]: { result } }))
     } catch (requestError) {
       if (controller.signal.aborted) return
-      const error = requestError instanceof Error ? requestError.message : "Unable to load pull requests."
+      const error =
+        requestError instanceof Error ? requestError.message : "Unable to load pull requests."
       setSnapshots((current) => ({ ...current, [filter]: { error } }))
     } finally {
       if (requests.current[filter] === controller) delete requests.current[filter]

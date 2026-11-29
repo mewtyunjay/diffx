@@ -1,5 +1,12 @@
 import { CodeView, type CodeViewProps } from "@pierre/diffs/react"
-import { useCallback, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type Ref } from "react"
+import {
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+  type Ref,
+} from "react"
 
 import {
   useAnnotationDraftState,
@@ -33,7 +40,7 @@ type DiffPaneRendererProps = {
   savedAnnotations: SavedDiffAnnotation[]
   onSaveAnnotation: (
     target: Pick<SavedDiffAnnotation, "side" | "lineNumber">,
-    comment: string
+    comment: string,
   ) => void
   onDeleteAnnotation: (target: Pick<SavedDiffAnnotation, "side" | "lineNumber">) => void
   scrollContainerRef: Ref<HTMLDivElement>
@@ -93,11 +100,14 @@ function DiffPaneRenderer({
     onDraftChange,
   })
 
-  const requestDraft = useCallback((target: DraftTarget) => {
-    focusRequested.current =
-      draftTarget?.lineNumber !== target.lineNumber || draftTarget.side !== target.side
-    openDraft(target)
-  }, [draftTarget, openDraft])
+  const requestDraft = useCallback(
+    (target: DraftTarget) => {
+      focusRequested.current =
+        draftTarget?.lineNumber !== target.lineNumber || draftTarget.side !== target.side
+      openDraft(target)
+    },
+    [draftTarget, openDraft],
+  )
 
   const consumeFocusRequest = useCallback(() => {
     // Scrolling can remount an existing draft without opening it again.
@@ -123,7 +133,7 @@ function DiffPaneRenderer({
 
       requestDraft(hoveredLine)
     },
-    [requestDraft]
+    [requestDraft],
   )
 
   const [item, setItem] = useState(() => ({
@@ -201,7 +211,7 @@ function DiffPaneRenderer({
       onAcceptHunk,
       onRejectHunk,
       viewMode,
-    ]
+    ],
   )
 
   return (

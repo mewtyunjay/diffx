@@ -7,5 +7,5 @@ export type ChangeSetSource =
 
 export type ChangeSetFileDiffLoader = (
   file: Pick<ChangedFileItem, "path" | "previousPath" | "status">,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ) => Promise<FileDiffResult>

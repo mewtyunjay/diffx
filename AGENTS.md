@@ -12,21 +12,24 @@
 
 ## Local Development
 
-Use the Go version in [go.mod](go.mod), Node.js 24 LTS with npm, and Git. Run commands from the repo root.
+Use the Go version in [go.mod](go.mod), Bun (v1.4.4+), and Git. Run commands from the repo root.
 
-- For a clean build, run `go generate ./frontend` to install dependencies and bundle the frontend, then `go build ./cmd/diffx`. Use a local dependency directory for generation.
-- `go run ./cmd/diffx --dev` serves the API and Vite with hot reload.
+- `make check` runs all frontend (`bun fmt --check`, `bun lint`, `bun check -b`, `bun test`) and Go (`gofmt`, `go vet`, `go test -race`) checks in parallel. Use `make check-frontend` or `make check-go` to run a single stack.
+- `make fmt` formats both frontend (`bun fmt`) and Go (`gofmt`) sources.
+- `make build` runs `go generate ./frontend` (which installs via `bun install --frozen-lockfile` and bundles with Vite) and builds `./diffx`.
+- `make dev` (or `go run ./cmd/diffx --dev`) serves the API and Vite with hot reload.
 - `go run ./cmd/diffx` serves the built frontend and API. Pass a path such as `./frontend` to scope Diffx to that folder.
+- Releases are maintainer-only via `make release-patch` / `make release-minor` / `make release-major` (or `make release-dry-run`), which verify a clean, synced `main`, preview commits since the last tag, run `scripts/check.sh`, and push a `vX.Y.Z` tag.
 
 ## Worktrees
 
-- When `frontend/package.json` and `frontend/package-lock.json` match an existing checkout, symlink that checkout's installed `frontend/node_modules` into the worktree. Use a worktree-local install when either file differs.
-- Use `--dev` for UI previews to skip the production bundle. For a production bundle with dependencies already available, run `npm --prefix frontend run build` and keep `frontend/dist` local to each worktree.
-- Use a worktree-local dependency directory before running `npm ci` or `go generate ./frontend`. Generation runs `npm ci`, which removes existing dependency contents and can affect the shared install through a symlink.
+- When `frontend/package.json` and `frontend/bun.lock` match an existing checkout, symlink that checkout's installed `frontend/node_modules` into the worktree. Use a worktree-local install when either file differs.
+- Use `--dev` for UI previews to skip the production bundle. For a production bundle with dependencies already available, run `bun --cwd frontend run build` and keep `frontend/dist` local to each worktree.
+- Use a worktree-local dependency directory before running `bun install` or `go generate ./frontend`, so installs do not mutate a shared symlinked `node_modules`.
 - Diffx reuses a reachable Vite server on port `5173`. Before checking a UI change or capturing screenshots, verify that Vite is serving the intended worktree. Changing the Go port leaves the Vite port at `5173`.
 
 ## Coding Style & Naming Conventions
-Frontend code uses TypeScript, JSX, and the flat ESLint config in `frontend/eslint.config.js`. Follow the existing style: 2-space indentation, no semicolons, PascalCase for React components (`SiteHeader.tsx`), and camelCase for helpers. Keep feature code near its UI entrypoint and prefer `@/` imports inside the frontend.
+Frontend code uses TypeScript, JSX, and Bun's native formatter/linter configured in `frontend/bunfig.toml` (2-space indentation, no semicolons, 100-char print width). Use PascalCase for React components (`SiteHeader.tsx`) and camelCase for helpers. Keep feature code near its UI entrypoint and prefer `@/` imports inside the frontend.
 
 Go code should stay `gofmt`-formatted, use standard mixedCaps names, and keep handlers small and explicit.
 
@@ -58,8 +61,8 @@ Go code should stay `gofmt`-formatted, use standard mixedCaps names, and keep ha
 ### Testing Expectations
 - Add regression tests for bug fixes when feasible.
 - Use table-driven tests for Go parsing, mapping, and status logic.
-- Add frontend tests for non-trivial pure logic and custom hooks.
-- Start with checks for the code you changed. Use `npm --prefix frontend run lint` and the frontend build for UI changes, and `go test` on affected packages for Go changes. [CI](.github/workflows/ci.yml) runs the clean build, lint, and the full Go and installer test suite.
+- Add frontend tests (`*.test.ts` / `*.test.tsx` run with `bun test`) for non-trivial pure logic and custom hooks.
+- Start with checks for the code you changed: `make check-frontend` for UI changes, `make check-go` for Go changes, or `make check` for the full parallel suite. [CI](.github/workflows/ci.yml) runs path-filtered parallel frontend, Go (`-race`), and release/installer checks.
 
 ## Commit & Pull Request Guidelines
 Keep commits focused and use short, imperative subjects. Keep the PR diff easy to review by leaving unrelated changes and formatting out.

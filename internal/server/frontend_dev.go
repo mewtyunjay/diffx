@@ -38,7 +38,7 @@ func newFrontendDevServer(cfg FrontendConfig) (http.Handler, func() error, error
 
 	frontendDir := filepath.Join(cfg.WorkingDir, "frontend")
 	command := exec.Command(
-		"npm",
+		"bun",
 		"run",
 		"dev",
 		"--",

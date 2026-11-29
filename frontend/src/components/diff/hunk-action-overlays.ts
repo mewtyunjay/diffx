@@ -14,7 +14,7 @@ const stagedPatchesByDiff = new WeakMap<RenderablePreparedDiff["parsedDiff"], Se
 
 function createHunkActionInputForIndex(
   diff: RenderablePreparedDiff,
-  hunkIndex: number
+  hunkIndex: number,
 ): HunkActionInput | null {
   if (hunkIndex < 0) {
     return null
@@ -63,9 +63,9 @@ function createStagedHunkPatchSet(diff: RenderablePreparedDiff) {
         renderHunkPatch(hunk, {
           additions: stagedDiff.additionLines,
           deletions: stagedDiff.deletionLines,
-        })
-      )
-    )
+        }),
+      ),
+    ),
   )
   stagedPatchesByDiff.set(stagedDiff, patches)
   return patches
@@ -126,7 +126,7 @@ function createActionButton({
 function getTargetCodeColumn(
   shadowRoot: ShadowRoot,
   diff: RenderablePreparedDiff,
-  viewMode: HunkActionOverlayViewMode
+  viewMode: HunkActionOverlayViewMode,
 ) {
   if (viewMode === "unified") {
     return shadowRoot.querySelector<HTMLElement>("[data-unified]")
@@ -153,7 +153,7 @@ function parseRenderedLineIndex(value: string | undefined, viewMode: HunkActionO
 function isChangedLine(
   element: HTMLElement,
   diff: RenderablePreparedDiff,
-  viewMode: HunkActionOverlayViewMode
+  viewMode: HunkActionOverlayViewMode,
 ) {
   const lineType = element.dataset.lineType
   if (viewMode === "unified") {
@@ -168,7 +168,7 @@ function isChangedLine(
 function groupMountedLinesByHunk(
   contentColumn: HTMLElement,
   diff: RenderablePreparedDiff,
-  viewMode: HunkActionOverlayViewMode
+  viewMode: HunkActionOverlayViewMode,
 ) {
   const groups = new Map<number, HTMLElement[]>()
   const hunks = diff.parsedDiff.hunks
@@ -285,7 +285,7 @@ function createOverlay({
       variant: "accept",
       disabled,
       onClick: onAccept,
-    })
+    }),
   )
 
   return overlay
@@ -337,7 +337,10 @@ export function syncHunkActionOverlays({
 
   for (const [hunkIndex, hunkLines] of groupMountedLinesByHunk(contentColumn, diff, viewMode)) {
     const actionInput = createHunkActionInputForIndex(diff, hunkIndex)
-    if (!actionInput || stagedHunkPatches.has(normalizeHunkPatchForStagedMatch(actionInput.hunkPatch))) {
+    if (
+      !actionInput ||
+      stagedHunkPatches.has(normalizeHunkPatchForStagedMatch(actionInput.hunkPatch))
+    ) {
       continue
     }
 
@@ -349,7 +352,7 @@ export function syncHunkActionOverlays({
 
     const overlayTop = Math.min(
       Math.max(anchorRect.bottom + 6, anchorRect.top + 4),
-      Math.max(pre.scrollHeight - 36, 0)
+      Math.max(pre.scrollHeight - 36, 0),
     )
     layer.append(
       createOverlay({
@@ -357,7 +360,7 @@ export function syncHunkActionOverlays({
         disabled: hunkActionPendingKey != null,
         onAccept: () => onAcceptHunk(actionInput),
         onReject: () => onRejectHunk(actionInput),
-      })
+      }),
     )
   }
 }

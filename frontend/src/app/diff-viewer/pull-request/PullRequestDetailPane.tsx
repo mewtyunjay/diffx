@@ -129,9 +129,7 @@ function PullRequestCommitList({ detail }: { detail: PullRequestDetailResult }) 
               <div className="text-right">
                 <p className="type-mono-meta text-primary/82">{commit.shortHash}</p>
                 {formattedDate ? (
-                  <p className="mt-0.5 type-mono-meta text-muted-foreground/62">
-                    {formattedDate}
-                  </p>
+                  <p className="mt-0.5 type-mono-meta text-muted-foreground/62">{formattedDate}</p>
                 ) : null}
               </div>
             </li>
@@ -201,7 +199,7 @@ export function PullRequestDetailPane({
 
   return (
     <StackedChangeSetDiffs
-      header={(
+      header={
         <>
           <PullRequestHeader
             detail={detail}
@@ -221,7 +219,7 @@ export function PullRequestDetailPane({
             </div>
           ) : null}
         </>
-      )}
+      }
       expandAll={detailMode === "fullFile"}
       files={detail.files}
       loadFileDiff={loadFileDiff}

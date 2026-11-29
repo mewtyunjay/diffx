@@ -47,21 +47,21 @@ export function useFileTreeNav({
         })),
         {
           rootName: workspaceName || repoName || "repository",
-        }
+        },
       ),
-    [files, repoName, workspaceName]
+    [files, repoName, workspaceName],
   )
 
   const folderPaths = useMemo(() => collectFolderPaths(tree), [tree])
 
   const selectedFile = useMemo(
     () => files.find((file) => file.path === selectedFilePath) ?? null,
-    [files, selectedFilePath]
+    [files, selectedFilePath],
   )
 
   const selectedAncestorPaths = useMemo(
     () => (selectedFile ? getAncestorFolderPaths(selectedFile.displayPath) : [tree.path]),
-    [selectedFile, tree.path]
+    [selectedFile, tree.path],
   )
 
   const [expandedPaths, setExpandedPaths] = useState<string[]>(folderPaths)
@@ -97,7 +97,7 @@ export function useFileTreeNav({
     setExpandedPaths((currentPaths) =>
       currentPaths.includes(path)
         ? currentPaths.filter((currentPath) => currentPath !== path)
-        : [...currentPaths, path]
+        : [...currentPaths, path],
     )
   }, [])
 

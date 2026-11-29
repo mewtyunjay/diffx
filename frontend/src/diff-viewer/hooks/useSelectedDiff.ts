@@ -3,13 +3,13 @@ import { useWorkerPool } from "@pierre/diffs/react"
 
 import { fetchDiffForSource } from "@/git/api"
 import type { ChangedFileItem, FileDiffResult } from "@/git/types"
-import {
-  clonePreparedFileDiff,
-  type PreparedFileDiffResult,
-} from "@/diffs/create"
+import { clonePreparedFileDiff, type PreparedFileDiffResult } from "@/diffs/create"
 import { prepareFileDiffAsync } from "@/diffs/createAsync"
 
-function createDiffCacheKey(baseCommit: string, file: Pick<ChangedFileItem, "path" | "contentKey">) {
+function createDiffCacheKey(
+  baseCommit: string,
+  file: Pick<ChangedFileItem, "path" | "contentKey">,
+) {
   return `${baseCommit}:${file.path}:${file.contentKey}`
 }
 
@@ -32,7 +32,7 @@ type UseSelectedDiffOptions = {
 function matchesSelectedFileDiff(
   diff: FileDiffResult,
   baseCommit: string,
-  file: DiffSelectableFile
+  file: DiffSelectableFile,
 ) {
   return (
     diff.baseCommit === baseCommit &&
@@ -74,7 +74,7 @@ export function useSelectedDiff({
     (
       nextBaseCommit: string,
       file: Pick<ChangedFileItem, "path" | "contentKey">,
-      diff: FileDiffResult
+      diff: FileDiffResult,
     ) => {
       const cacheKey = createDiffCacheKey(nextBaseCommit, file)
       const cachedDiff = readCachedDiff(cacheKey)
@@ -100,13 +100,13 @@ export function useSelectedDiff({
 
       return request
     },
-    [readCachedDiff]
+    [readCachedDiff],
   )
 
   const primePreparedDiffHighlights = useCallback(
     (diff: PreparedFileDiffResult) => {
       const parsedDiffs = [diff.parsedDiff, diff.stagedParsedDiff].filter(
-        (parsedDiff) => parsedDiff?.cacheKey
+        (parsedDiff) => parsedDiff?.cacheKey,
       )
 
       if (!workerPool) {
@@ -129,7 +129,7 @@ export function useSelectedDiff({
         })
       }
     },
-    [workerPool]
+    [workerPool],
   )
 
   const loadDiff = useCallback(
@@ -137,7 +137,7 @@ export function useSelectedDiff({
       nextBaseRef: string,
       nextBaseCommit: string,
       file: Pick<ChangedFileItem, "path" | "previousPath" | "status" | "contentKey">,
-      signal?: AbortSignal
+      signal?: AbortSignal,
     ) => {
       const cacheKey = createDiffCacheKey(nextBaseCommit, file)
       const cachedDiff = readCachedDiff(cacheKey)
@@ -150,7 +150,11 @@ export function useSelectedDiff({
         return inFlightRequest
       }
 
-      const request = fetchDiffForSource({ kind: "working-tree", baseRef: nextBaseRef }, file, signal)
+      const request = fetchDiffForSource(
+        { kind: "working-tree", baseRef: nextBaseRef },
+        file,
+        signal,
+      )
         .then((result) => prepareLoadedDiff(nextBaseCommit, file, result))
         .finally(() => {
           diffRequestCacheRef.current.delete(cacheKey)
@@ -160,7 +164,7 @@ export function useSelectedDiff({
 
       return request
     },
-    [prepareLoadedDiff, readCachedDiff]
+    [prepareLoadedDiff, readCachedDiff],
   )
 
   const currentDisplayedDiff =
@@ -187,7 +191,7 @@ export function useSelectedDiff({
         })
         .catch(() => {
           // Individual preloads should not block the selected-file fallback path.
-        })
+        }),
     )
 
     void Promise.all(preloadRequests)
@@ -236,7 +240,8 @@ export function useSelectedDiff({
       ? Promise.resolve(cachedDiff)
       : preparedInitialDiffRequest
         ? preparedInitialDiffRequest
-      : inFlightPreparedDiff ?? loadDiff(selectedBaseRef, baseCommit, selectedFile, controller.signal)
+        : (inFlightPreparedDiff ??
+          loadDiff(selectedBaseRef, baseCommit, selectedFile, controller.signal))
 
     request
       .then((result) => {

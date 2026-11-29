@@ -239,10 +239,7 @@ export type MergePullRequestInput = {
   method?: MergeMethod
 }
 
-export type HunkActionInput = Pick<
-  FileDiffResult,
-  "path" | "previousPath" | "status"
-> & {
+export type HunkActionInput = Pick<FileDiffResult, "path" | "previousPath" | "status"> & {
   hunkIndex: number
   hunkPatch: string
 }

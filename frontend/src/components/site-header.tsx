@@ -109,10 +109,7 @@ export function SiteHeader({
               <Kbd keys={SHORTCUTS.toggleSidebar.keys} />
             </TooltipContent>
           </Tooltip>
-          <Separator
-            orientation="vertical"
-            className="mx-1 data-[orientation=vertical]:h-6"
-          />
+          <Separator orientation="vertical" className="mx-1 data-[orientation=vertical]:h-6" />
           <BranchPicker
             branches={branches}
             currentRef={currentRef}

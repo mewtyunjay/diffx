@@ -13,12 +13,7 @@ function assertMarkerLine(lines: string[], index: number, prefix: string, label:
 }
 
 function assertValidConflictRegion(lines: string[], conflict: MergeConflictRegion) {
-  const {
-    startLineIndex,
-    separatorLineIndex,
-    endLineIndex,
-    baseMarkerLineIndex,
-  } = conflict
+  const { startLineIndex, separatorLineIndex, endLineIndex, baseMarkerLineIndex } = conflict
 
   if (
     startLineIndex < 0 ||
@@ -47,7 +42,7 @@ function assertValidConflictRegion(lines: string[], conflict: MergeConflictRegio
 export function resolveMergeConflictContents(
   contents: string,
   conflict: MergeConflictRegion,
-  resolution: MergeConflictResolution
+  resolution: MergeConflictResolution,
 ) {
   const lines = splitContentsIntoLines(contents)
   assertValidConflictRegion(lines, conflict)

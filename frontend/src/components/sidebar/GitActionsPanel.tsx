@@ -76,10 +76,7 @@ export function GitActionsPanel({
   const canUseGitActions = comparisonMode === "head"
   const hasCommitMessage = commitMessage.trim().length > 0
   const canCommit =
-    canUseGitActions &&
-    stagedVisibleCount > 0 &&
-    hiddenStagedFileCount === 0 &&
-    hasCommitMessage
+    canUseGitActions && stagedVisibleCount > 0 && hiddenStagedFileCount === 0 && hasCommitMessage
   const canPush = canUseGitActions && (!hasUpstream || aheadCount > 0)
   const canTriggerCommit = !isCommitPending && !isPushPending && canCommit
   const canTriggerPush = !isCommitPending && !isPushPending && canPush
@@ -91,7 +88,8 @@ export function GitActionsPanel({
     !isCheckingAIProviders &&
     !isCommitPending &&
     !isSuggestCommitPending
-  const canTriggerFetch = canUseGitActions && !isFetchPending && !isPullPending && !isCheckoutPending
+  const canTriggerFetch =
+    canUseGitActions && !isFetchPending && !isPullPending && !isCheckoutPending
   const canTriggerPull = canUseGitActions && !isFetchPending && !isPullPending && !isCheckoutPending
   const canTriggerBranchSwitch = canUseGitActions && !isCheckoutPending && !isPullPending
 
@@ -166,7 +164,7 @@ export function GitActionsPanel({
         onCommit()
       }
     },
-    [canTriggerCommit, canTriggerPush, onCommit, onPush]
+    [canTriggerCommit, canTriggerPush, onCommit, onPush],
   )
 
   return (
@@ -229,7 +227,7 @@ export function GitActionsPanel({
                 <TooltipContent side="top" sideOffset={6}>
                   {canTriggerSuggestCommit
                     ? "Generate commit message"
-                    : suggestCommitDisabledReason ?? "Commit message generation unavailable."}
+                    : (suggestCommitDisabledReason ?? "Commit message generation unavailable.")}
                 </TooltipContent>
               </Tooltip>
             </div>
@@ -286,12 +284,7 @@ export function GitActionsPanel({
                       <ChevronDown className="size-3" />
                     </Button>
                   </PopoverTrigger>
-                  <PopoverContent
-                    side="top"
-                    align="end"
-                    sideOffset={6}
-                    className="w-40 p-1"
-                  >
+                  <PopoverContent side="top" align="end" sideOffset={6} className="w-40 p-1">
                     <button
                       type="button"
                       disabled={!canTriggerFetch}

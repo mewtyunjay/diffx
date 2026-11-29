@@ -24,12 +24,12 @@ export function usePullRequestActions({ onSuccess }: UsePullRequestActionsOption
         const message =
           requestError instanceof Error ? requestError.message : "Unable to approve pull request."
         setError(message)
-        throw new Error(message)
+        throw new Error(message, { cause: requestError })
       } finally {
         setApprovePendingNumber(null)
       }
     },
-    [onSuccess]
+    [onSuccess],
   )
 
   const merge = useCallback(
@@ -44,12 +44,12 @@ export function usePullRequestActions({ onSuccess }: UsePullRequestActionsOption
         const message =
           requestError instanceof Error ? requestError.message : "Unable to merge pull request."
         setError(message)
-        throw new Error(message)
+        throw new Error(message, { cause: requestError })
       } finally {
         setMergePendingNumber(null)
       }
     },
-    [onSuccess]
+    [onSuccess],
   )
 
   return {

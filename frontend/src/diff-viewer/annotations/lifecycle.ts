@@ -13,7 +13,7 @@ function normalizeComment(comment: string) {
 
 function matchesFile(
   annotation: SavedDiffAnnotation,
-  file: Pick<ChangedFileItem, "path" | "previousPath" | "status" | "contentKey">
+  file: Pick<ChangedFileItem, "path" | "previousPath" | "status" | "contentKey">,
 ) {
   return (
     annotation.path === file.path &&
@@ -38,7 +38,7 @@ export function createSavedAnnotation(input: SaveDiffAnnotationInput): SavedDiff
 
 export function upsertSavedAnnotation(
   annotations: SavedDiffAnnotation[],
-  nextAnnotation: SavedDiffAnnotation
+  nextAnnotation: SavedDiffAnnotation,
 ) {
   const key = createAnnotationKey(nextAnnotation)
   const remaining = annotations.filter((annotation) => createAnnotationKey(annotation) !== key)
@@ -47,7 +47,7 @@ export function upsertSavedAnnotation(
 
 export function removeSavedAnnotation(
   annotations: SavedDiffAnnotation[],
-  target: SavedAnnotationTarget
+  target: SavedAnnotationTarget,
 ) {
   const key = createAnnotationKey(target)
   return annotations.filter((annotation) => createAnnotationKey(annotation) !== key)
@@ -55,7 +55,7 @@ export function removeSavedAnnotation(
 
 export function pruneSavedAnnotationsForFiles(
   annotations: SavedDiffAnnotation[],
-  files: Pick<ChangedFileItem, "path" | "previousPath" | "status" | "contentKey">[]
+  files: Pick<ChangedFileItem, "path" | "previousPath" | "status" | "contentKey">[],
 ) {
   return annotations.filter((annotation) => files.some((file) => matchesFile(annotation, file)))
 }
@@ -65,7 +65,7 @@ export function pruneSavedAnnotationsForDiff(
   diff: Pick<
     PreparedFileDiffResult,
     "path" | "previousPath" | "status" | "baseCommit" | "before" | "after"
-  >
+  >,
 ) {
   return annotations.filter((annotation) => {
     const sameFile =
@@ -90,7 +90,7 @@ export function getSavedAnnotationsForDiff(
   diff: Pick<
     PreparedFileDiffResult,
     "path" | "previousPath" | "status" | "baseCommit" | "before" | "after"
-  >
+  >,
 ) {
   return annotations.filter(
     (annotation) =>
@@ -99,6 +99,6 @@ export function getSavedAnnotationsForDiff(
       annotation.status === diff.status &&
       annotation.baseCommit === diff.baseCommit &&
       annotation.beforeCacheKey === diff.before.cacheKey &&
-      annotation.afterCacheKey === diff.after.cacheKey
+      annotation.afterCacheKey === diff.after.cacheKey,
   )
 }

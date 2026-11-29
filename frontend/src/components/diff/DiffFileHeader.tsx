@@ -28,7 +28,9 @@ type DiffFileHeaderBodyProps = {
   trailingControls?: ReactNode
 }
 
-export function getDiffFileChangeCounts(diff: PreparedFileDiffResult | null): DiffFileChangeCounts | null {
+export function getDiffFileChangeCounts(
+  diff: PreparedFileDiffResult | null,
+): DiffFileChangeCounts | null {
   if (!diff?.parsedDiff) {
     return null
   }
@@ -100,18 +102,27 @@ export function DiffFileHeaderBody({
               <span aria-hidden="true" className="type-meta text-muted-foreground/70">
                 →
               </span>
-              <span className="min-w-0 flex-1 truncate type-meta font-medium text-foreground" title={file.displayPath}>
+              <span
+                className="min-w-0 flex-1 truncate type-meta font-medium text-foreground"
+                title={file.displayPath}
+              >
                 {file.displayPath}
               </span>
               <span
                 aria-label={`${file.status} file`}
                 title={file.status}
-                className={cn("size-2.5 shrink-0 rounded-full", fileStatusIndicatorClassNames[file.status])}
+                className={cn(
+                  "size-2.5 shrink-0 rounded-full",
+                  fileStatusIndicatorClassNames[file.status],
+                )}
               />
             </div>
           ) : (
             <div className="flex min-w-0 items-center gap-2">
-              <p className="min-w-0 flex-1 truncate type-meta font-medium text-foreground" title={file.displayPath}>
+              <p
+                className="min-w-0 flex-1 truncate type-meta font-medium text-foreground"
+                title={file.displayPath}
+              >
                 {file.displayPath}
               </p>
               {conflictProgressLabel ? (
@@ -122,7 +133,10 @@ export function DiffFileHeaderBody({
               <span
                 aria-label={`${file.status} file`}
                 title={file.status}
-                className={cn("size-2.5 shrink-0 rounded-full", fileStatusIndicatorClassNames[file.status])}
+                className={cn(
+                  "size-2.5 shrink-0 rounded-full",
+                  fileStatusIndicatorClassNames[file.status],
+                )}
               />
             </div>
           )}

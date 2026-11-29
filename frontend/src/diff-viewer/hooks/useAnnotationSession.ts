@@ -41,7 +41,7 @@ function getReviewStateError(reason: string) {
 
 export function useAnnotationSession({ currentDiff, selectedFile }: UseAnnotationSessionOptions) {
   const [savedAnnotations, setSavedAnnotations] = useState<SavedDiffAnnotation[]>(() =>
-    loadSavedAnnotations()
+    loadSavedAnnotations(),
   )
   const [copyState, setCopyState] = useState<"idle" | "copying" | "success" | "error">("idle")
   const [sendState, setSendState] = useState<"idle" | "sending" | "success" | "error">("idle")
@@ -65,7 +65,6 @@ export function useAnnotationSession({ currentDiff, selectedFile }: UseAnnotatio
       }
     }
   }, [])
-
 
   const resetCopyState = useCallback((nextState: "success" | "error") => {
     setCopyState(nextState)
@@ -94,22 +93,24 @@ export function useAnnotationSession({ currentDiff, selectedFile }: UseAnnotatio
   const pruneForFiles = useCallback(
     (files: Pick<ChangedFileItem, "path" | "previousPath" | "status" | "contentKey">[]) => {
       setSavedAnnotations((currentAnnotations) =>
-        pruneSavedAnnotationsForFiles(currentAnnotations, files)
+        pruneSavedAnnotationsForFiles(currentAnnotations, files),
       )
     },
-    []
+    [],
   )
 
   const pruneForDiff = useCallback(
-    (diff: Pick<
-      PreparedFileDiffResult,
-      "path" | "previousPath" | "status" | "baseCommit" | "before" | "after"
-    >) => {
+    (
+      diff: Pick<
+        PreparedFileDiffResult,
+        "path" | "previousPath" | "status" | "baseCommit" | "before" | "after"
+      >,
+    ) => {
       setSavedAnnotations((currentAnnotations) =>
-        pruneSavedAnnotationsForDiff(currentAnnotations, diff)
+        pruneSavedAnnotationsForDiff(currentAnnotations, diff),
       )
     },
-    []
+    [],
   )
 
   const saveAnnotation = useCallback(
@@ -137,10 +138,10 @@ export function useAnnotationSession({ currentDiff, selectedFile }: UseAnnotatio
       }
 
       setSavedAnnotations((currentAnnotations) =>
-        upsertSavedAnnotation(currentAnnotations, nextAnnotation)
+        upsertSavedAnnotation(currentAnnotations, nextAnnotation),
       )
     },
-    [currentDiff, selectedFile]
+    [currentDiff, selectedFile],
   )
 
   const deleteAnnotation = useCallback(
@@ -155,10 +156,10 @@ export function useAnnotationSession({ currentDiff, selectedFile }: UseAnnotatio
           path: currentDiff.path,
           previousPath: currentDiff.previousPath,
           status: currentDiff.status,
-        })
+        }),
       )
     },
-    [currentDiff]
+    [currentDiff],
   )
 
   const copyAnnotations = useCallback(async () => {
@@ -206,7 +207,10 @@ export function useAnnotationSession({ currentDiff, selectedFile }: UseAnnotatio
       resetSendState("success")
     } catch (error) {
       toast.error("Couldn’t send feedback to agent.", {
-        description: getToastErrorDescription(error, "Unable to submit annotations to the active review session."),
+        description: getToastErrorDescription(
+          error,
+          "Unable to submit annotations to the active review session.",
+        ),
       })
       resetSendState("error")
     }

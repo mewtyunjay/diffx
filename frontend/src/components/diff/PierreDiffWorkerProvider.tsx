@@ -1,5 +1,8 @@
 import { canUseWASM } from "@pierre/diffs"
-import { WorkerPoolContextProvider, type WorkerInitializationRenderOptions } from "@pierre/diffs/react"
+import {
+  WorkerPoolContextProvider,
+  type WorkerInitializationRenderOptions,
+} from "@pierre/diffs/react"
 import PierreDiffWorker from "@pierre/diffs/worker/worker.js?worker"
 import { useMemo, type ReactNode } from "react"
 
@@ -40,7 +43,7 @@ export function PierreDiffWorkerProvider({ children }: PierreDiffWorkerProviderP
       mainThreadMaxCharacters:
         preferredHighlighter === "highlights" ? HIGHLIGHTS_MAIN_THREAD_MAX_CHARACTERS : undefined,
     }),
-    []
+    [],
   )
 
   const highlighterOptions = useMemo<WorkerInitializationRenderOptions>(
@@ -51,14 +54,11 @@ export function PierreDiffWorkerProvider({ children }: PierreDiffWorkerProviderP
       lineDiffType: "word" as const,
       tokenizeMaxLineLength: 500,
     }),
-    []
+    [],
   )
 
   return (
-    <WorkerPoolContextProvider
-      poolOptions={poolOptions}
-      highlighterOptions={highlighterOptions}
-    >
+    <WorkerPoolContextProvider poolOptions={poolOptions} highlighterOptions={highlighterOptions}>
       {children}
     </WorkerPoolContextProvider>
   )

@@ -57,7 +57,7 @@ export function StackedDiffFileHeader({
         file={file}
         counts={counts}
         scopePath={scopePath}
-        leadingControl={(
+        leadingControl={
           <button
             type="button"
             className="inline-flex size-5 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
@@ -65,10 +65,14 @@ export function StackedDiffFileHeader({
             aria-expanded={!collapsed}
             onClick={onToggle}
           >
-            {collapsed ? <ChevronRight className="size-3.5" /> : <ChevronDown className="size-3.5" />}
+            {collapsed ? (
+              <ChevronRight className="size-3.5" />
+            ) : (
+              <ChevronDown className="size-3.5" />
+            )}
           </button>
-        )}
-        trailingControls={(
+        }
+        trailingControls={
           <label className="ml-1 inline-flex items-center gap-1.5 type-meta font-medium text-muted-foreground transition-colors hover:text-foreground">
             <input
               type="checkbox"
@@ -78,7 +82,7 @@ export function StackedDiffFileHeader({
             />
             <span>Viewed</span>
           </label>
-        )}
+        }
       />
     </div>
   )
@@ -87,7 +91,10 @@ export function StackedDiffFileHeader({
 export function StackedDiffFileStatus({ state }: { state: StackedDiffState | undefined }) {
   if (!state) {
     return (
-      <div role="status" className="flex h-32 items-center justify-center gap-2 bg-background type-meta text-muted-foreground">
+      <div
+        role="status"
+        className="flex h-32 items-center justify-center gap-2 bg-background type-meta text-muted-foreground"
+      >
         <LoaderCircle className="size-4 animate-spin" />
         <span>Loading diff</span>
       </div>
@@ -96,7 +103,10 @@ export function StackedDiffFileStatus({ state }: { state: StackedDiffState | und
 
   if (state.status === "error") {
     return (
-      <div role="status" className="flex min-h-24 items-center justify-center gap-2 bg-background px-4 text-center type-meta text-muted-foreground">
+      <div
+        role="status"
+        className="flex min-h-24 items-center justify-center gap-2 bg-background px-4 text-center type-meta text-muted-foreground"
+      >
         <AlertCircle className="size-4 shrink-0" />
         <span>{state.error}</span>
       </div>

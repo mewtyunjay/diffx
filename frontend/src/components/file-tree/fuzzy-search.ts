@@ -25,7 +25,11 @@ function scoreFuzzyMatch(value: string, query: string) {
   let lastMatchIndex = -1
   let gapScore = 0
 
-  for (let valueIndex = 0; valueIndex < value.length && queryIndex < query.length; valueIndex += 1) {
+  for (
+    let valueIndex = 0;
+    valueIndex < value.length && queryIndex < query.length;
+    valueIndex += 1
+  ) {
     if (value[valueIndex] !== query[queryIndex]) {
       continue
     }

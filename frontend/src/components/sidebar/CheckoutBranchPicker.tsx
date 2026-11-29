@@ -12,11 +12,7 @@ import {
   CommandSeparator,
 } from "@/components/ui/command"
 import { Button } from "@/components/ui/button"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
 
 type CheckoutBranchPickerProps = {
@@ -58,11 +54,11 @@ export function CheckoutBranchPicker({
   const branchGroups = React.useMemo<BranchGroup[]>(() => {
     const localBranches = filterBranches(
       branches.filter((branch) => branch.kind === "local"),
-      normalizedQuery
+      normalizedQuery,
     )
     const remoteBranches = filterBranches(
       branches.filter((branch) => branch.kind === "remote"),
-      normalizedQuery
+      normalizedQuery,
     )
 
     return [
@@ -82,7 +78,7 @@ export function CheckoutBranchPicker({
       onSelectBranch(nextBranch)
       setOpen(false)
     },
-    [onSelectBranch]
+    [onSelectBranch],
   )
 
   return (
@@ -107,7 +103,7 @@ export function CheckoutBranchPicker({
             <ChevronDown
               className={cn(
                 "size-3.5 shrink-0 text-sidebar-foreground/50 transition-transform duration-200 ease-in-out motion-reduce:transition-none",
-                open && "rotate-180"
+                open && "rotate-180",
               )}
             />
           )}
@@ -119,10 +115,7 @@ export function CheckoutBranchPicker({
         sideOffset={8}
         className="surface-sidebar-elevated min-w-[var(--radix-popover-trigger-width)] w-[min(22rem,calc(100vw-2rem))] overflow-hidden p-0 text-sidebar-foreground"
       >
-        <Command
-          shouldFilter={false}
-          className="min-h-0 max-h-[min(30rem,calc(100vh-8rem))]"
-        >
+        <Command shouldFilter={false} className="min-h-0 max-h-[min(30rem,calc(100vh-8rem))]">
           <CommandInput
             value={query}
             onValueChange={setQuery}
@@ -152,7 +145,7 @@ export function CheckoutBranchPicker({
                       <Check
                         className={cn(
                           "size-3.5 shrink-0 text-sidebar-foreground/82 opacity-0 transition-opacity duration-150 motion-reduce:transition-none",
-                          branch.name === branchName && "opacity-100"
+                          branch.name === branchName && "opacity-100",
                         )}
                       />
                     </CommandItem>

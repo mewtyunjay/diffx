@@ -40,6 +40,25 @@ checksum:
   name_template: SHA256SUMS.txt
   algorithm: sha256
 
+changelog:
+  sort: asc
+  use: github
+  filters:
+    exclude:
+      - "^Merge "
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+  groups:
+    - title: Features
+      regexp: '^.*?feat(\([[:word:]]+\))??!?:.+$'
+      order: 0
+    - title: Bug Fixes
+      regexp: '^.*?fix(\([[:word:]]+\))??!?:.+$'
+      order: 1
+    - title: Other Changes
+      order: 999
+
 release:
   prerelease: auto
   extra_files:

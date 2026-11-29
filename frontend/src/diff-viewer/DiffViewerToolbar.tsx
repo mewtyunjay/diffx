@@ -258,11 +258,7 @@ export function DiffViewerToolbar({
 
       <div className="flex items-center gap-2">
         {showFileNav ? (
-          <div
-            className="flex items-center gap-0.5"
-            role="group"
-            aria-label="File navigation"
-          >
+          <div className="flex items-center gap-0.5" role="group" aria-label="File navigation">
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
@@ -325,7 +321,7 @@ export function DiffViewerToolbar({
                     "surface-field shrink-0 gap-1.5 px-2 shadow-none",
                     stageIsActive
                       ? "border-[var(--toggle-staged-border)] bg-[var(--toggle-staged-bg)] text-[var(--toggle-staged-text)] hover:bg-[var(--toggle-staged-bg-hover)] hover:text-[var(--toggle-staged-text)]"
-                      : "text-muted-foreground hover:text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                   disabled={stageIsDisabled || isDiscardPending}
                   onClick={() => onToggleStage(selectedFile)}

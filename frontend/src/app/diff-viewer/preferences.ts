@@ -12,7 +12,7 @@ export const DEFAULT_DIFF_VIEWER_PREFERENCES: DiffViewerPreferences = {
 }
 
 export function normalizeDiffViewerPreferences(
-  preferences: Partial<DiffViewerPreferences> | null | undefined
+  preferences: Partial<DiffViewerPreferences> | null | undefined,
 ): DiffViewerPreferences {
   return {
     viewMode: isDiffViewMode(preferences?.viewMode) ? preferences.viewMode : "split",
@@ -24,7 +24,7 @@ export function normalizeDiffViewerPreferences(
 
 export function diffViewerPreferencesEqual(
   left: DiffViewerPreferences,
-  right: DiffViewerPreferences
+  right: DiffViewerPreferences,
 ) {
   return left.viewMode === right.viewMode && left.diffDetailMode === right.diffDetailMode
 }

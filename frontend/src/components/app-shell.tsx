@@ -1,10 +1,6 @@
 import type { CSSProperties, ReactNode } from "react"
 
-import {
-  Sidebar,
-  SidebarInset,
-  SidebarProvider,
-} from "@/components/ui/sidebar"
+import { Sidebar, SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 
 type AppShellProps = {
   sidebarContent: ReactNode
@@ -28,9 +24,7 @@ export function AppShell({ sidebarContent, header, children }: AppShellProps) {
       </Sidebar>
       <SidebarInset>
         {header}
-        <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-          {children}
-        </main>
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">{children}</main>
       </SidebarInset>
     </SidebarProvider>
   )

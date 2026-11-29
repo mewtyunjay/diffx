@@ -31,13 +31,15 @@ export function isPureRenameDiff(diff: FileDiffResult) {
 }
 
 export function isLargeDiff(diff: FileDiffResult) {
-  return Math.max(diff.before.contents.length, diff.after.contents.length) > LARGE_DIFF_CHAR_THRESHOLD
+  return (
+    Math.max(diff.before.contents.length, diff.after.contents.length) > LARGE_DIFF_CHAR_THRESHOLD
+  )
 }
 
 export function finalizePreparedFileDiff(
   diff: FileDiffResult,
   parsedDiff: FileDiffMetadata | null,
-  stagedParsedDiff: FileDiffMetadata | null = null
+  stagedParsedDiff: FileDiffMetadata | null = null,
 ): PreparedFileDiffResult {
   return {
     ...diff,

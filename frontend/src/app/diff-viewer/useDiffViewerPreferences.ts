@@ -65,7 +65,7 @@ export function useDiffViewerPreferences(): UseDiffViewerPreferencesResult {
         }
 
         setLoadError(
-          error instanceof Error ? error.message : "Unable to load diff viewer settings."
+          error instanceof Error ? error.message : "Unable to load diff viewer settings.",
         )
       } finally {
         if (!controller.signal.aborted) {
@@ -86,9 +86,7 @@ export function useDiffViewerPreferences(): UseDiffViewerPreferencesResult {
   }, [])
 
   const setDraftDiffDetailMode = useCallback((diffDetailMode: DiffDetailMode) => {
-    setDraftPreferences((current) =>
-      normalizeDiffViewerPreferences({ ...current, diffDetailMode })
-    )
+    setDraftPreferences((current) => normalizeDiffViewerPreferences({ ...current, diffDetailMode }))
     setHasLocalEdits(true)
     setSaveError(null)
   }, [])
@@ -111,9 +109,7 @@ export function useDiffViewerPreferences(): UseDiffViewerPreferencesResult {
       setHasLocalEdits(false)
       return true
     } catch (error) {
-      setSaveError(
-        error instanceof Error ? error.message : "Unable to save diff viewer settings."
-      )
+      setSaveError(error instanceof Error ? error.message : "Unable to save diff viewer settings.")
       return false
     } finally {
       setIsSaving(false)
@@ -142,12 +138,12 @@ export function useDiffViewerPreferences(): UseDiffViewerPreferencesResult {
         return true
       } catch (error) {
         setSaveError(
-          error instanceof Error ? error.message : "Unable to save diff viewer settings."
+          error instanceof Error ? error.message : "Unable to save diff viewer settings.",
         )
         return false
       }
     },
-    []
+    [],
   )
 
   useEffect(() => {

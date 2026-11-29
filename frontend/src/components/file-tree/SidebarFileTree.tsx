@@ -57,7 +57,7 @@ export function SidebarFileTree<T>({
       prevSelectedPath.current = selectedPath
       el.scrollIntoView({ block: "nearest" })
     },
-    [selectedPath]
+    [selectedPath],
   )
 
   return (
@@ -71,7 +71,8 @@ export function SidebarFileTree<T>({
             : null
         const fileLanguage =
           isFile && row.data && getFileLanguage ? getFileLanguage(row.data) : undefined
-        const fileAction = isFile && row.data && renderFileAction ? renderFileAction(row.data) : null
+        const fileAction =
+          isFile && row.data && renderFileAction ? renderFileAction(row.data) : null
 
         return (
           <SidebarMenuItem key={row.path} ref={isSelected ? scrollRef : undefined}>

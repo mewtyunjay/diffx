@@ -35,7 +35,7 @@ type BuildSidebarTreeOptions = {
 
 export function buildSidebarTree<T>(
   leaves: TreeLeafInput<T>[],
-  { rootName, rootPath = "." }: BuildSidebarTreeOptions
+  { rootName, rootPath = "." }: BuildSidebarTreeOptions,
 ) {
   const root: SidebarTreeFolderNode<T> = {
     kind: "folder",
@@ -101,7 +101,7 @@ function sortSidebarTree<T>(node: SidebarTreeFolderNode<T>) {
 export function flattenVisibleTree<T>(
   node: SidebarTreeNode<T>,
   expandedPaths: Set<string>,
-  depth = 0
+  depth = 0,
 ): SidebarTreeRow<T>[] {
   const rows: SidebarTreeRow<T>[] = []
   appendVisibleTreeRows(node, expandedPaths, depth, rows)
@@ -111,7 +111,7 @@ export function flattenVisibleTree<T>(
 export function flattenVisibleTreeNodes<T>(
   nodes: SidebarTreeNode<T>[],
   expandedPaths: Set<string>,
-  depth = 0
+  depth = 0,
 ): SidebarTreeRow<T>[] {
   const rows: SidebarTreeRow<T>[] = []
   for (const node of nodes) {
@@ -124,7 +124,7 @@ function appendVisibleTreeRows<T>(
   node: SidebarTreeNode<T>,
   expandedPaths: Set<string>,
   depth: number,
-  rows: SidebarTreeRow<T>[]
+  rows: SidebarTreeRow<T>[],
 ) {
   if (node.kind === "file") {
     rows.push({

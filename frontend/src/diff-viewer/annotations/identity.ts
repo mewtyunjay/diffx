@@ -7,7 +7,9 @@ type DiffAnnotationIdentity = Pick<
   "path" | "previousPath" | "status" | "baseCommit" | "before" | "after"
 >
 
-export function createAnnotationTargetKey(annotation: Pick<SavedAnnotationTarget, "side" | "lineNumber">) {
+export function createAnnotationTargetKey(
+  annotation: Pick<SavedAnnotationTarget, "side" | "lineNumber">,
+) {
   return [annotation.side, String(annotation.lineNumber)].join("::")
 }
 
@@ -25,7 +27,7 @@ export function createDiffAnnotationIdentityKey(diff: DiffAnnotationIdentity) {
 export function createDraftDiffAnnotation(
   diff: Pick<PreparedFileDiffResult, "path" | "previousPath" | "status">,
   target: Pick<SavedAnnotationTarget, "side" | "lineNumber">,
-  comment = ""
+  comment = "",
 ): DraftDiffAnnotation {
   return {
     path: diff.path,
