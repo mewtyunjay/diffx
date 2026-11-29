@@ -1,7 +1,6 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-This repository has three primary areas:
 
 - `cmd/diffx/`: the Go application entrypoint. It resolves the target workspace and serves the embedded UI plus API.
 - `internal/server/`: HTTP routing, JSON handlers, and SPA/static asset serving.
@@ -11,18 +10,19 @@ This repository has three primary areas:
 - `frontend/src/app/`: app-specific data and feature folders.
 - `frontend/src/lib/`: reusable helpers.
 
-## Build, Test, and Development Commands
-Run commands from the relevant package directory.
+## Local Development
 
-- `cd frontend && npm ci`: install frontend dependencies from the lockfile.
-- `cd frontend && npm run dev`: start the Vite dev server manually when needed.
-- `go run ./cmd/diffx`: start the Go API on `:8080` serving embedded frontend assets.
-- `go run ./cmd/diffx --dev`: start the Go API and the Vite dev server with HMR for frontend development.
-- `go run ./cmd/diffx ./frontend`: scope the app to a nested folder inside the current git repository.
-- `go generate ./frontend`: run the frontend package's `//go:generate` steps (`npm ci`, then `npm run build`) and produce the production bundle in `frontend/dist/`.
-- `go build ./cmd/diffx`: build the single Go binary after `go generate ./frontend`.
-- `cd frontend && npm run lint`: run ESLint on all `ts` and `tsx` files.
-- `go test ./cmd/... ./internal/...`: run backend tests.
+Run commands from the repo root. See [the development guide](docs/development.md) for prerequisites, clean builds, and smoke tests.
+
+- `go run ./cmd/diffx --dev` serves the API and Vite with hot reload.
+- `go run ./cmd/diffx` serves the built frontend and API. Pass a path such as `./frontend` to scope Diffx to that folder.
+
+## Worktrees
+
+- When `frontend/package.json` and `frontend/package-lock.json` match an existing checkout, symlink that checkout's installed `frontend/node_modules` into the worktree. Use a worktree-local install when either file differs.
+- Use `--dev` for UI previews to skip the production bundle. For a production bundle with dependencies already available, run `npm --prefix frontend run build` and keep `frontend/dist` local to each worktree.
+- Use a worktree-local dependency directory before running `npm ci` or `go generate ./frontend`. Generation runs `npm ci`, which removes existing dependency contents and can affect the shared install through a symlink.
+- Diffx reuses a reachable Vite server on port `5173`. Before checking a UI change or capturing screenshots, verify that Vite is serving the intended worktree. Changing the Go port leaves the Vite port at `5173`.
 
 ## Coding Style & Naming Conventions
 Frontend code uses TypeScript, JSX, and the flat ESLint config in `frontend/eslint.config.js`. Follow the existing style: 2-space indentation, no semicolons, PascalCase for React components (`SiteHeader.tsx`), and camelCase for helpers. Keep feature code near its UI entrypoint and prefer `@/` imports inside the frontend.
@@ -58,17 +58,13 @@ Go code should stay `gofmt`-formatted, use standard mixedCaps names, and keep ha
 - Add regression tests for bug fixes when feasible.
 - Use table-driven tests for Go parsing, mapping, and status logic.
 - Add frontend tests for non-trivial pure logic and custom hooks.
-- `cd frontend && npm run lint`, `go generate ./frontend`, and `go test ./cmd/... ./internal/...` are the minimum verification steps for relevant changes.
+- Start with checks for the code you changed. Use `npm --prefix frontend run lint` and the frontend build for UI changes, and `go test` on affected packages for Go changes. See [full verification](docs/development.md#verification) for the clean build, test suite, and smoke test.
 
 ## Commit & Pull Request Guidelines
-History currently uses short, imperative subjects (`first commit`). Keep commits focused and use concise messages such as `embed frontend assets` or `simplify diff server`.
+Keep commits focused and use short, imperative subjects. Keep the PR diff easy to review by leaving unrelated changes and formatting out.
 
-PRs should include:
-
-- a brief summary of what changed
-- linked issue or task reference when available
-- screenshots or short recordings for UI changes
-- verification notes listing commands you ran
+- In plain English, explain what changed, why, and how you verified it. Link the related issue when available.
+- For every user-visible UI change, attach screenshots from the actual build. Use before-and-after screenshots when useful or a short recording for interactions.
 
 ## Configuration Notes
 When `--dev` is passed, the Go server proxies frontend traffic to Vite and still serves `/api` itself on port `8080`. Keep local config changes out of commits unless they are required for all contributors.
