@@ -109,13 +109,24 @@ export function useSelectedDiff({
         (parsedDiff) => parsedDiff?.cacheKey
       )
 
+      if (!workerPool) {
+        return
+      }
+
       for (const parsedDiff of parsedDiffs) {
-        if (!parsedDiff?.cacheKey || primedDiffHighlightKeysRef.current.has(parsedDiff.cacheKey)) {
+        const cacheKey = parsedDiff?.cacheKey
+        if (
+          !cacheKey ||
+          primedDiffHighlightKeysRef.current.has(cacheKey) ||
+          workerPool.shouldHighlightOnMainThread(parsedDiff)
+        ) {
           continue
         }
 
-        primedDiffHighlightKeysRef.current.add(parsedDiff.cacheKey)
-        workerPool?.primeDiffHighlightCache(parsedDiff)
+        primedDiffHighlightKeysRef.current.add(cacheKey)
+        void workerPool.primeDiffHighlightCache(parsedDiff).catch(() => {
+          primedDiffHighlightKeysRef.current.delete(cacheKey)
+        })
       }
     },
     [workerPool]

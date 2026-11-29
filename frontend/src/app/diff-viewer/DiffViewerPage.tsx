@@ -40,6 +40,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { useScope, useShortcut } from "@/lib/shortcuts"
 
 export function DiffViewerPage() {
+  const diffScrollRef = useRef<HTMLDivElement | null>(null)
   const fileWindowScrollRef = useRef<HTMLDivElement | null>(null)
   const [latestChangedFilesResult, setLatestChangedFilesResult] =
     useState<ChangedFilesResult | null>(null)
@@ -158,12 +159,12 @@ export function DiffViewerPage() {
   useScope("diff")
 
   const goPrevFile = useCallback(() => {
-    if (prevFile) setSelectedFilePath(prevFile.path)
-  }, [prevFile, setSelectedFilePath])
+    if (isWorkingTreeSource && prevFile) setSelectedFilePath(prevFile.path)
+  }, [isWorkingTreeSource, prevFile, setSelectedFilePath])
 
   const goNextFile = useCallback(() => {
-    if (nextFile) setSelectedFilePath(nextFile.path)
-  }, [nextFile, setSelectedFilePath])
+    if (isWorkingTreeSource && nextFile) setSelectedFilePath(nextFile.path)
+  }, [isWorkingTreeSource, nextFile, setSelectedFilePath])
 
   useShortcut("prevFile", goPrevFile)
   useShortcut("prevFileAlt", goPrevFile)
@@ -171,7 +172,8 @@ export function DiffViewerPage() {
   useShortcut("nextFileAlt", goNextFile)
 
   const scrollFileWindowBy = useCallback((offset: number) => {
-    fileWindowScrollRef.current?.scrollBy({ top: offset, behavior: "auto" })
+    const scroller = diffScrollRef.current ?? fileWindowScrollRef.current
+    scroller?.scrollBy({ top: offset, behavior: "auto" })
   }, [])
 
   useShortcut("scrollFileUp", () => {
@@ -447,6 +449,12 @@ export function DiffViewerPage() {
   const isSelectedFileDiscardPending =
     selectedFile != null && gitActions.discardPendingPaths.includes(selectedFile.path)
   const isBranchCompareLoading = isFilesLoading && selectedBaseRef !== "HEAD"
+  const shouldUseCodeScroller =
+    isWorkingTreeSource &&
+    !isBranchCompareLoading &&
+    !isConflictMode &&
+    Boolean(currentDisplayedDiff?.parsedDiff) &&
+    (renderMode === "code" || !canPreviewSelectedFile)
   const commitDetail = commitChangeSetState.detail
   const pullRequestDiffFiles =
     !isPullRequestDetailLoading && !pullRequestDetail?.localDiff &&
@@ -632,13 +640,16 @@ export function DiffViewerPage() {
         <div
           ref={fileWindowScrollRef}
           className={
-            isWorkingTreeSource
-              ? "min-h-0 min-w-0 flex-1 overflow-auto overscroll-none px-[2px]"
-              : "min-h-0 min-w-0 flex-1 overflow-hidden overscroll-none"
+            shouldUseCodeScroller
+              ? "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden px-[2px]"
+              : isWorkingTreeSource
+                ? "min-h-0 min-w-0 flex-1 overflow-auto overscroll-none px-[2px]"
+                : "min-h-0 min-w-0 flex-1 overflow-hidden overscroll-none"
           }
         >
           {isPullRequestSurface ? (
             <PullRequestDetailPane
+              scrollContainerRef={diffScrollRef}
               selectedNumber={selectedPullRequestNumber}
               detail={pullRequestDetail}
               detailMode={diffViewerPreferences.diffDetailMode}
@@ -668,6 +679,7 @@ export function DiffViewerPage() {
           ) : !isWorkingTreeSource ? (
             selectedChangeSet.kind === "commit" ? (
               <CommitDetailPane
+                scrollContainerRef={diffScrollRef}
                 detail={commitChangeSetState.detail}
                 detailMode={diffViewerPreferences.diffDetailMode}
                 error={commitChangeSetState.error}
@@ -682,6 +694,7 @@ export function DiffViewerPage() {
             ) : null
           ) : (
             <WorkingTreeSurface
+              scrollContainerRef={diffScrollRef}
               isBranchCompareLoading={isBranchCompareLoading}
               selectedBaseRef={selectedBaseRef}
               selectedFile={selectedFile}

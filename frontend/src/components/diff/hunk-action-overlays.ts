@@ -10,6 +10,7 @@ type HunkActionOverlayViewMode = "split" | "unified"
 
 const ACTION_LAYER_ATTRIBUTE = "data-diffx-hunk-action-layer"
 const ACTION_OVERLAY_ATTRIBUTE = "data-diffx-hunk-action-overlay"
+const stagedPatchesByDiff = new WeakMap<RenderablePreparedDiff["parsedDiff"], Set<string>>()
 
 function createHunkActionInputForIndex(
   diff: RenderablePreparedDiff,
@@ -51,7 +52,12 @@ function createStagedHunkPatchSet(diff: RenderablePreparedDiff) {
     return new Set<string>()
   }
 
-  return new Set(
+  const cached = stagedPatchesByDiff.get(stagedDiff)
+  if (cached) {
+    return cached
+  }
+
+  const patches = new Set(
     stagedDiff.hunks.map((hunk) =>
       normalizeHunkPatchForStagedMatch(
         renderHunkPatch(hunk, {
@@ -61,6 +67,8 @@ function createStagedHunkPatchSet(diff: RenderablePreparedDiff) {
       )
     )
   )
+  stagedPatchesByDiff.set(stagedDiff, patches)
+  return patches
 }
 
 function assignStyles(element: HTMLElement, styles: Partial<CSSStyleDeclaration>) {
@@ -157,30 +165,44 @@ function isChangedLine(
     : lineType === "change-addition"
 }
 
-function getLineElementsForHunk({
-  contentColumn,
-  diff,
-  viewMode,
-  hunkIndex,
-}: {
-  contentColumn: HTMLElement
-  diff: RenderablePreparedDiff
+function groupMountedLinesByHunk(
+  contentColumn: HTMLElement,
+  diff: RenderablePreparedDiff,
   viewMode: HunkActionOverlayViewMode
-  hunkIndex: number
-}) {
-  const hunk = diff.parsedDiff.hunks[hunkIndex]
-  if (!hunk) {
-    return []
+) {
+  const groups = new Map<number, HTMLElement[]>()
+  const hunks = diff.parsedDiff.hunks
+  let hunkIndex = 0
+
+  // The code column contains the virtual window in line order.
+  for (const element of contentColumn.querySelectorAll<HTMLElement>("[data-line]")) {
+    const index = parseRenderedLineIndex(element.dataset.lineIndex, viewMode)
+    if (index == null) {
+      continue
+    }
+
+    while (hunkIndex < hunks.length) {
+      const hunk = hunks[hunkIndex]
+      const start = viewMode === "unified" ? hunk.unifiedLineStart : hunk.splitLineStart
+      const count = viewMode === "unified" ? hunk.unifiedLineCount : hunk.splitLineCount
+      if (index >= start + count) {
+        hunkIndex++
+        continue
+      }
+
+      if (index >= start) {
+        const lines = groups.get(hunkIndex)
+        if (lines) {
+          lines.push(element)
+        } else {
+          groups.set(hunkIndex, [element])
+        }
+      }
+      break
+    }
   }
 
-  const start = viewMode === "unified" ? hunk.unifiedLineStart : hunk.splitLineStart
-  const count = viewMode === "unified" ? hunk.unifiedLineCount : hunk.splitLineCount
-  const end = start + count
-
-  return Array.from(contentColumn.querySelectorAll<HTMLElement>("[data-line]")).filter((element) => {
-    const index = parseRenderedLineIndex(element.dataset.lineIndex, viewMode)
-    return index != null && index >= start && index < end
-  })
+  return groups
 }
 
 function getAnchorRect(elements: HTMLElement[], preRect: DOMRect) {
@@ -313,25 +335,16 @@ export function syncHunkActionOverlays({
   layer.replaceChildren()
   const stagedHunkPatches = createStagedHunkPatchSet(diff)
 
-  diff.parsedDiff.hunks.forEach((_, hunkIndex) => {
+  for (const [hunkIndex, hunkLines] of groupMountedLinesByHunk(contentColumn, diff, viewMode)) {
     const actionInput = createHunkActionInputForIndex(diff, hunkIndex)
-    if (!actionInput) {
-      return
-    }
-    if (stagedHunkPatches.has(normalizeHunkPatchForStagedMatch(actionInput.hunkPatch))) {
-      return
+    if (!actionInput || stagedHunkPatches.has(normalizeHunkPatchForStagedMatch(actionInput.hunkPatch))) {
+      continue
     }
 
-    const hunkLines = getLineElementsForHunk({
-      contentColumn,
-      diff,
-      viewMode,
-      hunkIndex,
-    })
     const changedLines = hunkLines.filter((element) => isChangedLine(element, diff, viewMode))
     const anchorRect = getAnchorRect(changedLines.length > 0 ? changedLines : hunkLines, preRect)
     if (!anchorRect) {
-      return
+      continue
     }
 
     const overlayTop = Math.min(
@@ -346,5 +359,5 @@ export function syncHunkActionOverlays({
         onReject: () => onRejectHunk(actionInput),
       })
     )
-  })
+  }
 }

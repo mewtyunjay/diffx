@@ -49,9 +49,11 @@ export function useAnnotationDraftState({
 }: UseAnnotationDraftStateParams) {
   const [draft, setDraft] = useState<DraftDiffAnnotation | null>(() => initialDraft)
 
+  const lineNumber = draft?.lineNumber
+  const side = draft?.side
   const draftTarget = useMemo<DraftTarget | null>(
-    () => (draft ? { lineNumber: draft.lineNumber, side: draft.side } : null),
-    [draft]
+    () => lineNumber == null || side == null ? null : { lineNumber, side },
+    [lineNumber, side]
   )
   const draftText = draft?.comment ?? ""
 
