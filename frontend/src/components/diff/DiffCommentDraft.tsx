@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 
 type DiffCommentDraftProps = {
   focusKey: string
+  consumeFocusRequest?: () => boolean
   value: string
   canSave: boolean
   isEditingExisting: boolean
@@ -15,6 +16,7 @@ type DiffCommentDraftProps = {
 
 export function DiffCommentDraft({
   focusKey,
+  consumeFocusRequest,
   value,
   canSave,
   isEditingExisting,
@@ -27,14 +29,14 @@ export function DiffCommentDraft({
 
   useEffect(() => {
     const textarea = textareaRef.current
-    if (!textarea) {
+    if (!textarea || (consumeFocusRequest && !consumeFocusRequest())) {
       return
     }
 
-    textarea.focus()
+    textarea.focus({ preventScroll: consumeFocusRequest != null })
     const cursorPosition = textarea.value.length
     textarea.setSelectionRange(cursorPosition, cursorPosition)
-  }, [focusKey])
+  }, [consumeFocusRequest, focusKey])
 
   return (
     <div className="diff-annotation-wrap">

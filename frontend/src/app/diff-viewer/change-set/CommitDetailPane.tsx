@@ -1,3 +1,4 @@
+import type { Ref } from "react"
 import type { LucideIcon } from "lucide-react"
 import {
   AlertCircle,
@@ -23,6 +24,7 @@ type CommitDetailPaneProps = {
   isLoading: boolean
   loadFileDiff: ChangeSetFileDiffLoader
   scopePath: string
+  scrollContainerRef?: Ref<HTMLDivElement>
   sourceKey: string
   viewMode: DiffViewMode
   onToggleExpandAll: () => void
@@ -162,6 +164,7 @@ export function CommitDetailPane({
   isLoading,
   loadFileDiff,
   scopePath,
+  scrollContainerRef,
   sourceKey,
   viewMode,
   onToggleExpandAll,
@@ -197,48 +200,48 @@ export function CommitDetailPane({
   }`
 
   return (
-    <div className="no-scrollbar flex h-full min-h-0 flex-col overflow-y-auto overscroll-none bg-background">
-      <header className="border-b border-border/70 bg-background px-5 py-4">
-        <div className="flex min-w-0 flex-wrap items-start justify-between gap-4">
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary/30 bg-[var(--accent-soft)] text-primary">
-              <GitCommitHorizontal className="size-4" />
+    <StackedChangeSetDiffs
+      header={(
+        <header className="border-b border-border/70 bg-background px-5 py-4">
+          <div className="flex min-w-0 flex-wrap items-start justify-between gap-4">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary/30 bg-[var(--accent-soft)] text-primary">
+                <GitCommitHorizontal className="size-4" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h1 className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 type-title text-foreground">
+                  <span className="min-w-0 text-balance">
+                    {detail.commit.subject || "(no subject)"}
+                  </span>
+                  <CopyableCommitShortHash
+                    fullHash={detail.commit.hash}
+                    shortHash={detail.commit.shortHash}
+                  />
+                </h1>
+              </div>
             </div>
-            <div className="min-w-0 flex-1">
-              <h1 className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 type-title text-foreground">
-                <span className="min-w-0 text-balance">
-                  {detail.commit.subject || "(no subject)"}
-                </span>
-                <CopyableCommitShortHash
-                  fullHash={detail.commit.hash}
-                  shortHash={detail.commit.shortHash}
-                />
-              </h1>
-            </div>
+            <CommitReviewOptions
+              detailMode={detailMode}
+              viewMode={viewMode}
+              onToggleExpandAll={onToggleExpandAll}
+              onViewModeChange={onViewModeChange}
+            />
           </div>
-          <CommitReviewOptions
-            detailMode={detailMode}
-            viewMode={viewMode}
-            onToggleExpandAll={onToggleExpandAll}
-            onViewModeChange={onViewModeChange}
-          />
-        </div>
 
-        <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2">
-          <CommitFact Icon={UserRound} label="Author" value={detail.commit.authorName || "Unknown"} />
-          <CommitFact Icon={CalendarClock} label="Date" value={formattedDate || "Unknown"} />
-          <CommitFact Icon={GitCommitHorizontal} label="Files" value={fileCountLabel} />
-        </div>
-      </header>
-
-      <StackedChangeSetDiffs
-        expandAll={detailMode === "fullFile"}
-        files={detail.files}
-        loadFileDiff={loadFileDiff}
-        scopePath={scopePath}
-        sourceKey={sourceKey}
-        viewMode={viewMode}
-      />
-    </div>
+          <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2">
+            <CommitFact Icon={UserRound} label="Author" value={detail.commit.authorName || "Unknown"} />
+            <CommitFact Icon={CalendarClock} label="Date" value={formattedDate || "Unknown"} />
+            <CommitFact Icon={GitCommitHorizontal} label="Files" value={fileCountLabel} />
+          </div>
+        </header>
+      )}
+      expandAll={detailMode === "fullFile"}
+      files={detail.files}
+      loadFileDiff={loadFileDiff}
+      scopePath={scopePath}
+      sourceKey={sourceKey}
+      scrollContainerRef={scrollContainerRef}
+      viewMode={viewMode}
+    />
   )
 }

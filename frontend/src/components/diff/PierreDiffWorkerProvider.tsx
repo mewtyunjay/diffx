@@ -1,6 +1,10 @@
-import { WorkerPoolContextProvider } from "@pierre/diffs/react"
+import { canUseWASM } from "@pierre/diffs"
+import { WorkerPoolContextProvider, type WorkerInitializationRenderOptions } from "@pierre/diffs/react"
 import PierreDiffWorker from "@pierre/diffs/worker/worker.js?worker"
 import { useMemo, type ReactNode } from "react"
+
+const preferredHighlighter = canUseWASM() ? "highlights" : "shiki-js"
+const HIGHLIGHTS_MAIN_THREAD_MAX_CHARACTERS = 100_000
 
 const DEFAULT_WORKER_LANGS = [
   "text",
@@ -33,12 +37,15 @@ export function PierreDiffWorkerProvider({ children }: PierreDiffWorkerProviderP
     () => ({
       poolSize: getWorkerPoolSize(),
       workerFactory: () => new PierreDiffWorker(),
+      mainThreadMaxCharacters:
+        preferredHighlighter === "highlights" ? HIGHLIGHTS_MAIN_THREAD_MAX_CHARACTERS : undefined,
     }),
     []
   )
 
-  const highlighterOptions = useMemo(
+  const highlighterOptions = useMemo<WorkerInitializationRenderOptions>(
     () => ({
+      preferredHighlighter,
       theme: "gruvbox-dark-hard" as const,
       langs: [...DEFAULT_WORKER_LANGS],
       lineDiffType: "word" as const,

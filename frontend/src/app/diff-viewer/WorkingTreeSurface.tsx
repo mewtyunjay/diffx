@@ -1,3 +1,5 @@
+import type { Ref } from "react"
+
 import { BranchCompareLoading } from "@/diff-viewer/BranchCompareLoading"
 import { DiffViewerToolbar } from "@/diff-viewer/DiffViewerToolbar"
 import { DiffFileHeader } from "@/components/diff/DiffFileHeader"
@@ -16,6 +18,7 @@ type DiffViewMode = "split" | "unified"
 
 type WorkingTreeSurfaceProps = {
   isBranchCompareLoading: boolean
+  scrollContainerRef: Ref<HTMLDivElement>
   selectedBaseRef: string
   selectedFile: ChangedFileItem | null
   currentDiff: PreparedFileDiffResult | null
@@ -62,6 +65,7 @@ type WorkingTreeSurfaceProps = {
 
 export function WorkingTreeSurface({
   isBranchCompareLoading,
+  scrollContainerRef,
   selectedBaseRef,
   selectedFile,
   currentDiff,
@@ -109,7 +113,7 @@ export function WorkingTreeSurface({
   return (
     <>
       {selectedFile ? (
-        <div className="sticky top-0 z-20">
+        <div className="sticky top-0 z-20 shrink-0">
           <div className="relative z-20">
             <DiffViewerToolbar
               diff={currentDiff}
@@ -162,6 +166,7 @@ export function WorkingTreeSurface({
         />
       ) : (
         <DiffPane
+          scrollContainerRef={scrollContainerRef}
           diff={selectedFile ? currentDiff : null}
           hasSelectedFile={!!selectedFile}
           renderMode={renderMode}
