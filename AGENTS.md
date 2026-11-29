@@ -83,6 +83,7 @@ Keep commits focused and use short, imperative subjects. Keep the PR diff easy t
 
 - In plain English, explain what changed, why, and how you verified it. Link the related issue when available.
 - For every user-visible UI change, attach screenshots from the actual build. Use before-and-after screenshots when useful or a short recording for interactions.
+- When raising a PR, attach screenshots with the `gh` CLI (`gh pr create` / `gh pr edit --body`), not by driving a browser with computer use.
 
 ## Configuration Notes
 When `--dev` is passed, the Go server proxies frontend traffic to Vite and still serves `/api` itself on port `8080`. Keep local config changes out of commits unless they are required for all contributors.
