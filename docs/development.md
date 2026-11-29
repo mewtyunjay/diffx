@@ -1,6 +1,6 @@
 # Development
 
-Requirements: Go 1.25 or newer, Node.js 24 LTS with npm, Git, and Python 3 for the standalone smoke test.
+Requirements: Go 1.27.4 or newer, Node.js 24 LTS with npm, Git, and Python 3 for the standalone smoke test.
 
 From the repository root:
 
