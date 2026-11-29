@@ -10,11 +10,20 @@
 - `frontend/src/app/`: app-specific data and feature folders.
 - `frontend/src/lib/`: reusable helpers.
 
+## diffx CLI
+
+User-facing commands, documented in `README.md`. Keep the two in sync when flags change.
+
+- `diffx [path]` serves the UI for the current directory (or `path`) on `127.0.0.1:8080` and opens the browser. The default port falls back to the next free port; an explicit `-p/--port` does not.
+- Flags: `-a/--address`, `-p/--port`, `--no-browser`, `--font "<family>"`, `--debug`, `--dev`, `--version`.
+- `diffx review [path] [--review-timeout 30m]` opens a review and prints submitted annotations to stdout for coding agents (`0` disables the timeout).
+- `diffx setup [--yes] [--agents universal,claude,codex] [--copy] [--list-agents]` installs the Diffx review skill for coding agents.
+
 ## Local Development
 
-Use the Go version in [go.mod](go.mod), Bun (v1.4.4+), and Git. Run commands from the repo root.
+Use the Go version in [go.mod](go.mod), Bun (v1.4.4+), and Git. Run commands from the repo root. `make help` lists every target.
 
-- `make check` runs all frontend (`bun fmt --check`, `bun lint`, `bun check -b`, `bun test`) and Go (`gofmt`, `go vet`, `go test -race`) checks in parallel. Use `make check-frontend` or `make check-go` to run a single stack.
+- `make check` runs all frontend (`bun fmt --check`, `bun lint`, `bun check -b`, `bun test`) and Go (`gofmt`, `go vet`, `go test -race`) checks in parallel. Use `make check-frontend` or `make check-go` to run a single stack, or `make test` for unit tests only.
 - `make fmt` formats both frontend (`bun fmt`) and Go (`gofmt`) sources.
 - `make build` runs `go generate ./frontend` (which installs via `bun install --frozen-lockfile` and bundles with Vite) and builds `./diffx`.
 - `make install` builds and atomically installs `diffx` to `~/.local/bin/diffx` (override with `INSTALL_DIR=...`).
