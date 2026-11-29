@@ -37,13 +37,6 @@ func (value FeatureProviders) ProviderForFeature(feature FeatureID) ProviderID {
 	}
 }
 
-func (value *FeatureProviders) SetProvider(feature FeatureID, provider ProviderID) {
-	switch feature {
-	case FeatureCommitMessage:
-		value.CommitMessage = provider
-	}
-}
-
 func (value *FeatureProviders) Normalize() {
 	value.CommitMessage = normalizeProviderID(value.CommitMessage)
 }

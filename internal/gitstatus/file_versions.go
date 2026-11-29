@@ -76,15 +76,6 @@ func ResolveRepoPath(repoRoot, relPath string) (string, error) {
 	return absPath, nil
 }
 
-func (s *Service) ReadFileContent(relPath string) (string, string, error) {
-	result, err := s.readWorkingTreeVersion(relPath)
-	if err != nil {
-		return "", "", err
-	}
-
-	return result.version.Contents, result.version.CacheKey, nil
-}
-
 func (s *Service) ReadFilePreview(relPath string) ([]byte, error) {
 	absPath, err := ResolveRepoPath(s.repoRoot, relPath)
 	if err != nil {
