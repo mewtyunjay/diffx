@@ -11,9 +11,10 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"time"
 )
 
-const releaseUsageText = "Usage: go run ./scripts/release <patch|minor|major|x.y.z> [--yes] [--dry-run] [--remote origin] [--skip-checks] [--allow-dirty] [--allow-non-main] [--allow-unsynced] [--skip-fetch-tags]"
+const releaseUsageText = "Usage: go run ./scripts/release <patch|minor|major|x.y.z> [--yes] [--dry-run] [--no-watch] [--remote origin] [--skip-checks] [--allow-dirty] [--allow-non-main] [--allow-unsynced] [--skip-fetch-tags]"
 
 const maxPreviewCommits = 20
 
@@ -30,6 +31,7 @@ func main() {
 type releaseConfig struct {
 	yes           bool
 	dryRun        bool
+	noWatch       bool
 	remote        string
 	skipChecks    bool
 	allowDirty    bool
@@ -151,9 +153,12 @@ func runRelease(args []string, stdout, stderr io.Writer) error {
 	}
 
 	fmt.Fprintf(stdout, "release: created and pushed %s\n", tag)
-	fmt.Fprintln(stdout, "release: GitHub Actions will run CI and publish release assets.")
+	if cfg.noWatch {
+		fmt.Fprintln(stdout, "release: GitHub Actions will run CI and publish release assets.")
+		return nil
+	}
 
-	return nil
+	return watchReleaseWorkflow(repoRoot, tag, stdout, stderr)
 }
 
 func parseReleaseConfig(args []string, stderr io.Writer) (releaseConfig, string, error) {
@@ -171,6 +176,8 @@ func parseReleaseConfig(args []string, stderr io.Writer) (releaseConfig, string,
 			cfg.yes = true
 		case arg == "--dry-run":
 			cfg.dryRun = true
+		case arg == "--no-watch":
+			cfg.noWatch = true
 		case arg == "--skip-checks":
 			cfg.skipChecks = true
 		case arg == "--allow-dirty":
@@ -280,6 +287,56 @@ func runPreReleaseChecks(repoRoot string, stdout, stderr io.Writer) error {
 	command.Stdout = stdout
 	command.Stderr = stderr
 	return command.Run()
+}
+
+func watchReleaseWorkflow(repoRoot, tag string, stdout, stderr io.Writer) error {
+	if _, err := exec.LookPath("gh"); err != nil {
+		fmt.Fprintln(stdout, "release: GitHub Actions will run CI and publish release assets (install `gh` to watch live).")
+		return nil
+	}
+
+	fmt.Fprintf(stdout, "release: waiting for Release workflow for %s...\n", tag)
+	runID, err := waitForReleaseRunID(repoRoot, tag)
+	if err != nil {
+		fmt.Fprintf(stderr, "release: warning: could not attach to GitHub Actions run (%v). Check with `gh run watch`.\n", err)
+		return nil
+	}
+
+	fmt.Fprintf(stdout, "release: watching workflow run %s...\n", runID)
+	watchCmd := exec.Command("gh", "run", "watch", runID, "--exit-status")
+	watchCmd.Dir = repoRoot
+	watchCmd.Stdout = stdout
+	watchCmd.Stderr = stderr
+	return watchCmd.Run()
+}
+
+func waitForReleaseRunID(repoRoot, tag string) (string, error) {
+	deadline := time.Now().Add(20 * time.Second)
+	for {
+		cmd := exec.Command(
+			"gh", "run", "list",
+			"--workflow", "release.yml",
+			"--branch", tag,
+			"--limit", "1",
+			"--json", "databaseId",
+			"-q", ".[0].databaseId",
+		)
+		cmd.Dir = repoRoot
+		output, err := cmd.Output()
+		if err == nil {
+			if runID := strings.TrimSpace(string(output)); runID != "" {
+				return runID, nil
+			}
+		}
+
+		if time.Now().After(deadline) {
+			if err != nil {
+				return "", err
+			}
+			return "", fmt.Errorf("timed out waiting for Release workflow on tag %s", tag)
+		}
+		time.Sleep(2 * time.Second)
+	}
 }
 
 func confirmRelease(stdout io.Writer, tag string) (bool, error) {
