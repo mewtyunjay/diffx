@@ -7,7 +7,7 @@ import {
   mergeMethodLabels,
 } from "@/app/diff-viewer/pull-request/PullRequestActionHelpers"
 import type { MergeMethod, PullRequestDetailResult } from "@/git/types"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Dialog,
   DialogClose,
@@ -76,12 +76,15 @@ export function PullRequestActions({
 
   return (
     <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
-      <Button size="sm" variant="outline" asChild>
-        <a href={detail.pr.url} target="_blank" rel="noreferrer">
-          <ExternalLink className="size-3.5" />
-          GitHub
-        </a>
-      </Button>
+      <a
+        href={detail.pr.url}
+        target="_blank"
+        rel="noreferrer"
+        className={buttonVariants({ size: "sm", variant: "outline" })}
+      >
+        <ExternalLink className="size-3.5" />
+        GitHub
+      </a>
       <Button
         type="button"
         size="icon-sm"
