@@ -17,6 +17,7 @@ Use the Go version in [go.mod](go.mod), Bun (v1.4.4+), and Git. Run commands fro
 - `make check` runs all frontend (`bun fmt --check`, `bun lint`, `bun check -b`, `bun test`) and Go (`gofmt`, `go vet`, `go test -race`) checks in parallel. Use `make check-frontend` or `make check-go` to run a single stack.
 - `make fmt` formats both frontend (`bun fmt`) and Go (`gofmt`) sources.
 - `make build` runs `go generate ./frontend` (which installs via `bun install --frozen-lockfile` and bundles with Vite) and builds `./diffx`.
+- `make install` builds and atomically installs `diffx` to `~/.local/bin/diffx` (override with `INSTALL_DIR=...`).
 - `make dev` (or `go run ./cmd/diffx --dev`) serves the API and Vite with hot reload.
 - `go run ./cmd/diffx` serves the built frontend and API. Pass a path such as `./frontend` to scope Diffx to that folder.
 - Releases are maintainer-only via `make release-patch` / `make release-minor` / `make release-major` (or `make release-dry-run`), which verify a clean, synced `main`, preview commits since the last tag, run `scripts/check.sh`, and push a `vX.Y.Z` tag.

@@ -73,10 +73,11 @@ jobs:
       - name: Publish binaries, checksums, and installer
         uses: goreleaser/goreleaser-action@v7
         with:
-          version: v2.18.1
+          version: v2.20.3
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}
 
       - name: Attest release artifact provenance
         uses: actions/attest-build-provenance@v2

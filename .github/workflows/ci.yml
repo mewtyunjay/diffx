@@ -164,7 +164,7 @@ jobs:
       - name: Build all release archives without publishing
         uses: goreleaser/goreleaser-action@v7
         with:
-          version: v2.18.1
+          version: v2.20.3
           args: release --snapshot --clean --skip=before
 
       - name: Test installation from release archive

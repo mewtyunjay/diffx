@@ -1,4 +1,6 @@
-.PHONY: help check check-frontend check-go test fmt build dev release release-patch release-minor release-major release-dry-run
+.PHONY: help check check-frontend check-go test fmt build install dev release release-patch release-minor release-major release-dry-run
+
+INSTALL_DIR ?= $(HOME)/.local/bin
 
 help:
 	@echo "diffx developer targets:"
@@ -8,6 +10,7 @@ help:
 	@echo "  make test             Run frontend + Go (-race) unit tests in parallel"
 	@echo "  make fmt              Format frontend (bun fmt) and Go (gofmt)"
 	@echo "  make build            Build embedded frontend and native ./diffx binary"
+	@echo "  make install          Build and atomically install diffx to $(INSTALL_DIR)/diffx"
 	@echo "  make dev              Run diffx with Vite hot reload (--dev)"
 	@echo "  make release-patch    Tag and push next patch release (runs checks first)"
 	@echo "  make release-minor    Tag and push next minor release (runs checks first)"
@@ -34,6 +37,15 @@ fmt:
 build:
 	@go generate ./frontend
 	@CGO_ENABLED=0 go build -trimpath -o diffx ./cmd/diffx
+	@echo "Built ./diffx"
+
+install: build
+	@mkdir -p "$(INSTALL_DIR)"
+	@staged="$$(mktemp "$(INSTALL_DIR)/.diffx.XXXXXXXX")" && \
+		cp diffx "$$staged" && \
+		chmod 755 "$$staged" && \
+		mv -f "$$staged" "$(INSTALL_DIR)/diffx"
+	@echo "Installed $(INSTALL_DIR)/diffx"
 
 dev:
 	@go run ./cmd/diffx --dev

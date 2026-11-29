@@ -40,6 +40,25 @@ checksum:
   name_template: SHA256SUMS.txt
   algorithm: sha256
 
+homebrew_casks:
+  - name: diffx
+    ids:
+      - diffx
+    homepage: https://github.com/mewtyunjay/diffx
+    description: Local Git diff review app with a browser UI
+    directory: Casks
+    repository:
+      owner: mewtyunjay
+      name: homebrew-tap
+      token: '{{ envOrDefault "HOMEBREW_TAP_GITHUB_TOKEN" "" }}'
+    skip_upload: '{{ if isEnvSet "HOMEBREW_TAP_GITHUB_TOKEN" }}auto{{ else }}true{{ end }}'
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/diffx"]
+          end
+
 changelog:
   sort: asc
   use: github
