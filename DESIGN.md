@@ -123,6 +123,4 @@ Tracked in `knownDrift` in `frontend/src/design-system.test.ts`.
 
 - Plain `<button>` in 11 files (sidebar rows, tabs, merge conflict actions). Needs a row or tab variant.
 - PR status pills are duplicated across `PullRequestListItem` and `PullRequestHeader`, and disagree on `CLOSED` (neutral vs `danger`). Needs one `StatusPill`.
-- One-off font sizes: `text-[0.625rem]` in `CommitsPanel`, `text-[0.8125rem]` in `SidebarPanelTabs`.
-- One-off spacing: `px-[2px]` in `DiffViewerPage`.
 - `bg-white` behind rendered image previews is intentional (transparent images).

@@ -49,7 +49,6 @@ const rules: Rule[] = [
 
 // Existing drift to migrate (see DESIGN.md). Counts may only go down; never add entries.
 const knownDrift: Record<string, Partial<Record<RuleId, number>>> = {
-  "app/diff-viewer/DiffViewerPage.tsx": { "arbitrary-value": 2 },
   "app/diff-viewer/change-set/CommitDetailPane.tsx": { "raw-button": 1 },
   "app/diff-viewer/change-set/StackedDiffFileSection.tsx": { "raw-button": 1 },
   "app/diff-viewer/pull-request/PullRequestHeader.tsx": { "raw-button": 1 },
@@ -58,10 +57,10 @@ const knownDrift: Record<string, Partial<Record<RuleId, number>>> = {
   "components/diff/DiffSavedComment.tsx": { "raw-button": 1 },
   "components/diff/MergeConflictPane.tsx": { "raw-button": 3 },
   "components/diff/RenderedFilePane.tsx": { "palette-class": 1 },
-  "components/sidebar/CommitsPanel.tsx": { "raw-button": 1, "arbitrary-value": 1 },
+  "components/sidebar/CommitsPanel.tsx": { "raw-button": 1 },
   "components/sidebar/CurrentFilesPanel.tsx": { "raw-button": 2 },
   "components/sidebar/GitActionsPanel.tsx": { "raw-button": 2 },
-  "components/sidebar/SidebarPanelTabs.tsx": { "raw-button": 1, "arbitrary-value": 1 },
+  "components/sidebar/SidebarPanelTabs.tsx": { "raw-button": 1 },
 }
 
 const srcDir = import.meta.dir

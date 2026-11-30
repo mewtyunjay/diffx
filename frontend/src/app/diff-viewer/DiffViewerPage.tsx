@@ -634,9 +634,9 @@ export function DiffViewerPage() {
           ref={fileWindowScrollRef}
           className={
             shouldUseCodeScroller
-              ? "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden px-[2px]"
+              ? "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden px-0.5"
               : isWorkingTreeSource
-                ? "min-h-0 min-w-0 flex-1 overflow-auto overscroll-none px-[2px]"
+                ? "min-h-0 min-w-0 flex-1 overflow-auto overscroll-none px-0.5"
                 : "min-h-0 min-w-0 flex-1 overflow-hidden overscroll-none"
           }
         >

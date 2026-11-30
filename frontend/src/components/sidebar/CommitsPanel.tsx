@@ -136,7 +136,7 @@ export function CommitsPanel({
                           isActive && "text-sidebar-foreground/62",
                         )}
                       >
-                        <span className="shrink-0 text-[0.625rem] leading-none text-sidebar-primary/70">
+                        <span className="shrink-0 text-2xs leading-none text-sidebar-primary/70">
                           {commit.shortHash}
                         </span>
                       </span>
