@@ -18,6 +18,11 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        row: "w-full min-w-0 justify-start rounded-md text-left font-normal whitespace-normal hover:bg-surface-sidebar-hover focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 aria-[current=true]:bg-primary-soft aria-[current=true]:text-sidebar-foreground",
+        "menu-item":
+          "w-full justify-between rounded-md text-left font-normal text-foreground hover:bg-muted",
+        tab: "relative min-w-0 flex-1 rounded-none font-semibold text-sidebar-foreground/62 hover:text-sidebar-foreground focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 after:absolute after:-bottom-px after:left-0 after:h-0.5 after:w-full after:origin-center after:scale-x-0 after:bg-sidebar-primary after:transition-transform after:duration-150 after:ease-out aria-selected:text-sidebar-foreground aria-selected:after:scale-x-100",
+        chip: "rounded-sm border-border/70 bg-muted/35 type-mono-meta text-foreground/86 hover:border-primary/35 hover:bg-primary-soft hover:text-primary",
       },
       size: {
         default:
@@ -31,6 +36,11 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
+        "icon-2xs": "size-5 rounded-md [&_svg:not([class*='size-'])]:size-3",
+        row: "h-auto px-1.5 py-2",
+        "menu-item": "h-auto px-2 py-1.5",
+        tab: "h-10 gap-1 px-1 text-xs leading-5",
+        chip: "h-6 gap-1.5 px-2",
       },
     },
     defaultVariants: {

@@ -295,30 +295,30 @@ export function GitActionsPanel({
                     }
                   />
                   <PopoverContent side="top" align="end" sideOffset={6} className="w-40 p-1">
-                    <button
-                      type="button"
+                    <Button
+                      variant="menu-item"
+                      size="menu-item"
                       disabled={!canTriggerFetch}
                       onClick={() => {
                         setIsPushMenuOpen(false)
                         onFetch()
                       }}
-                      className="flex w-full items-center justify-between rounded-md px-2 py-1.5 type-meta text-left text-foreground hover:bg-muted disabled:pointer-events-none disabled:opacity-50"
                     >
                       <span>Fetch</span>
                       {isFetchPending ? <LoaderCircle className="size-3 animate-spin" /> : null}
-                    </button>
-                    <button
-                      type="button"
+                    </Button>
+                    <Button
+                      variant="menu-item"
+                      size="menu-item"
                       disabled={!canTriggerPull}
                       onClick={() => {
                         setIsPushMenuOpen(false)
                         onPull()
                       }}
-                      className="flex w-full items-center justify-between rounded-md px-2 py-1.5 type-meta text-left text-foreground hover:bg-muted disabled:pointer-events-none disabled:opacity-50"
                     >
                       <span>Pull</span>
                       {isPullPending ? <LoaderCircle className="size-3 animate-spin" /> : null}
-                    </button>
+                    </Button>
                   </PopoverContent>
                 </Popover>
               </div>

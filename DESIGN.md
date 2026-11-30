@@ -39,6 +39,7 @@ All tokens live in `frontend/src/index.css`.
 | `surface-sidebar-hover` | sidebar-accent at 36% | Hover on sidebar rows |
 | `surface-sidebar-accent` | sidebar-accent at 60% | Emphasized sidebar tiles |
 | `overlay` | black at 55% | Modal backdrop |
+| `image-backdrop` | white | Behind rendered image previews (transparent images) |
 
 CSS-only surfaces (used through the `.surface-*` classes): `surface-elevated`, `surface-field`, `surface-field-quiet`, `surface-hover`, `surface-panel-strong`, `border-subtle`, `border-strong`, `shadow-elevated` (menus, popovers), `shadow-floating` (diff overlays).
 
@@ -90,7 +91,8 @@ Markdown content uses `.markdown-body`.
 
 | Component | Use when | Notes |
 | --- | --- | --- |
-| `Button` | Any clickable action | Variants: `default`, `outline`, `secondary`, `ghost`, `destructive`, `link`. Sizes: `xs`, `sm`, `default`, `lg`, `icon*`. Size and shape come from props, not `className`. |
+| `Button` | Any clickable action | Variants: `default`, `outline`, `secondary`, `ghost`, `destructive`, `link`, plus `row` (sidebar list rows, active via `aria-current`), `tab` (active via `aria-selected`), `menu-item`, `chip` (copyable hash or branch). Sizes: `xs`, `sm`, `default`, `lg`, `icon*`, `icon-2xs`, and `row`/`tab`/`menu-item`/`chip` to pair with their variant. Size and shape come from props, not `className`. |
+| `StatusPill` | PR state, review and check status, counts, labels | `tone`: `neutral`, `success`, `warning`, `danger`, `merged`. `size`: `sm` (lists), `default`. `emphasis="meta"` for counts and labels. |
 | `Dialog` | Blocking settings or confirms | Backdrop is `bg-overlay`. |
 | `Popover` | Pickers anchored to a trigger | |
 | `BranchCombobox` | Searchable branch pickers | Shared by the header and sidebar. |
@@ -111,16 +113,12 @@ Markdown content uses `.markdown-body`.
 | `raw-color` | Hex, `oklch()`, `rgb()`, `hsl()` in `.ts`/`.tsx` | All of `src/` |
 | `palette-class` | `bg-amber-500`, `text-zinc-400`, `bg-white`, ... | All of `src/` |
 | `arbitrary-value` | `p-[13px]`, `text-[11px]`, `rounded-[3px]`, `bg-[var(--x)]` | Outside `components/ui/` |
-| `raw-button` | Plain `<button>` | Outside `components/ui/` |
+| `raw-button` | Plain `<button>` | Outside `components/ui/`. Buttons with a `diff-*` class are styled by `diff-pane-theme.css` and allowed. |
 
 Layout values (`max-h-[calc(...)]`, `w-[34rem]`) and variant selectors (`data-[state=open]:`) are allowed. Primitives in `components/ui/` own their internals.
 
 When it fails, fix the code with the hint it prints. Do not add `knownDrift` entries. When you migrate drift, lower its count; the test fails until you do.
 
-## Known drift (migrate, do not copy)
+## Known drift
 
-Tracked in `knownDrift` in `frontend/src/design-system.test.ts`.
-
-- Plain `<button>` in 11 files (sidebar rows, tabs, merge conflict actions). Needs a row or tab variant.
-- PR status pills are duplicated across `PullRequestListItem` and `PullRequestHeader`, and disagree on `CLOSED` (neutral vs `danger`). Needs one `StatusPill`.
-- `bg-white` behind rendered image previews is intentional (transparent images).
+None. `knownDrift` in `frontend/src/design-system.test.ts` is empty; keep it that way.

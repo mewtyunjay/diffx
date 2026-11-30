@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from "react"
 import { AlertCircle, ChevronDown, ChevronRight, LoaderCircle } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import { DiffFileHeaderBody, getDiffFileChangeCounts } from "@/components/diff/DiffFileHeader"
 import type { ChangedFileItem } from "@/git/types"
 import type { StackedDiffState } from "@/app/diff-viewer/change-set/useStackedChangeSetDiffs"
@@ -58,9 +59,10 @@ export function StackedDiffFileHeader({
         counts={counts}
         scopePath={scopePath}
         leadingControl={
-          <button
-            type="button"
-            className="inline-flex size-5 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+          <Button
+            variant="ghost"
+            size="icon-2xs"
+            className="text-muted-foreground"
             aria-label={collapsed ? "Expand file" : "Collapse file"}
             aria-expanded={!collapsed}
             onClick={onToggle}
@@ -70,7 +72,7 @@ export function StackedDiffFileHeader({
             ) : (
               <ChevronDown className="size-3.5" />
             )}
-          </button>
+          </Button>
         }
         trailingControls={
           <label className="ml-1 inline-flex items-center gap-1.5 type-meta font-medium text-muted-foreground transition-colors hover:text-foreground">

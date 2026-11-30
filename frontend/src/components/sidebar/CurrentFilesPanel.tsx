@@ -173,9 +173,10 @@ function CurrentFilesPanelControls({
           className="h-8 w-full rounded-md border border-sidebar-border/70 bg-sidebar/70 pl-7 pr-7 type-meta text-sidebar-foreground outline-none transition-colors placeholder:text-sidebar-foreground/45 focus:border-sidebar-ring/70 focus:bg-sidebar"
         />
         {searchQuery ? (
-          <button
-            type="button"
-            className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-md text-sidebar-foreground/55 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+          <Button
+            variant="ghost"
+            size="icon-2xs"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 text-sidebar-foreground/55"
             aria-label="Clear file search"
             onClick={() => {
               onSearchQueryChange("")
@@ -183,7 +184,7 @@ function CurrentFilesPanelControls({
             }}
           >
             <X className="size-3.5" />
-          </button>
+          </Button>
         ) : null}
       </div>
     </SidebarPanelStickyHeader>
@@ -292,16 +293,12 @@ export function CurrentFilesPanel({
                 const actionLabel = getStageActionLabel(file)
 
                 return (
-                  <button
-                    type="button"
+                  <Button
+                    variant="ghost"
+                    size="icon-2xs"
                     aria-label={`${actionLabel}: ${file.displayPath}`}
                     title={actionLabel}
-                    className={cn(
-                      "flex size-5 items-center justify-center rounded-md text-sidebar-foreground/75 transition-colors",
-                      isDisabled
-                        ? "cursor-not-allowed opacity-45"
-                        : "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                    )}
+                    className="text-sidebar-foreground/75 disabled:opacity-45"
                     disabled={isDisabled}
                     onClick={(event) => {
                       event.stopPropagation()
@@ -311,7 +308,7 @@ export function CurrentFilesPanel({
                     }}
                   >
                     <StageActionIcon file={file} />
-                  </button>
+                  </Button>
                 )
               }
         }

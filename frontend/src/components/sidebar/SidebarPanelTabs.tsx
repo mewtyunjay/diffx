@@ -1,6 +1,6 @@
 import { Code2, GitCommitHorizontal, GitMerge, GitPullRequest, type LucideIcon } from "lucide-react"
 
-import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 
 export type SidebarPanelTab = "current" | "pull-request" | "conflicts" | "commits"
 
@@ -50,22 +50,18 @@ export function SidebarPanelTabs({ activeTab, tabs, onSelectTab }: SidebarPanelT
         const isActive = id === activeTab
 
         return (
-          <button
+          <Button
             key={id}
-            type="button"
+            variant="tab"
+            size="tab"
             role="tab"
             aria-selected={isActive}
             aria-controls={`sidebar-panel-${id}`}
-            className={cn(
-              "relative flex h-10 min-w-0 flex-1 items-center justify-center gap-1 px-1 text-xs font-semibold leading-5 text-sidebar-foreground/62 transition-colors outline-none hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring/60",
-              "after:absolute after:bottom-[-1px] after:left-0 after:h-0.5 after:w-full after:origin-center after:scale-x-0 after:bg-sidebar-primary after:transition-transform after:duration-150 after:ease-out",
-              isActive && "text-sidebar-foreground after:scale-x-100",
-            )}
             onClick={() => onSelectTab(id)}
           >
             <Icon className="size-3.5 shrink-0" />
             <span className="whitespace-nowrap">{label}</span>
-          </button>
+          </Button>
         )
       })}
     </div>

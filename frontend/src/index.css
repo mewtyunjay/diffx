@@ -147,6 +147,7 @@
   --primary-soft: color-mix(in oklab, var(--primary) 12%, transparent);
   --focus-ring-soft: color-mix(in oklab, var(--ring) 50%, transparent);
   --overlay: oklch(0 0 0 / 55%);
+  --image-backdrop: var(--color-white);
   --shadow-elevated: 0 18px 42px -24px rgb(0 0 0 / 0.72);
   --shadow-floating: 0 8px 24px rgb(0 0 0 / 0.22);
 
@@ -230,6 +231,7 @@ body {
   --color-surface-sidebar-hover: var(--surface-sidebar-hover);
   --color-surface-sidebar-accent: var(--surface-sidebar-accent);
   --color-overlay: var(--overlay);
+  --color-image-backdrop: var(--image-backdrop);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-success-border: var(--success-border);

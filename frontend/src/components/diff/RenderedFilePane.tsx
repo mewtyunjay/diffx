@@ -34,7 +34,7 @@ function ImagePreview({ name, src }: { name: string; src: string }) {
       <img
         src={src}
         alt={name}
-        className="block max-h-[calc(100vh-10rem)] max-w-full rounded-md border border-border/60 bg-white object-contain"
+        className="block max-h-[calc(100vh-10rem)] max-w-full rounded-md border border-border/60 bg-image-backdrop object-contain"
         onError={() => setFailed(true)}
       />
     </div>

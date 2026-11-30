@@ -1,6 +1,8 @@
 import { GitMerge, GitPullRequest, GitPullRequestClosed } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import type { PullRequestListItem as PullRequestListItemType } from "@/git/types"
+import { StatusPill, type StatusTone } from "@/components/ui/status-pill"
 import { cn } from "@/lib/utils"
 
 type PullRequestListItemProps = {
@@ -51,24 +53,19 @@ function statusLabel(pr: PullRequestListItemType) {
   return "Open"
 }
 
-function statusClassName(pr: PullRequestListItemType) {
-  if (pr.state === "MERGED") return "border-merged-border bg-merged-soft text-merged"
-  if (pr.state === "CLOSED")
-    return "border-sidebar-border bg-sidebar-accent/45 text-sidebar-foreground/72"
-  if (pr.isDraft) {
-    return "border-sidebar-border bg-sidebar-accent/55 text-sidebar-foreground/62"
-  }
-  if (pr.reviewDecision === "APPROVED" || pr.checkConclusion === "success") {
-    return "border-success-border bg-success-soft text-success"
-  }
-  if (pr.reviewDecision === "CHANGES_REQUESTED" || pr.checkConclusion === "failure") {
-    return "border-danger-border bg-danger-soft text-danger"
-  }
-  if (pr.reviewDecision === "REVIEW_REQUIRED" || pr.checkConclusion === "pending") {
-    return "border-warning-border bg-warning-soft text-warning"
-  }
+const statusTones: Record<string, StatusTone> = {
+  Merged: "merged",
+  Closed: "danger",
+  Approved: "success",
+  Checks: "success",
+  Changes: "danger",
+  Failing: "danger",
+  Review: "warning",
+  Pending: "warning",
+}
 
-  return "border-sidebar-border bg-sidebar-accent/45 text-sidebar-foreground/72"
+function statusTone(pr: PullRequestListItemType): StatusTone {
+  return statusTones[statusLabel(pr)] ?? "neutral"
 }
 
 export function PullRequestListItem({
@@ -86,13 +83,11 @@ export function PullRequestListItem({
     pr.state === "MERGED" ? GitMerge : pr.state === "CLOSED" ? GitPullRequestClosed : GitPullRequest
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="row"
+      size="row"
       aria-current={isActive ? "true" : undefined}
-      className={cn(
-        "flex w-full min-w-0 flex-col rounded-md px-1.5 py-2 text-left transition-colors hover:bg-surface-sidebar-hover focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 focus-visible:outline-none",
-        isActive && "bg-primary-soft text-sidebar-foreground hover:bg-primary-soft",
-      )}
+      className="flex-col items-stretch"
       onClick={() => onSelectPullRequest(pr)}
     >
       <span className="flex min-w-0 items-start gap-2">
@@ -127,29 +122,20 @@ export function PullRequestListItem({
       </span>
 
       <span className="mt-2 flex min-w-0 flex-wrap items-center gap-1">
-        <span
-          className={cn(
-            "inline-flex h-5 max-w-full items-center rounded-sm border px-1.5 type-meta font-medium",
-            statusClassName(pr),
-          )}
-        >
+        <StatusPill tone={statusTone(pr)} size="sm">
           {statusLabel(pr)}
-        </span>
+        </StatusPill>
         {fileCountLabel ? (
-          <span className="inline-flex h-5 max-w-full items-center rounded-sm border border-sidebar-border bg-sidebar-accent/35 px-1.5 type-meta text-sidebar-foreground/62">
+          <StatusPill size="sm" emphasis="meta">
             {fileCountLabel}
-          </span>
+          </StatusPill>
         ) : null}
         {pr.labels.slice(0, 2).map((label) => (
-          <span
-            key={label}
-            className="inline-flex h-5 max-w-24 items-center truncate rounded-sm border border-sidebar-border bg-sidebar-accent/35 px-1.5 type-meta text-sidebar-foreground/62"
-            title={label}
-          >
+          <StatusPill key={label} size="sm" emphasis="meta" className="max-w-24" title={label}>
             {label}
-          </span>
+          </StatusPill>
         ))}
       </span>
-    </button>
+    </Button>
   )
 }

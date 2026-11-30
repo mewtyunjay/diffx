@@ -1,7 +1,9 @@
 import { Copy, GitPullRequest } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import { PullRequestActions } from "@/app/diff-viewer/pull-request/PullRequestActions"
 import { toast } from "@/components/ui/sonner"
+import { StatusPill, type StatusTone } from "@/components/ui/status-pill"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import type { MergeMethod, PullRequestDetailResult } from "@/git/types"
 import { cn } from "@/lib/utils"
@@ -46,18 +48,11 @@ function stateLabel(detail: PullRequestDetailResult) {
   return "Open"
 }
 
-function stateClassName(detail: PullRequestDetailResult) {
-  if (detail.pr.isDraft) {
-    return "border-border bg-muted/45 text-muted-foreground"
-  }
-  if (detail.pr.state === "MERGED") {
-    return "border-merged-border bg-merged-soft text-merged"
-  }
-  if (detail.pr.state === "CLOSED") {
-    return "border-danger-border bg-danger-soft text-danger"
-  }
-
-  return "border-success-border bg-success-soft text-success"
+function stateTone(detail: PullRequestDetailResult): StatusTone {
+  if (detail.pr.isDraft) return "neutral"
+  if (detail.pr.state === "MERGED") return "merged"
+  if (detail.pr.state === "CLOSED") return "danger"
+  return "success"
 }
 
 async function copyBranchName(branchName: string) {
@@ -95,19 +90,16 @@ function BranchBadge({
     <Tooltip>
       <TooltipTrigger
         render={
-          <button
-            type="button"
-            className={cn(
-              badgeClassName,
-              "transition-colors hover:border-primary/35 hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-              className,
-            )}
+          <Button
+            variant="chip"
+            size="chip"
+            className={cn("max-w-full align-baseline", className)}
             aria-label={copyLabel ?? `Copy branch name ${branchName}`}
             onClick={() => void copyBranchName(branchName)}
           >
             <span className="min-w-0 truncate">{children}</span>
             <Copy className="size-3 shrink-0" />
-          </button>
+          </Button>
         }
       />
       <TooltipContent side="bottom" sideOffset={6}>
@@ -150,14 +142,7 @@ export function PullRequestHeader({
               <span className="shrink-0 type-mono-meta text-muted-foreground">
                 #{detail.pr.number}
               </span>
-              <span
-                className={cn(
-                  "inline-flex h-6 shrink-0 items-center rounded-sm border px-2 type-meta font-medium",
-                  stateClassName(detail),
-                )}
-              >
-                {stateLabel(detail)}
-              </span>
+              <StatusPill tone={stateTone(detail)}>{stateLabel(detail)}</StatusPill>
             </h1>
 
             <PullRequestActions
@@ -195,14 +180,14 @@ export function PullRequestHeader({
 
           <div className="mt-3 flex min-w-0 flex-wrap items-center gap-2">
             {detail.outsideScopeCount ? (
-              <span className="inline-flex h-6 items-center rounded-sm border border-warning-border bg-warning-soft px-2 type-meta text-warning">
+              <StatusPill tone="warning" emphasis="meta">
                 {detail.outsideScopeCount} outside scope
-              </span>
+              </StatusPill>
             ) : null}
             {detail.merge.blockedReason ? (
-              <span className="inline-flex h-6 max-w-full items-center truncate rounded-sm border border-warning-border bg-warning-soft px-2 type-meta text-warning">
+              <StatusPill tone="warning" emphasis="meta">
                 {detail.merge.blockedReason}
-              </span>
+              </StatusPill>
             ) : null}
           </div>
         </div>

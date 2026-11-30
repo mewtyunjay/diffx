@@ -1,6 +1,7 @@
 import { AlertCircle, GitBranch, GitCommitHorizontal, LoaderCircle } from "lucide-react"
 import * as React from "react"
 
+import { Button } from "@/components/ui/button"
 import type { CommitItem } from "@/git/types"
 import { SidebarPanelStickyHeader } from "@/components/sidebar/SidebarPanelStickyHeader"
 import { cn } from "@/lib/utils"
@@ -104,14 +105,12 @@ export function CommitsPanel({
 
               return (
                 <li key={commit.hash}>
-                  <button
-                    type="button"
+                  <Button
+                    variant="row"
+                    size="row"
                     aria-current={isActive ? "true" : undefined}
                     aria-label={`${commit.subject || "No subject"}, ${commit.shortHash}${formattedDate ? `, ${formattedDate}` : ""}`}
-                    className={cn(
-                      "flex h-11 w-full items-start gap-2 rounded-md px-1.5 py-1.5 text-left transition-colors hover:bg-surface-sidebar-hover focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 focus-visible:outline-none",
-                      isActive && "bg-primary-soft text-sidebar-foreground hover:bg-primary-soft",
-                    )}
+                    className="h-11 items-start gap-2 py-1.5"
                     data-active={isActive}
                     onClick={() => onSelectCommit(commit)}
                   >
@@ -149,7 +148,7 @@ export function CommitsPanel({
                     >
                       {formattedDate}
                     </span>
-                  </button>
+                  </Button>
                 </li>
               )
             })}
