@@ -586,22 +586,24 @@ export function DiffViewerPage() {
           settingsControl={
             <>
               <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    type="button"
-                    size="icon-sm"
-                    variant="outline"
-                    aria-label="Settings"
-                    onClick={() => setIsAISettingsModalOpen(true)}
-                  >
-                    {aiSettingsState.isCheckingAgents || diffViewerPreferencesState.isLoading ? (
-                      <LoaderCircle className="animate-spin" />
-                    ) : (
-                      <Settings2 />
-                    )}
-                    <span className="sr-only">Settings</span>
-                  </Button>
-                </TooltipTrigger>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      type="button"
+                      size="icon-sm"
+                      variant="outline"
+                      aria-label="Settings"
+                      onClick={() => setIsAISettingsModalOpen(true)}
+                    >
+                      {aiSettingsState.isCheckingAgents || diffViewerPreferencesState.isLoading ? (
+                        <LoaderCircle className="animate-spin" />
+                      ) : (
+                        <Settings2 />
+                      )}
+                      <span className="sr-only">Settings</span>
+                    </Button>
+                  }
+                />
                 <TooltipContent side="bottom" sideOffset={6}>
                   Settings
                 </TooltipContent>

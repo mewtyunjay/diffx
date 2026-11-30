@@ -133,17 +133,19 @@ function CommitFact({ Icon, label, value, isMono = false }: CommitFactProps) {
 function CopyableCommitShortHash({ fullHash, shortHash }: { fullHash: string; shortHash: string }) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <button
-          type="button"
-          className="inline-flex h-6 translate-y-[-0.0625rem] items-center gap-1.5 rounded-sm border border-border/70 bg-muted/35 px-2 align-baseline type-mono-meta font-medium text-muted-foreground transition-colors hover:border-primary/35 hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-          aria-label={`Copy full commit hash ${fullHash}`}
-          onClick={() => void copyFullCommitHash(fullHash, shortHash)}
-        >
-          {shortHash}
-          <Copy className="size-3" />
-        </button>
-      </TooltipTrigger>
+      <TooltipTrigger
+        render={
+          <button
+            type="button"
+            className="inline-flex h-6 translate-y-[-0.0625rem] items-center gap-1.5 rounded-sm border border-border/70 bg-muted/35 px-2 align-baseline type-mono-meta font-medium text-muted-foreground transition-colors hover:border-primary/35 hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            aria-label={`Copy full commit hash ${fullHash}`}
+            onClick={() => void copyFullCommitHash(fullHash, shortHash)}
+          >
+            {shortHash}
+            <Copy className="size-3" />
+          </button>
+        }
+      />
       <TooltipContent side="bottom" sideOffset={6}>
         Copy full commit hash
       </TooltipContent>

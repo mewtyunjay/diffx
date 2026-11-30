@@ -108,22 +108,24 @@ function CurrentFilesPanelControls({
         <div className="flex shrink-0 items-center gap-1">
           {hasExpandableFolders ? (
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  size="icon-xs"
-                  variant="ghost"
-                  className="text-sidebar-foreground/65 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                  aria-label={folderToggleLabel}
-                  onClick={onToggleAllFolders}
-                >
-                  {areAllFoldersExpanded ? (
-                    <Folder className="size-3.5" />
-                  ) : (
-                    <FolderOpen className="size-3.5" />
-                  )}
-                </Button>
-              </TooltipTrigger>
+              <TooltipTrigger
+                render={
+                  <Button
+                    type="button"
+                    size="icon-xs"
+                    variant="ghost"
+                    className="text-sidebar-foreground/65 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                    aria-label={folderToggleLabel}
+                    onClick={onToggleAllFolders}
+                  >
+                    {areAllFoldersExpanded ? (
+                      <Folder className="size-3.5" />
+                    ) : (
+                      <FolderOpen className="size-3.5" />
+                    )}
+                  </Button>
+                }
+              />
               <TooltipContent side="top" sideOffset={6}>
                 {folderToggleLabel}
               </TooltipContent>

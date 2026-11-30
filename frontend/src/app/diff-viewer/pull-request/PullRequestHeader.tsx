@@ -93,21 +93,23 @@ function BranchBadge({
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <button
-          type="button"
-          className={cn(
-            badgeClassName,
-            "transition-colors hover:border-primary/35 hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-            className,
-          )}
-          aria-label={copyLabel ?? `Copy branch name ${branchName}`}
-          onClick={() => void copyBranchName(branchName)}
-        >
-          <span className="min-w-0 truncate">{children}</span>
-          <Copy className="size-3 shrink-0" />
-        </button>
-      </TooltipTrigger>
+      <TooltipTrigger
+        render={
+          <button
+            type="button"
+            className={cn(
+              badgeClassName,
+              "transition-colors hover:border-primary/35 hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+              className,
+            )}
+            aria-label={copyLabel ?? `Copy branch name ${branchName}`}
+            onClick={() => void copyBranchName(branchName)}
+          >
+            <span className="min-w-0 truncate">{children}</span>
+            <Copy className="size-3 shrink-0" />
+          </button>
+        }
+      />
       <TooltipContent side="bottom" sideOffset={6}>
         {copyLabel ?? "Copy branch name"}
       </TooltipContent>

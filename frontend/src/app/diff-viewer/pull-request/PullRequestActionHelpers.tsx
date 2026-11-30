@@ -22,9 +22,7 @@ export function ActionTooltipButton({
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <span className="inline-flex">{children}</span>
-      </TooltipTrigger>
+      <TooltipTrigger render={<span className="inline-flex">{children}</span>} />
       <TooltipContent side="bottom" sideOffset={6}>
         {disabledReason}
       </TooltipContent>

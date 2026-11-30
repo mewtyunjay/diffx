@@ -93,7 +93,7 @@ Markdown content uses `.markdown-body`.
 | `Button` | Any clickable action | Variants: `default`, `outline`, `secondary`, `ghost`, `destructive`, `link`. Sizes: `xs`, `sm`, `default`, `lg`, `icon*`. Size and shape come from props, not `className`. |
 | `Dialog` | Blocking settings or confirms | Backdrop is `bg-overlay`. |
 | `Popover` | Pickers anchored to a trigger | |
-| `Command` | Searchable lists (branch picker, palette) | |
+| `BranchCombobox` | Searchable branch pickers | Shared by the header and sidebar. |
 | `Tooltip` | Labels for icon-only buttons | |
 | `Kbd` | Shortcut hints | |
 | `Separator` | Dividers inside panels | |

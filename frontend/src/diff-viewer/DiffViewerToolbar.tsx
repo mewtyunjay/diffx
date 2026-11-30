@@ -166,6 +166,7 @@ export function DiffViewerToolbar({
   const stageAriaLabel = selectedFile
     ? `${stageTooltipText}: ${selectedFile.displayPath}`
     : stageTooltipText
+  const previewUnavailable = canPreview ? undefined : "Preview unavailable for this file"
   const stageTooltipDescription =
     !stageHasAction && selectedFile
       ? "No stage or unstage action available for this file."
@@ -190,20 +191,22 @@ export function DiffViewerToolbar({
 
             return (
               <Tooltip key={value}>
-                <TooltipTrigger asChild>
-                  <Button
-                    type="button"
-                    size="icon-sm"
-                    variant={isActive ? "secondary" : "ghost"}
-                    aria-label={label}
-                    aria-pressed={isActive}
-                    disabled={renderMode === "preview"}
-                    onClick={() => onViewModeChange(value)}
-                  >
-                    <Icon className="size-3.5" />
-                    <span className="sr-only">{label}</span>
-                  </Button>
-                </TooltipTrigger>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      type="button"
+                      size="icon-sm"
+                      variant={isActive ? "secondary" : "ghost"}
+                      aria-label={label}
+                      aria-pressed={isActive}
+                      disabled={renderMode === "preview"}
+                      onClick={() => onViewModeChange(value)}
+                    >
+                      <Icon className="size-3.5" />
+                      <span className="sr-only">{label}</span>
+                    </Button>
+                  }
+                />
                 <TooltipContent side="bottom" sideOffset={6}>
                   {label}
                   <Kbd keys={SHORTCUTS.toggleViewMode.keys} />
@@ -214,41 +217,46 @@ export function DiffViewerToolbar({
         </div>
 
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              size="icon-sm"
-              variant={renderMode === "preview" ? "secondary" : "ghost"}
-              className="surface-field p-0.5"
-              aria-label={previewLabel}
-              aria-pressed={renderMode === "preview"}
-              disabled={!canPreview}
-              onClick={onToggleRenderMode}
-            >
-              <PreviewIcon className="size-3.5" />
-            </Button>
-          </TooltipTrigger>
+          <TooltipTrigger
+            render={
+              <Button
+                type="button"
+                size="icon-sm"
+                variant={renderMode === "preview" ? "secondary" : "ghost"}
+                className="surface-field p-0.5"
+                aria-label={previewLabel}
+                aria-description={previewUnavailable}
+                aria-pressed={renderMode === "preview"}
+                disabled={!canPreview}
+                onClick={onToggleRenderMode}
+              >
+                <PreviewIcon className="size-3.5" />
+              </Button>
+            }
+          />
           <TooltipContent side="bottom" sideOffset={6}>
-            {canPreview ? previewLabel : "Preview unavailable for this file"}
+            {previewUnavailable ?? previewLabel}
             <Kbd keys={SHORTCUTS.toggleRenderMode.keys} />
           </TooltipContent>
         </Tooltip>
 
         {showExpandToggle ? (
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                size="icon-sm"
-                variant={isExpanded ? "secondary" : "ghost"}
-                className="surface-field p-0.5"
-                aria-label={expandLabel}
-                aria-pressed={isExpanded}
-                onClick={onToggleExpandAll}
-              >
-                <ChevronsUpDown className="size-3.5" />
-              </Button>
-            </TooltipTrigger>
+            <TooltipTrigger
+              render={
+                <Button
+                  type="button"
+                  size="icon-sm"
+                  variant={isExpanded ? "secondary" : "ghost"}
+                  className="surface-field p-0.5"
+                  aria-label={expandLabel}
+                  aria-pressed={isExpanded}
+                  onClick={onToggleExpandAll}
+                >
+                  <ChevronsUpDown className="size-3.5" />
+                </Button>
+              }
+            />
             <TooltipContent side="bottom" sideOffset={6}>
               {expandLabel}
             </TooltipContent>
@@ -260,18 +268,20 @@ export function DiffViewerToolbar({
         {showFileNav ? (
           <div className="flex items-center gap-0.5" role="group" aria-label="File navigation">
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  size="icon-sm"
-                  variant="ghost"
-                  aria-label="Previous file"
-                  disabled={!canGoPrev}
-                  onClick={onGoPrev}
-                >
-                  <ChevronLeft className="size-3.5" />
-                </Button>
-              </TooltipTrigger>
+              <TooltipTrigger
+                render={
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    variant="ghost"
+                    aria-label="Previous file"
+                    disabled={!canGoPrev}
+                    onClick={onGoPrev}
+                  >
+                    <ChevronLeft className="size-3.5" />
+                  </Button>
+                }
+              />
               <TooltipContent side="bottom" sideOffset={6}>
                 Previous file
                 <Kbd keys={SHORTCUTS.prevFile.keys} />
@@ -287,18 +297,20 @@ export function DiffViewerToolbar({
             </span>
 
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  size="icon-sm"
-                  variant="ghost"
-                  aria-label="Next file"
-                  disabled={!canGoNext}
-                  onClick={onGoNext}
-                >
-                  <ChevronRight className="size-3.5" />
-                </Button>
-              </TooltipTrigger>
+              <TooltipTrigger
+                render={
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    variant="ghost"
+                    aria-label="Next file"
+                    disabled={!canGoNext}
+                    onClick={onGoNext}
+                  >
+                    <ChevronRight className="size-3.5" />
+                  </Button>
+                }
+              />
               <TooltipContent side="bottom" sideOffset={6}>
                 Next file
                 <Kbd keys={SHORTCUTS.nextFile.keys} />
@@ -310,26 +322,29 @@ export function DiffViewerToolbar({
         {showStageToggle && selectedFile ? (
           <>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghost"
-                  aria-label={stageAriaLabel}
-                  aria-pressed={stageIsActive}
-                  className={cn(
-                    "surface-field shrink-0 gap-1.5 px-2 shadow-none",
-                    stageIsActive
-                      ? "border-diff-add-border bg-diff-add-soft text-diff-add hover:bg-diff-add-soft-hover hover:text-diff-add"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                  disabled={stageIsDisabled || isDiscardPending}
-                  onClick={() => onToggleStage(selectedFile)}
-                >
-                  <StageStateIcon state={stageState} />
-                  <span>{stageButtonLabel}</span>
-                </Button>
-              </TooltipTrigger>
+              <TooltipTrigger
+                render={
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    aria-label={stageAriaLabel}
+                    aria-description={stageHasAction ? undefined : stageTooltipDescription}
+                    aria-pressed={stageIsActive}
+                    className={cn(
+                      "surface-field shrink-0 gap-1.5 px-2 shadow-none",
+                      stageIsActive
+                        ? "border-diff-add-border bg-diff-add-soft text-diff-add hover:bg-diff-add-soft-hover hover:text-diff-add"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                    disabled={stageIsDisabled || isDiscardPending}
+                    onClick={() => onToggleStage(selectedFile)}
+                  >
+                    <StageStateIcon state={stageState} />
+                    <span>{stageButtonLabel}</span>
+                  </Button>
+                }
+              />
               <TooltipContent side="bottom" sideOffset={6}>
                 {stageTooltipDescription}
                 <Kbd keys={SHORTCUTS.toggleStage.keys} />
@@ -337,20 +352,23 @@ export function DiffViewerToolbar({
             </Tooltip>
 
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghost"
-                  aria-label={discardAriaLabel}
-                  className="surface-field shrink-0 gap-1.5 px-2 text-muted-foreground shadow-none hover:border-destructive/30 hover:bg-destructive/10 hover:text-destructive"
-                  disabled={discardIsDisabled}
-                  onClick={() => onDiscardFile(selectedFile)}
-                >
-                  <Trash2 className="size-3" />
-                  <span>Discard</span>
-                </Button>
-              </TooltipTrigger>
+              <TooltipTrigger
+                render={
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    aria-label={discardAriaLabel}
+                    aria-description={stageHasAction ? undefined : discardTooltipDescription}
+                    className="surface-field shrink-0 gap-1.5 px-2 text-muted-foreground shadow-none hover:border-destructive/30 hover:bg-destructive/10 hover:text-destructive"
+                    disabled={discardIsDisabled}
+                    onClick={() => onDiscardFile(selectedFile)}
+                  >
+                    <Trash2 className="size-3" />
+                    <span>Discard</span>
+                  </Button>
+                }
+              />
               <TooltipContent side="bottom" sideOffset={6}>
                 {discardTooltipDescription}
                 <Kbd keys={SHORTCUTS.discardFile.keys} />

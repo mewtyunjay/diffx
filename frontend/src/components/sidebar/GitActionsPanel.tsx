@@ -88,6 +88,9 @@ export function GitActionsPanel({
     !isCheckingAIProviders &&
     !isCommitPending &&
     !isSuggestCommitPending
+  const commitSuggestionUnavailable = canTriggerSuggestCommit
+    ? undefined
+    : (suggestCommitDisabledReason ?? "Commit message generation unavailable.")
   const canTriggerFetch =
     canUseGitActions && !isFetchPending && !isPullPending && !isCheckoutPending
   const canTriggerPull = canUseGitActions && !isFetchPending && !isPullPending && !isCheckoutPending
@@ -204,47 +207,50 @@ export function GitActionsPanel({
                 className="surface-sidebar-field focus-ring-default min-h-14 w-full resize-y px-2.5 py-1.5 pr-8 type-meta text-sidebar-foreground placeholder:text-sidebar-foreground/40"
               />
               <Tooltip>
-                <TooltipTrigger asChild>
-                  <span className="absolute top-1.5 right-1.5 inline-flex">
-                    <Button
-                      type="button"
-                      size="icon-sm"
-                      className="h-6 w-6 p-0"
-                      variant="outline"
-                      aria-label="Generate commit message"
-                      disabled={!canTriggerSuggestCommit}
-                      onClick={onSuggestCommitMessage}
-                    >
-                      {isSuggestCommitPending ? (
-                        <LoaderCircle className="size-3 animate-spin" />
-                      ) : (
-                        <Sparkles className="size-3" />
-                      )}
-                      <span className="sr-only">Generate commit message</span>
-                    </Button>
-                  </span>
-                </TooltipTrigger>
+                <TooltipTrigger
+                  render={
+                    <span className="absolute top-1.5 right-1.5 inline-flex">
+                      <Button
+                        type="button"
+                        size="icon-sm"
+                        className="h-6 w-6 p-0"
+                        variant="outline"
+                        aria-label="Generate commit message"
+                        aria-description={commitSuggestionUnavailable}
+                        disabled={!canTriggerSuggestCommit}
+                        onClick={onSuggestCommitMessage}
+                      >
+                        {isSuggestCommitPending ? (
+                          <LoaderCircle className="size-3 animate-spin" />
+                        ) : (
+                          <Sparkles className="size-3" />
+                        )}
+                        <span className="sr-only">Generate commit message</span>
+                      </Button>
+                    </span>
+                  }
+                />
                 <TooltipContent side="top" sideOffset={6}>
-                  {canTriggerSuggestCommit
-                    ? "Generate commit message"
-                    : (suggestCommitDisabledReason ?? "Commit message generation unavailable.")}
+                  {commitSuggestionUnavailable ?? "Generate commit message"}
                 </TooltipContent>
               </Tooltip>
             </div>
             <div className="flex items-center gap-2">
               <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    type="button"
-                    size="sm"
-                    className="flex-1"
-                    disabled={!canTriggerCommit}
-                    onClick={onCommit}
-                  >
-                    {isCommitPending ? <LoaderCircle className="animate-spin" /> : null}
-                    Commit
-                  </Button>
-                </TooltipTrigger>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      type="button"
+                      size="sm"
+                      className="flex-1"
+                      disabled={!canTriggerCommit}
+                      onClick={onCommit}
+                    >
+                      {isCommitPending ? <LoaderCircle className="animate-spin" /> : null}
+                      Commit
+                    </Button>
+                  }
+                />
                 <TooltipContent side="top" sideOffset={6}>
                   Commit staged changes
                   <Kbd keys={SHORTCUTS.focusCommitMessage.keys} />
@@ -253,37 +259,41 @@ export function GitActionsPanel({
               </Tooltip>
               <div className="flex flex-1 items-stretch">
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      className="flex-1 rounded-r-none"
-                      disabled={!canTriggerPush}
-                      onClick={onPush}
-                    >
-                      {isPushPending ? <LoaderCircle className="animate-spin" /> : null}
-                      Push
-                    </Button>
-                  </TooltipTrigger>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="flex-1 rounded-r-none"
+                        disabled={!canTriggerPush}
+                        onClick={onPush}
+                      >
+                        {isPushPending ? <LoaderCircle className="animate-spin" /> : null}
+                        Push
+                      </Button>
+                    }
+                  />
                   <TooltipContent side="top" sideOffset={6}>
                     Push current branch
                     <Kbd keys={SHORTCUTS.pushBranch.keys} />
                   </TooltipContent>
                 </Tooltip>
                 <Popover open={isPushMenuOpen} onOpenChange={setIsPushMenuOpen}>
-                  <PopoverTrigger asChild>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      aria-label="More push actions"
-                      className="w-6 rounded-l-none border-l-0 px-0"
-                      disabled={!canTriggerFetch && !canTriggerPull}
-                    >
-                      <ChevronDown className="size-3" />
-                    </Button>
-                  </PopoverTrigger>
+                  <PopoverTrigger
+                    render={
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        aria-label="More push actions"
+                        className="w-6 rounded-l-none border-l-0 px-0"
+                        disabled={!canTriggerFetch && !canTriggerPull}
+                      >
+                        <ChevronDown className="size-3" />
+                      </Button>
+                    }
+                  />
                   <PopoverContent side="top" align="end" sideOffset={6} className="w-40 p-1">
                     <button
                       type="button"
