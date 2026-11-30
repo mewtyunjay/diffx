@@ -8,7 +8,6 @@ import type { SidebarTreeFolderNode } from "@/components/file-tree/tree-model"
 import { Button } from "@/components/ui/button"
 import { SidebarPanelStickyHeader } from "@/components/sidebar/SidebarPanelStickyHeader"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { cn } from "@/lib/utils"
 
 function isPartiallyStaged(file: ChangedFileItem) {
   return file.hasStagedChanges && file.hasUnstagedChanges
@@ -73,7 +72,6 @@ type CurrentFilesPanelControlsProps = {
   folderToggleLabel: string
   hasExpandableFolders: boolean
   hasScrolledFiles: boolean
-  isBulkStagePending: boolean
   searchInputRef: React.RefObject<HTMLInputElement | null>
   searchQuery: string
   showBulkStageActions: boolean
@@ -90,7 +88,6 @@ function CurrentFilesPanelControls({
   folderToggleLabel,
   hasExpandableFolders,
   hasScrolledFiles,
-  isBulkStagePending,
   searchInputRef,
   searchQuery,
   showBulkStageActions,
@@ -113,8 +110,7 @@ function CurrentFilesPanelControls({
                   <Button
                     type="button"
                     size="icon-xs"
-                    variant="ghost"
-                    className="text-sidebar-foreground/65 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                    variant="quiet"
                     aria-label={folderToggleLabel}
                     onClick={onToggleAllFolders}
                   >
@@ -136,10 +132,7 @@ function CurrentFilesPanelControls({
               type="button"
               size="xs"
               variant="outline"
-              className={cn(
-                "min-w-[5.75rem] border-sidebar-border/70 bg-sidebar/60 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                isBulkStagePending && "disabled:opacity-100",
-              )}
+              className="min-w-[5.75rem]"
               disabled={bulkActionDisabled}
               onClick={onBulkAction}
             >
@@ -174,9 +167,9 @@ function CurrentFilesPanelControls({
         />
         {searchQuery ? (
           <Button
-            variant="ghost"
+            variant="quiet"
             size="icon-2xs"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 text-sidebar-foreground/55"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2"
             aria-label="Clear file search"
             onClick={() => {
               onSearchQueryChange("")
@@ -265,7 +258,6 @@ export function CurrentFilesPanel({
         folderToggleLabel={folderToggleLabel}
         hasExpandableFolders={hasExpandableFolders}
         hasScrolledFiles={hasScrolledFiles}
-        isBulkStagePending={isBulkStagePending}
         searchInputRef={searchInputRef}
         searchQuery={searchQuery}
         showBulkStageActions={showBulkStageActions}
@@ -294,12 +286,12 @@ export function CurrentFilesPanel({
 
                 return (
                   <Button
-                    variant="ghost"
+                    variant="quiet"
                     size="icon-2xs"
                     aria-label={`${actionLabel}: ${file.displayPath}`}
                     title={actionLabel}
-                    className="text-sidebar-foreground/75 disabled:opacity-45"
                     disabled={isDisabled}
+                    focusableWhenDisabled
                     onClick={(event) => {
                       event.stopPropagation()
                       if (!isDisabled) {

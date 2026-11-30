@@ -60,9 +60,8 @@ export function StackedDiffFileHeader({
         scopePath={scopePath}
         leadingControl={
           <Button
-            variant="ghost"
+            variant="quiet"
             size="icon-2xs"
-            className="text-muted-foreground"
             aria-label={collapsed ? "Expand file" : "Collapse file"}
             aria-expanded={!collapsed}
             onClick={onToggle}

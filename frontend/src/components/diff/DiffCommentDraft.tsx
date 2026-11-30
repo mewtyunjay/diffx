@@ -64,13 +64,7 @@ export function DiffCommentDraft({
         />
         <div className="diff-annotation-actions">
           {isEditingExisting && onDelete ? (
-            <Button
-              type="button"
-              size="xs"
-              variant="ghost"
-              className="text-destructive hover:text-destructive"
-              onClick={onDelete}
-            >
+            <Button type="button" size="xs" variant="destructive-ghost" onClick={onDelete}>
               Delete
             </Button>
           ) : null}

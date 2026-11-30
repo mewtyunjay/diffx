@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, type ReactElement } from "react"
+import { useCallback, useMemo, useRef, type CSSProperties, type ReactElement } from "react"
 import { ChevronDown, ChevronRight, Folder, FolderOpen } from "lucide-react"
 
 import {
@@ -81,10 +81,7 @@ export function SidebarFileTree<T>({
               size={density === "compact" ? "sm" : "default"}
               isActive={isSelected}
               onClick={() => (isFile ? onSelectFile(row.path, row.data) : onToggleFolder(row.path))}
-              className="justify-start gap-2 rounded-md font-normal text-sidebar-foreground/86 transition-colors hover:bg-surface-sidebar-hover data-active:bg-primary-soft data-active:!font-normal data-active:text-sidebar-foreground"
-              style={{
-                paddingLeft: `${2 + row.depth * indent}px`,
-              }}
+              style={{ "--sidebar-menu-indent": `${2 + row.depth * indent}px` } as CSSProperties}
               title={row.path === "." ? "repo root" : row.path}
             >
               {isFile ? (

@@ -91,9 +91,12 @@ Markdown content uses `.markdown-body`.
 
 | Component | Use when | Notes |
 | --- | --- | --- |
-| `Button` | Any clickable action | Variants: `default`, `outline`, `secondary`, `ghost`, `destructive`, `link`, plus `row` (sidebar list rows, active via `aria-current`), `tab` (active via `aria-selected`), `menu-item`, `chip` (copyable hash or branch). Sizes: `xs`, `sm`, `default`, `lg`, `icon*`, `icon-2xs`, and `row`/`tab`/`menu-item`/`chip` to pair with their variant. Size and shape come from props, not `className`. |
-| `StatusPill` | PR state, review and check status, counts, labels | `tone`: `neutral`, `success`, `warning`, `danger`, `merged`. `size`: `sm` (lists), `default`. `emphasis="meta"` for counts and labels. |
-| `Dialog` | Blocking settings or confirms | Backdrop is `bg-overlay`. |
+| `Button` | Any clickable action | Variants: `default`, `outline`, `secondary`, `ghost`, `quiet` (muted icon actions), `destructive`, `destructive-ghost`, `link`, `row` (sidebar list rows, active via `aria-current`), `chip` (copyable hash or branch), `picker` / `sidebar-picker` (branch picker triggers), `stage` (pressed via `aria-pressed`), `discard`. Sizes: `xs`, `sm`, `default`, `lg`, `icon*`, `icon-2xs`, `row`, `chip`. Pass `focusableWhenDisabled` when a disabled button sits over a clickable row. Color, spacing, shape and type come from props, never `className`. |
+| `ButtonGroup` | Attached buttons (Push + menu) | Rounds only the outer corners. |
+| `DropdownMenu` | Action menus | Base UI Menu; `surface-elevated` like popovers. |
+| `Tabs` | Sidebar panel switcher | Base UI Tabs, underline style. |
+| `StatusPill` | PR state, review and check status, counts, labels | `tone`: `neutral`, `success`, `warning`, `danger`, `merged`. `size`: `sm` (lists), `default`. `emphasis="meta"` for counts and labels. Long text ends in an ellipsis. |
+| `Dialog` | Blocking settings or confirms | Backdrop is `bg-overlay`. `layout="sectioned"` gives a bordered header and an edge-to-edge scrolling body. |
 | `Popover` | Pickers anchored to a trigger | |
 | `BranchCombobox` | Searchable branch pickers | Shared by the header and sidebar. |
 | `Tooltip` | Labels for icon-only buttons | |
@@ -106,19 +109,18 @@ Markdown content uses `.markdown-body`.
 
 ## Enforcement
 
-`frontend/src/design-system.test.ts` runs with `bun test`, so `make check-frontend` and CI fail on:
+`bun lint` runs [oxlint](https://oxc.rs) with [`@shadcn/lint`](https://github.com/shadcn-ui/lint), configured in `frontend/.oxlintrc.json`. `make check-frontend` and CI fail on:
 
-| Rule | Catches | Scope |
-| --- | --- | --- |
-| `raw-color` | Hex, `oklch()`, `rgb()`, `hsl()` in `.ts`/`.tsx` | All of `src/` |
-| `palette-class` | `bg-amber-500`, `text-zinc-400`, `bg-white`, ... | All of `src/` |
-| `arbitrary-value` | `p-[13px]`, `text-[11px]`, `rounded-[3px]`, `bg-[var(--x)]` | Outside `components/ui/` |
-| `raw-button` | Plain `<button>` | Outside `components/ui/`. Buttons with a `diff-*` class are styled by `diff-pane-theme.css` and allowed. |
+| Rule | Catches |
+| --- | --- |
+| `shadcn/no-restyle` | Color, spacing, shape, type, effects or motion classes on a `components/ui/` component. Only layout (width, flex, position, margin) may be passed. |
+| `shadcn/no-raw-colors` | `bg-amber-500`, `text-zinc-400`, hex and `oklch()` strings |
+| `shadcn/no-arbitrary-values` | `p-[13px]`, `text-[11px]`, `rounded-[3px]`. Layout sizes (`w-[34rem]`, `max-h-[calc(...)]`) and `transition-[...]` lists are allowed. |
+| `shadcn/no-unknown-classes` | Classes Tailwind cannot generate. `diff-*` classes from `diff-pane-theme.css` are allowed. |
+| `shadcn/no-inline-styles` | `style={{ ... }}` other than CSS custom properties |
+| `shadcn/require-static-classes` | Class strings the linter cannot read |
+| `react/forbid-elements` | Plain `<button>`. The diff pane's own buttons (`DiffPaneRenderer`, `DiffSavedComment`, `MergeConflictPane`) are exempt. |
 
-Layout values (`max-h-[calc(...)]`, `w-[34rem]`) and variant selectors (`data-[state=open]:`) are allowed. Primitives in `components/ui/` own their internals.
+Primitives in `components/ui/` own their internals and may use arbitrary values.
 
-When it fails, fix the code with the hint it prints. Do not add `knownDrift` entries. When you migrate drift, lower its count; the test fails until you do.
-
-## Known drift
-
-None. `knownDrift` in `frontend/src/design-system.test.ts` is empty; keep it that way.
+When it fails, follow the fix the error prints: use a variant or size, or add one to the primitive if the design calls for it. Do not silence a rule inline.

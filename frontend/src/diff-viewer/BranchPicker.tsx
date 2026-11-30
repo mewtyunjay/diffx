@@ -45,13 +45,9 @@ export function BranchPicker({
       trigger={
         <Button
           type="button"
-          variant="ghost"
-          className={cn(
-            "interactive-soft justify-between gap-2 px-3 text-left shadow-none",
-            isHeader
-              ? "surface-field-quiet h-8 min-w-0 max-w-56 text-foreground hover:bg-muted/80"
-              : "surface-sidebar-field interactive-sidebar h-7 w-full text-sidebar-foreground",
-          )}
+          variant={isHeader ? "picker" : "sidebar-picker"}
+          size={isHeader ? "default" : "sm"}
+          className={isHeader ? "min-w-0 max-w-56" : "w-full"}
           aria-label="Select diff base branch"
         >
           <span className="flex min-w-0 items-center gap-2">

@@ -110,7 +110,7 @@ export function CommitsPanel({
                     size="row"
                     aria-current={isActive ? "true" : undefined}
                     aria-label={`${commit.subject || "No subject"}, ${commit.shortHash}${formattedDate ? `, ${formattedDate}` : ""}`}
-                    className="h-11 items-start gap-2 py-1.5"
+                    className="h-11 items-start"
                     data-active={isActive}
                     onClick={() => onSelectCommit(commit)}
                   >

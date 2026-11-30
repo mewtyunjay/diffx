@@ -1,6 +1,6 @@
 import { Code2, GitCommitHorizontal, GitMerge, GitPullRequest, type LucideIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 export type SidebarPanelTab = "current" | "pull-request" | "conflicts" | "commits"
 
@@ -33,38 +33,16 @@ export const SIDEBAR_PANEL_TABS: SidebarPanelTabDefinition[] = [
   },
 ]
 
-type SidebarPanelTabsProps = {
-  activeTab: SidebarPanelTab
-  tabs: SidebarPanelTabDefinition[]
-  onSelectTab: (tab: SidebarPanelTab) => void
-}
-
-export function SidebarPanelTabs({ activeTab, tabs, onSelectTab }: SidebarPanelTabsProps) {
+export function SidebarPanelTabs({ tabs }: { tabs: SidebarPanelTabDefinition[] }) {
   return (
-    <div
-      className="-mx-2 mb-3 flex min-h-11 items-end gap-1 border-b border-sidebar-border/70 px-2"
-      role="tablist"
-      aria-label="Sidebar panel"
-    >
-      {tabs.map(({ id, label, Icon }) => {
-        const isActive = id === activeTab
-
-        return (
-          <Button
-            key={id}
-            variant="tab"
-            size="tab"
-            role="tab"
-            aria-selected={isActive}
-            aria-controls={`sidebar-panel-${id}`}
-            onClick={() => onSelectTab(id)}
-          >
-            <Icon className="size-3.5 shrink-0" />
-            <span className="whitespace-nowrap">{label}</span>
-          </Button>
-        )
-      })}
-    </div>
+    <TabsList aria-label="Sidebar panel">
+      {tabs.map(({ id, label, Icon }) => (
+        <TabsTrigger key={id} value={id}>
+          <Icon />
+          <span>{label}</span>
+        </TabsTrigger>
+      ))}
+    </TabsList>
   )
 }
 

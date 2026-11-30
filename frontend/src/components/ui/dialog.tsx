@@ -31,15 +31,20 @@ function DialogOverlay({
 function DialogContent({
   className,
   children,
+  layout = "default",
   ...props
-}: Omit<DialogPrimitive.Popup.Props, "className"> & { className?: string }) {
+}: Omit<DialogPrimitive.Popup.Props, "className"> & {
+  className?: string
+  layout?: "default" | "sectioned"
+}) {
   return (
     <DialogPrimitive.Portal>
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
+        data-layout={layout}
         className={cn(
-          "surface-elevated fixed top-1/2 left-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl p-5 outline-none transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none",
+          "group/dialog-content surface-elevated fixed top-1/2 left-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl p-5 outline-none data-[layout=sectioned]:flex data-[layout=sectioned]:flex-col data-[layout=sectioned]:gap-0 data-[layout=sectioned]:p-0 transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none",
           className,
         )}
         {...props}
@@ -56,7 +61,14 @@ function DialogContent({
 
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div data-slot="dialog-header" className={cn("flex flex-col gap-1.5", className)} {...props} />
+    <div
+      data-slot="dialog-header"
+      className={cn(
+        "flex flex-col gap-1.5 group-data-[layout=sectioned]/dialog-content:shrink-0 group-data-[layout=sectioned]/dialog-content:border-b group-data-[layout=sectioned]/dialog-content:border-border group-data-[layout=sectioned]/dialog-content:px-5 group-data-[layout=sectioned]/dialog-content:py-4 group-data-[layout=sectioned]/dialog-content:pr-10",
+        className,
+      )}
+      {...props}
+    />
   )
 }
 

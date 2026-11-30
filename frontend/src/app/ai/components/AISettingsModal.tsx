@@ -95,8 +95,11 @@ export function AISettingsModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[80vh] w-[min(92vw,36rem)] flex-col overflow-hidden p-0">
-        <DialogHeader className="shrink-0 border-b border-border px-5 py-4 pr-10">
+      <DialogContent
+        layout="sectioned"
+        className="max-h-[80vh] w-[min(92vw,36rem)] overflow-hidden"
+      >
+        <DialogHeader>
           <DialogTitle>Settings</DialogTitle>
           <DialogDescription>Configure diff viewer and AI defaults.</DialogDescription>
         </DialogHeader>

@@ -25,47 +25,17 @@ function formatUpdatedDate(value: string) {
   return compactDateFormatter.format(date)
 }
 
-function statusLabel(pr: PullRequestListItemType) {
-  if (pr.state === "MERGED") return "Merged"
-  if (pr.state === "CLOSED") return "Closed"
-  if (pr.isDraft) {
-    return "Draft"
-  }
-  if (pr.reviewDecision === "APPROVED") {
-    return "Approved"
-  }
-  if (pr.reviewDecision === "CHANGES_REQUESTED") {
-    return "Changes"
-  }
-  if (pr.reviewDecision === "REVIEW_REQUIRED") {
-    return "Review"
-  }
-  if (pr.checkConclusion === "success") {
-    return "Checks"
-  }
-  if (pr.checkConclusion === "failure") {
-    return "Failing"
-  }
-  if (pr.checkConclusion === "pending") {
-    return "Pending"
-  }
-
-  return "Open"
-}
-
-const statusTones: Record<string, StatusTone> = {
-  Merged: "merged",
-  Closed: "danger",
-  Approved: "success",
-  Checks: "success",
-  Changes: "danger",
-  Failing: "danger",
-  Review: "warning",
-  Pending: "warning",
-}
-
-function statusTone(pr: PullRequestListItemType): StatusTone {
-  return statusTones[statusLabel(pr)] ?? "neutral"
+function pullRequestStatus(pr: PullRequestListItemType): { label: string; tone: StatusTone } {
+  if (pr.state === "MERGED") return { label: "Merged", tone: "merged" }
+  if (pr.state === "CLOSED") return { label: "Closed", tone: "danger" }
+  if (pr.isDraft) return { label: "Draft", tone: "neutral" }
+  if (pr.reviewDecision === "APPROVED") return { label: "Approved", tone: "success" }
+  if (pr.reviewDecision === "CHANGES_REQUESTED") return { label: "Changes", tone: "danger" }
+  if (pr.reviewDecision === "REVIEW_REQUIRED") return { label: "Review", tone: "warning" }
+  if (pr.checkConclusion === "success") return { label: "Checks", tone: "success" }
+  if (pr.checkConclusion === "failure") return { label: "Failing", tone: "danger" }
+  if (pr.checkConclusion === "pending") return { label: "Pending", tone: "warning" }
+  return { label: "Open", tone: "neutral" }
 }
 
 export function PullRequestListItem({
@@ -79,6 +49,7 @@ export function PullRequestListItem({
       ? null
       : `${pr.changedFilesCount} ${pr.changedFilesCount === 1 ? "file" : "files"}`
   const branchLabel = `${pr.headRefName} -> ${pr.baseRefName}`
+  const status = pullRequestStatus(pr)
   const StatusIcon =
     pr.state === "MERGED" ? GitMerge : pr.state === "CLOSED" ? GitPullRequestClosed : GitPullRequest
 
@@ -121,9 +92,9 @@ export function PullRequestListItem({
         ) : null}
       </span>
 
-      <span className="mt-2 flex min-w-0 flex-wrap items-center gap-1">
-        <StatusPill tone={statusTone(pr)} size="sm">
-          {statusLabel(pr)}
+      <span className="flex min-w-0 flex-wrap items-center gap-1">
+        <StatusPill tone={status.tone} size="sm">
+          {status.label}
         </StatusPill>
         {fileCountLabel ? (
           <StatusPill size="sm" emphasis="meta">

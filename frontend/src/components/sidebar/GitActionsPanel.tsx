@@ -1,11 +1,17 @@
-import { useCallback, useRef, useState, type KeyboardEvent } from "react"
+import { useCallback, useRef, type KeyboardEvent } from "react"
 import { ChevronDown, LoaderCircle, Sparkles } from "lucide-react"
 
 import type { BranchOption, ChangedFileItem, ComparisonMode } from "@/git/types"
 import { CheckoutBranchPicker } from "@/components/sidebar/CheckoutBranchPicker"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { ButtonGroup } from "@/components/ui/button-group"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { SidebarFooter, useSidebar } from "@/components/ui/sidebar"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { SHORTCUTS, useShortcut } from "@/lib/shortcuts"
@@ -69,7 +75,6 @@ export function GitActionsPanel({
 }: GitActionsPanelProps) {
   const { open, setOpen } = useSidebar()
   const commitMessageRef = useRef<HTMLTextAreaElement>(null)
-  const [isPushMenuOpen, setIsPushMenuOpen] = useState(false)
   const stagedVisibleCount = files.filter((file) => file.hasStagedChanges).length
   const totalStagedCount = stagedVisibleCount + hiddenStagedFileCount
 
@@ -171,7 +176,7 @@ export function GitActionsPanel({
   )
 
   return (
-    <SidebarFooter className="border-t border-sidebar-border/70 p-2.5">
+    <SidebarFooter>
       <div className="space-y-2">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
@@ -212,8 +217,7 @@ export function GitActionsPanel({
                     <span className="absolute top-1.5 right-1.5 inline-flex">
                       <Button
                         type="button"
-                        size="icon-sm"
-                        className="h-6 w-6 p-0"
+                        size="icon-xs"
                         variant="outline"
                         aria-label="Generate commit message"
                         aria-description={commitSuggestionUnavailable}
@@ -257,7 +261,7 @@ export function GitActionsPanel({
                   <Kbd keys={["Enter"]} />
                 </TooltipContent>
               </Tooltip>
-              <div className="flex flex-1 items-stretch">
+              <ButtonGroup className="flex-1">
                 <Tooltip>
                   <TooltipTrigger
                     render={
@@ -265,7 +269,7 @@ export function GitActionsPanel({
                         type="button"
                         size="sm"
                         variant="outline"
-                        className="flex-1 rounded-r-none"
+                        className="flex-1"
                         disabled={!canTriggerPush}
                         onClick={onPush}
                       >
@@ -279,49 +283,36 @@ export function GitActionsPanel({
                     <Kbd keys={SHORTCUTS.pushBranch.keys} />
                   </TooltipContent>
                 </Tooltip>
-                <Popover open={isPushMenuOpen} onOpenChange={setIsPushMenuOpen}>
-                  <PopoverTrigger
+                <DropdownMenu>
+                  <DropdownMenuTrigger
                     render={
                       <Button
                         type="button"
-                        size="sm"
+                        size="icon-sm"
                         variant="outline"
                         aria-label="More push actions"
-                        className="w-6 rounded-l-none border-l-0 px-0"
                         disabled={!canTriggerFetch && !canTriggerPull}
                       >
                         <ChevronDown className="size-3" />
                       </Button>
                     }
                   />
-                  <PopoverContent side="top" align="end" sideOffset={6} className="w-40 p-1">
-                    <Button
-                      variant="menu-item"
-                      size="menu-item"
-                      disabled={!canTriggerFetch}
-                      onClick={() => {
-                        setIsPushMenuOpen(false)
-                        onFetch()
-                      }}
-                    >
-                      <span>Fetch</span>
-                      {isFetchPending ? <LoaderCircle className="size-3 animate-spin" /> : null}
-                    </Button>
-                    <Button
-                      variant="menu-item"
-                      size="menu-item"
-                      disabled={!canTriggerPull}
-                      onClick={() => {
-                        setIsPushMenuOpen(false)
-                        onPull()
-                      }}
-                    >
-                      <span>Pull</span>
-                      {isPullPending ? <LoaderCircle className="size-3 animate-spin" /> : null}
-                    </Button>
-                  </PopoverContent>
-                </Popover>
-              </div>
+                  <DropdownMenuContent side="top" align="end" sideOffset={6} className="w-40">
+                    <DropdownMenuItem disabled={!canTriggerFetch} onClick={onFetch}>
+                      Fetch
+                      {isFetchPending ? (
+                        <LoaderCircle className="ml-auto size-3 animate-spin" />
+                      ) : null}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem disabled={!canTriggerPull} onClick={onPull}>
+                      Pull
+                      {isPullPending ? (
+                        <LoaderCircle className="ml-auto size-3 animate-spin" />
+                      ) : null}
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </ButtonGroup>
             </div>
           </div>
         ) : null}

@@ -6,6 +6,7 @@ import type { SidebarTreeFolderNode } from "@/components/file-tree/tree-model"
 import { CommitsPanel } from "@/components/sidebar/CommitsPanel"
 import { CurrentFilesPanel } from "@/components/sidebar/CurrentFilesPanel"
 import { SidebarContent } from "@/components/ui/sidebar"
+import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { useShortcut } from "@/lib/shortcuts"
 import { cn } from "@/lib/utils"
 import {
@@ -117,68 +118,62 @@ export function FileTreePanel({
   )
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="relative z-10 shrink-0 bg-sidebar px-2 pb-2 pt-3">
-        <SidebarPanelTabs
-          activeTab={activeTab}
-          tabs={visiblePanelTabs}
-          onSelectTab={handleSelectTab}
-        />
+    <Tabs value={activeTab} onValueChange={handleSelectTab} className="min-h-0 flex-1">
+      <div className="relative z-10 shrink-0 bg-sidebar pt-3 pb-5">
+        <SidebarPanelTabs tabs={visiblePanelTabs} />
       </div>
       <SidebarContent>
-        <div
-          key={activeTab}
-          id={`sidebar-panel-${activeTab}`}
-          role="tabpanel"
-          aria-label={activeTabDefinition.label}
-          className={cn(
-            "px-2 pb-2 duration-200 ease-out animate-in fade-in-0 motion-reduce:animate-none",
-            tabDirection === "forward" ? "slide-in-from-right-2" : "slide-in-from-left-2",
-          )}
-        >
-          {activeTab === "current" ? (
-            <CurrentFilesPanel
-              files={files}
-              totalFileCount={totalFileCount}
-              searchQuery={searchQuery}
-              onSearchQueryChange={onSearchQueryChange}
-              searchInputRef={searchInputRef}
-              tree={tree}
-              expandedPaths={expandedPaths}
-              hasExpandableFolders={hasExpandableFolders}
-              areAllFoldersExpanded={areAllFoldersExpanded}
-              onToggleFolder={onToggleFolder}
-              onToggleAllFolders={onToggleAllFolders}
-              selectedFile={selectedFile}
-              scopePath={scopePath}
-              comparisonMode={comparisonMode}
-              isMergeInProgress={isMergeInProgress}
-              onSelectFile={onSelectFile}
-              stagePendingPaths={stagePendingPaths}
-              isBulkStagePending={isBulkStagePending}
-              onToggleStage={onToggleStage}
-              onStageAll={onStageAll}
-              onUnstageAll={onUnstageAll}
-            />
-          ) : activeTab === "commits" ? (
-            <CommitsPanel
-              currentRef={currentRef}
-              commits={commits}
-              isLoading={isCommitsLoading}
-              hasMore={hasMoreCommits}
-              error={commitsError}
-              selectedCommitHash={selectedCommitHash}
-              onSelectCommit={onSelectCommit}
-              onLoadMore={onLoadMoreCommits}
-            />
-          ) : activeTab === "pull-request" ? (
-            pullRequestPanel
-          ) : (
-            <SidebarPanelEmpty label={activeTabDefinition.label} />
-          )}
-        </div>
+        <TabsContent key={activeTab} value={activeTab}>
+          <div
+            className={cn(
+              "px-2 pb-2 duration-200 ease-out animate-in fade-in-0 motion-reduce:animate-none",
+              tabDirection === "forward" ? "slide-in-from-right-2" : "slide-in-from-left-2",
+            )}
+          >
+            {activeTab === "current" ? (
+              <CurrentFilesPanel
+                files={files}
+                totalFileCount={totalFileCount}
+                searchQuery={searchQuery}
+                onSearchQueryChange={onSearchQueryChange}
+                searchInputRef={searchInputRef}
+                tree={tree}
+                expandedPaths={expandedPaths}
+                hasExpandableFolders={hasExpandableFolders}
+                areAllFoldersExpanded={areAllFoldersExpanded}
+                onToggleFolder={onToggleFolder}
+                onToggleAllFolders={onToggleAllFolders}
+                selectedFile={selectedFile}
+                scopePath={scopePath}
+                comparisonMode={comparisonMode}
+                isMergeInProgress={isMergeInProgress}
+                onSelectFile={onSelectFile}
+                stagePendingPaths={stagePendingPaths}
+                isBulkStagePending={isBulkStagePending}
+                onToggleStage={onToggleStage}
+                onStageAll={onStageAll}
+                onUnstageAll={onUnstageAll}
+              />
+            ) : activeTab === "commits" ? (
+              <CommitsPanel
+                currentRef={currentRef}
+                commits={commits}
+                isLoading={isCommitsLoading}
+                hasMore={hasMoreCommits}
+                error={commitsError}
+                selectedCommitHash={selectedCommitHash}
+                onSelectCommit={onSelectCommit}
+                onLoadMore={onLoadMoreCommits}
+              />
+            ) : activeTab === "pull-request" ? (
+              pullRequestPanel
+            ) : (
+              <SidebarPanelEmpty label={activeTabDefinition.label} />
+            )}
+          </div>
+        </TabsContent>
       </SidebarContent>
       <div className={cn(!isCurrentTab && "hidden")}>{gitActionsPanel}</div>
-    </div>
+    </Tabs>
   )
 }

@@ -71,27 +71,28 @@ export function CommitReviewOptions({
         })}
       </div>
 
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <Button
-              type="button"
-              size="icon-sm"
-              variant={isExpanded ? "secondary" : "ghost"}
-              className="surface-field p-0.5"
-              aria-label={expandLabel}
-              aria-pressed={isExpanded}
-              onClick={onToggleExpandAll}
-            >
-              <ChevronsUpDown className="size-3.5" />
-            </Button>
-          }
-        />
-        <TooltipContent side="bottom" sideOffset={6}>
-          {expandLabel}
-          <Kbd keys={SHORTCUTS.toggleExpandFile.keys} />
-        </TooltipContent>
-      </Tooltip>
+      <div className="surface-field flex p-0.5">
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button
+                type="button"
+                size="icon-sm"
+                variant={isExpanded ? "secondary" : "ghost"}
+                aria-label={expandLabel}
+                aria-pressed={isExpanded}
+                onClick={onToggleExpandAll}
+              >
+                <ChevronsUpDown className="size-3.5" />
+              </Button>
+            }
+          />
+          <TooltipContent side="bottom" sideOffset={6}>
+            {expandLabel}
+            <Kbd keys={SHORTCUTS.toggleExpandFile.keys} />
+          </TooltipContent>
+        </Tooltip>
+      </div>
     </div>
   )
 }

@@ -31,8 +31,9 @@ export function CheckoutBranchPicker({
       trigger={
         <Button
           type="button"
-          variant="ghost"
-          className="surface-sidebar-field interactive-sidebar h-7 min-w-0 w-full max-w-full justify-between gap-2 px-2 text-sidebar-foreground"
+          variant="sidebar-picker"
+          size="sm"
+          className="w-full min-w-0"
           aria-label="Switch current branch"
         >
           <span className="flex min-w-0 items-center gap-1.5">

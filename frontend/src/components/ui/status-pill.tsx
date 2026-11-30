@@ -4,7 +4,7 @@ import type { ComponentProps } from "react"
 import { cn } from "@/lib/utils"
 
 const statusPillVariants = cva(
-  "inline-flex max-w-full shrink-0 items-center truncate rounded-sm border type-meta",
+  "inline-flex max-w-full shrink-0 items-center rounded-sm border type-meta",
   {
     variants: {
       tone: {
@@ -34,6 +34,7 @@ function StatusPill({
   tone,
   size,
   emphasis,
+  children,
   ...props
 }: ComponentProps<"span"> & VariantProps<typeof statusPillVariants>) {
   return (
@@ -41,7 +42,9 @@ function StatusPill({
       data-slot="status-pill"
       className={cn(statusPillVariants({ tone, size, emphasis }), className)}
       {...props}
-    />
+    >
+      <span className="min-w-0 truncate">{children}</span>
+    </span>
   )
 }
 

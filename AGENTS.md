@@ -40,10 +40,10 @@ Use the Go version in [go.mod](go.mod), Bun (v1.4.4+), and Git. Run commands fro
 
 ## Design System
 
-Read [DESIGN.md](DESIGN.md) before any UI change. Use its role tokens and `components/ui/` primitives; never add raw colors, Tailwind palette classes, arbitrary values, or one-off font sizes. If a value is missing, add a role token in `frontend/src/index.css` and document it in DESIGN.md. `frontend/src/design-system.test.ts` enforces this in `bun test`.
+Read [DESIGN.md](DESIGN.md) before any UI change. Use its role tokens and `components/ui/` primitives; never add raw colors, Tailwind palette classes, arbitrary values, or one-off font sizes. If a value is missing, add a role token in `frontend/src/index.css` and document it in DESIGN.md. `bun lint` (oxlint with `@shadcn/lint`) enforces this; after UI changes, run it and fix every error.
 
 ## Coding Style & Naming Conventions
-Frontend code uses TypeScript, JSX, and Bun's native formatter/linter configured in `frontend/bunfig.toml` (2-space indentation, no semicolons, 100-char print width). Use PascalCase for React components (`SiteHeader.tsx`) and camelCase for helpers. Keep feature code near its UI entrypoint and prefer `@/` imports inside the frontend.
+Frontend code uses TypeScript, JSX, Bun's native formatter configured in `frontend/bunfig.toml` (2-space indentation, no semicolons, 100-char print width), and oxlint configured in `frontend/.oxlintrc.json` (`bun lint` runs the package's `lint` script). Use PascalCase for React components (`SiteHeader.tsx`) and camelCase for helpers. Keep feature code near its UI entrypoint and prefer `@/` imports inside the frontend.
 
 Go code should stay `gofmt`-formatted, use standard mixedCaps names, and keep handlers small and explicit.
 

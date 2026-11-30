@@ -474,7 +474,7 @@ export function DiffViewerPage() {
     <AppShell
       sidebarContent={
         <>
-          <SidebarHeader className="relative h-(--header-height) justify-center gap-0 px-0 py-0">
+          <SidebarHeader className="relative h-(--header-height) justify-center">
             <div className="flex h-full items-center px-4">
               <div className="flex items-center gap-3">
                 <div className="rounded-xl border border-sidebar-border/70 bg-surface-sidebar-accent p-1.5 text-sidebar-primary">

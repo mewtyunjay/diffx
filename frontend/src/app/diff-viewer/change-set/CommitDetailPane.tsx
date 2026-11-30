@@ -139,7 +139,7 @@ function CopyableCommitShortHash({ fullHash, shortHash }: { fullHash: string; sh
           <Button
             variant="chip"
             size="chip"
-            className="-translate-y-px align-baseline text-muted-foreground"
+            className="-translate-y-px align-baseline"
             aria-label={`Copy full commit hash ${fullHash}`}
             onClick={() => void copyFullCommitHash(fullHash, shortHash)}
           >
