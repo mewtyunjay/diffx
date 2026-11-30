@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const fieldVariants = cva(
-  "w-full min-w-0 type-meta text-foreground placeholder:text-foreground-faint focus-ring-default disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive",
+  "w-full min-w-0 type-body text-foreground placeholder:text-foreground-faint focus-ring-default disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive",
   {
     variants: {
       surface: {

@@ -94,7 +94,7 @@ function StackedDiffViewer({
       <>
         {header}
         {files.length === 0 ? (
-          <div className="flex min-h-64 items-center justify-center px-6 text-center type-meta text-muted-foreground">
+          <div className="flex min-h-64 items-center justify-center px-6 text-center type-body text-muted-foreground">
             No changed files.
           </div>
         ) : null}

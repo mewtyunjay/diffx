@@ -76,7 +76,7 @@ function BranchBadge({
   copyLabel?: string
 }) {
   const badgeClassName =
-    "inline-flex h-6 max-w-full items-center gap-1.5 rounded-sm border border-border/70 bg-muted/35 px-2 align-baseline type-mono-meta font-medium text-foreground-secondary"
+    "inline-flex h-6 max-w-full items-center gap-1.5 rounded-sm border border-border/70 bg-muted/35 px-2 align-baseline type-code text-foreground-secondary"
 
   if (!branchName) {
     return (
@@ -139,9 +139,7 @@ export function PullRequestHeader({
           <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
             <h1 className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-1 type-title text-foreground">
               <span className="min-w-0 text-balance">{detail.pr.title}</span>
-              <span className="shrink-0 type-mono-meta text-muted-foreground">
-                #{detail.pr.number}
-              </span>
+              <span className="shrink-0 type-code text-muted-foreground">#{detail.pr.number}</span>
               <StatusPill tone={stateTone(detail)}>{stateLabel(detail)}</StatusPill>
             </h1>
 
@@ -156,9 +154,9 @@ export function PullRequestHeader({
             />
           </div>
 
-          <div className="mt-2 flex min-w-0 max-w-full items-center gap-x-1.5 overflow-hidden whitespace-nowrap type-meta leading-6 text-muted-foreground">
+          <div className="mt-2 flex min-w-0 max-w-full items-center gap-x-1.5 overflow-hidden whitespace-nowrap type-body text-muted-foreground">
             <span className="shrink-0">
-              <span className="font-medium text-foreground-secondary">{authorLabel}</span> wants to
+              <span className="type-label text-foreground-secondary">{authorLabel}</span> wants to
               merge {commitsLabel} into
             </span>
             <BranchBadge className="shrink-0">{detail.base.refName}</BranchBadge>
@@ -173,9 +171,7 @@ export function PullRequestHeader({
           </div>
 
           {metaParts.length > 0 ? (
-            <p className="mt-2 type-meta leading-6 text-foreground-faint">
-              {metaParts.join(" · ")}
-            </p>
+            <p className="mt-2 type-body text-foreground-faint">{metaParts.join(" · ")}</p>
           ) : null}
 
           <div className="mt-3 flex min-w-0 flex-wrap items-center gap-2">

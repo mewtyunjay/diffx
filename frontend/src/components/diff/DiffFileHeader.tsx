@@ -94,16 +94,16 @@ export function DiffFileHeaderBody({
           {hasRename && previousDisplayPath ? (
             <div className="min-w-0 flex flex-1 items-center gap-1.5">
               <span
-                className="min-w-0 flex-1 truncate type-meta text-foreground-faint"
+                className="min-w-0 flex-1 truncate type-body text-foreground-faint"
                 title={previousDisplayPath}
               >
                 {previousDisplayPath}
               </span>
-              <span aria-hidden="true" className="type-meta text-foreground-faint">
+              <span aria-hidden="true" className="type-body text-foreground-faint">
                 →
               </span>
               <span
-                className="min-w-0 flex-1 truncate type-meta font-medium text-foreground"
+                className="min-w-0 flex-1 truncate type-label text-foreground"
                 title={file.displayPath}
               >
                 {file.displayPath}
@@ -120,13 +120,13 @@ export function DiffFileHeaderBody({
           ) : (
             <div className="flex min-w-0 items-center gap-2">
               <p
-                className="min-w-0 flex-1 truncate type-meta font-medium text-foreground"
+                className="min-w-0 flex-1 truncate type-label text-foreground"
                 title={file.displayPath}
               >
                 {file.displayPath}
               </p>
               {conflictProgressLabel ? (
-                <span className="rounded border border-border/70 bg-muted/40 px-1.5 py-0.5 type-meta tabular-nums text-muted-foreground">
+                <span className="rounded border border-border/70 bg-muted/40 px-1.5 py-0.5 type-body tabular-nums text-muted-foreground">
                   {conflictProgressLabel}
                 </span>
               ) : null}
@@ -143,7 +143,7 @@ export function DiffFileHeaderBody({
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 whitespace-nowrap type-meta type-data font-medium">
+      <div className="flex shrink-0 items-center gap-2 whitespace-nowrap type-label type-data">
         {counts ? <span className="diff-toolbar-additions">{`+${counts.additions}`}</span> : null}
         {counts ? <span className="diff-toolbar-deletions">{`-${counts.deletions}`}</span> : null}
         {trailingControls}

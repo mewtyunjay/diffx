@@ -290,7 +290,7 @@ export function DiffViewerToolbar({
             </Tooltip>
 
             <span
-              className="min-w-10 px-1 text-center type-meta tabular-nums text-muted-foreground"
+              className="min-w-10 px-1 text-center type-body tabular-nums text-muted-foreground"
               aria-live="polite"
               aria-label={`File ${fileIndex + 1} of ${totalFiles}`}
             >

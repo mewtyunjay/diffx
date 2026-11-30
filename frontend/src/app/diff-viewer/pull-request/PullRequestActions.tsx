@@ -129,7 +129,7 @@ export function PullRequestActions({
             <DialogFact label="Review" value={detail.reviews.decision || "No decision"} />
           </div>
           <label className="grid gap-1.5">
-            <span className="type-section-label text-foreground-faint">Approval body</span>
+            <span className="type-caption text-foreground-faint">Approval body</span>
             <Textarea
               value={approvalBody}
               onChange={(event) => setApprovalBody(event.target.value)}
@@ -184,7 +184,7 @@ export function PullRequestActions({
           </div>
           {detail.merge.allowedMethods.length > 1 ? (
             <div className="grid gap-1.5">
-              <p className="type-section-label text-foreground-faint">Merge method</p>
+              <p className="type-caption text-foreground-faint">Merge method</p>
               <div className="surface-field flex flex-wrap items-center gap-0.5 p-0.5">
                 {detail.merge.allowedMethods.map((method) => {
                   const isActive = method === selectedMergeMethod
@@ -206,7 +206,7 @@ export function PullRequestActions({
             </div>
           ) : null}
           {mergeDisabledReason ? (
-            <div className="rounded-md border border-warning-border bg-warning-soft px-3 py-2 type-meta text-warning">
+            <div className="rounded-md border border-warning-border bg-warning-soft px-3 py-2 type-body text-warning">
               {mergeDisabledReason}
             </div>
           ) : null}
@@ -234,7 +234,7 @@ export function PullRequestActions({
       {detail.merge.allowedMethods.length > 0 ? (
         <span
           className={cn(
-            "type-meta text-muted-foreground",
+            "type-body text-muted-foreground",
             detail.merge.canMerge && "hidden md:inline",
           )}
         >

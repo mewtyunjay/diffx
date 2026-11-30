@@ -72,27 +72,27 @@ export function CommitsPanel({
       <SidebarPanelStickyHeader>
         <div className="flex items-center gap-2 px-1 text-muted-foreground">
           <GitBranch className="size-3.5 shrink-0 text-foreground-faint" />
-          <p className="min-w-0 truncate type-meta font-medium">Commits on {refLabel}</p>
+          <p className="min-w-0 truncate type-label">Commits on {refLabel}</p>
         </div>
       </SidebarPanelStickyHeader>
 
       {isLoading && commits.length === 0 ? (
         <div className="flex min-h-32 items-center justify-center gap-2 px-4 py-8 text-foreground-faint">
           <LoaderCircle className="size-4 animate-spin" />
-          <p className="type-meta">Loading commits</p>
+          <p className="type-body">Loading commits</p>
         </div>
       ) : null}
 
       {error && commits.length === 0 ? (
         <div className="flex min-h-32 items-center justify-center gap-2 px-4 py-8 text-foreground-faint">
           <AlertCircle className="size-4" />
-          <p className="type-meta">{error}</p>
+          <p className="type-body">{error}</p>
         </div>
       ) : null}
 
       {!isLoading && !error && commits.length === 0 ? (
         <div className="flex min-h-32 items-center justify-center px-4 py-8">
-          <p className="text-center type-meta text-foreground-faint">No commits found</p>
+          <p className="text-center type-body text-foreground-faint">No commits found</p>
         </div>
       ) : null}
 
@@ -123,7 +123,7 @@ export function CommitsPanel({
                     <span className="min-w-0 flex-1">
                       <span
                         className={cn(
-                          "block truncate type-meta font-medium text-foreground-secondary",
+                          "block truncate type-label text-foreground-secondary",
                           isActive && "text-sidebar-foreground",
                         )}
                       >
@@ -131,18 +131,18 @@ export function CommitsPanel({
                       </span>
                       <span
                         className={cn(
-                          "mt-0.5 flex min-w-0 items-center type-mono-meta text-foreground-faint",
+                          "mt-0.5 flex min-w-0 items-center type-code text-foreground-faint",
                           isActive && "text-muted-foreground",
                         )}
                       >
-                        <span className="shrink-0 text-2xs leading-none text-sidebar-primary-muted">
+                        <span className="shrink-0 text-sidebar-primary-muted">
                           {commit.shortHash}
                         </span>
                       </span>
                     </span>
                     <span
                       className={cn(
-                        "shrink-0 pt-0.5 type-mono-meta text-foreground-faint",
+                        "shrink-0 pt-0.5 type-code text-foreground-faint",
                         isActive && "text-muted-foreground",
                       )}
                     >
@@ -161,15 +161,15 @@ export function CommitsPanel({
               {isLoading ? (
                 <>
                   <LoaderCircle className="size-3.5 animate-spin" />
-                  <p className="type-meta">Loading more commits</p>
+                  <p className="type-body">Loading more commits</p>
                 </>
               ) : error ? (
                 <>
                   <AlertCircle className="size-3.5" />
-                  <p className="type-meta">{error}</p>
+                  <p className="type-body">{error}</p>
                 </>
               ) : (
-                <p className="type-meta">{commits.length} commits loaded</p>
+                <p className="type-body">{commits.length} commits loaded</p>
               )}
             </div>
           ) : null}

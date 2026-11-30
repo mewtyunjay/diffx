@@ -84,7 +84,7 @@ function CommitPaneLoadingState() {
       </div>
       <div className="flex flex-1 items-center justify-center gap-2 text-muted-foreground">
         <LoaderCircle className="size-4 animate-spin" />
-        <span className="type-meta">Loading commit</span>
+        <span className="type-body">Loading commit</span>
       </div>
     </div>
   )
@@ -103,8 +103,8 @@ function CommitPaneMessage({
     <div className="flex h-full min-h-0 items-center justify-center bg-background px-6">
       <div className="flex max-w-sm flex-col items-center text-center">
         <Icon className="mb-3 size-6 text-foreground-faint" />
-        <h2 className="type-body font-medium text-foreground">{title}</h2>
-        <p className="mt-1 type-meta leading-5 text-muted-foreground">{description}</p>
+        <h2 className="type-label text-foreground">{title}</h2>
+        <p className="mt-1 type-body text-muted-foreground">{description}</p>
       </div>
     </div>
   )
@@ -115,13 +115,11 @@ function CommitFact({ Icon, label, value, isMono = false }: CommitFactProps) {
     <div className="min-w-0 rounded-md border border-border/65 bg-muted/28 px-3 py-2">
       <div className="mb-1 flex items-center gap-1.5 text-foreground-faint">
         <Icon className="size-3.5" />
-        <span className="type-section-label">{label}</span>
+        <span className="type-caption">{label}</span>
       </div>
       <p
         className={
-          isMono
-            ? "truncate type-mono-meta font-medium text-foreground"
-            : "truncate type-meta font-medium text-foreground"
+          isMono ? "truncate type-code text-foreground" : "truncate type-label text-foreground"
         }
         title={value}
       >

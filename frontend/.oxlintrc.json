@@ -38,6 +38,7 @@
     // DESIGN.md: role tokens only, the spacing/type scale only, primitives own their styling.
     "shadcn/no-raw-colors": ["error", { "scanAllStrings": true }],
     "diffx-design/no-text-shade": "error",
+    "diffx-design/no-type-override": "error",
     "shadcn/no-arbitrary-values": "error",
     "shadcn/no-restyle": ["error", { "allow": ["layout"] }],
     // diff-* classes are plain CSS in components/diff/diff-pane-theme.css.
@@ -67,14 +68,17 @@
   },
   "overrides": [
     {
-      "files": ["lint/**"],
+      "files": ["lint/**", "src/**/*.test.ts"],
       "rules": {
+        "diffx-design/no-type-override": "off",
+        "diffx-design/no-text-shade": "off",
         "shadcn/no-raw-colors": "off"
       }
     },
     {
       "files": ["src/components/ui/**"],
       "rules": {
+        "diffx-design/no-type-override": "off",
         "shadcn/no-restyle": "off",
         "shadcn/no-arbitrary-values": "off",
         "react/forbid-elements": "off"

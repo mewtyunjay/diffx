@@ -75,7 +75,7 @@ export function StackedDiffFileHeader({
           </Button>
         }
         trailingControls={
-          <label className="ml-1 inline-flex items-center gap-1.5 type-meta font-medium text-muted-foreground transition-colors hover:text-foreground">
+          <label className="ml-1 inline-flex items-center gap-1.5 type-label text-muted-foreground transition-colors hover:text-foreground">
             <Checkbox checked={viewed} onCheckedChange={onViewedChange} />
             <span>Viewed</span>
           </label>
@@ -90,7 +90,7 @@ export function StackedDiffFileStatus({ state }: { state: StackedDiffState | und
     return (
       <div
         role="status"
-        className="flex h-32 items-center justify-center gap-2 bg-background type-meta text-muted-foreground"
+        className="flex h-32 items-center justify-center gap-2 bg-background type-body text-muted-foreground"
       >
         <LoaderCircle className="size-4 animate-spin" />
         <span>Loading diff</span>
@@ -102,7 +102,7 @@ export function StackedDiffFileStatus({ state }: { state: StackedDiffState | und
     return (
       <div
         role="status"
-        className="flex min-h-24 items-center justify-center gap-2 bg-background px-4 text-center type-meta text-muted-foreground"
+        className="flex min-h-24 items-center justify-center gap-2 bg-background px-4 text-center type-body text-muted-foreground"
       >
         <AlertCircle className="size-4 shrink-0" />
         <span>{state.error}</span>
@@ -120,7 +120,7 @@ export function StackedDiffFileStatus({ state }: { state: StackedDiffState | und
         : "No text diff is available for this file."
 
   return (
-    <div className="flex min-h-24 items-center justify-center bg-background px-4 text-center type-meta text-muted-foreground">
+    <div className="flex min-h-24 items-center justify-center bg-background px-4 text-center type-body text-muted-foreground">
       {message}
     </div>
   )

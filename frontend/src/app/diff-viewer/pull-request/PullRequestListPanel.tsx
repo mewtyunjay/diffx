@@ -54,10 +54,8 @@ function PullRequestListMessage({
     <div className="flex min-h-36 items-center justify-center px-4 py-8">
       <div className="flex max-w-56 flex-col items-center text-center">
         <Icon className="mb-2 size-5 text-foreground-faint" />
-        <p className="type-meta font-medium text-foreground-secondary">{title}</p>
-        {description ? (
-          <p className="mt-1 type-meta leading-5 text-foreground-faint">{description}</p>
-        ) : null}
+        <p className="type-label text-foreground-secondary">{title}</p>
+        {description ? <p className="mt-1 type-body text-foreground-faint">{description}</p> : null}
       </div>
     </div>
   )
@@ -85,11 +83,11 @@ export function PullRequestListPanel({
           <div className="min-w-0">
             <div className="flex min-w-0 items-center gap-2 text-muted-foreground">
               <GitBranch className="size-3.5 shrink-0 text-foreground-faint" />
-              <p className="min-w-0 truncate type-meta font-medium">
+              <p className="min-w-0 truncate type-label">
                 {prs.length} {filter} {prs.length === 1 ? "PR" : "PRs"}
               </p>
             </div>
-            <p className="mt-0.5 truncate type-mono-meta text-foreground-faint">{repoLabel}</p>
+            <p className="mt-0.5 truncate type-code text-foreground-faint">{repoLabel}</p>
           </div>
           <Tooltip>
             <TooltipTrigger
@@ -170,7 +168,7 @@ export function PullRequestListPanel({
       {isLoading && prs.length > 0 ? (
         <div className="mt-2 flex items-center justify-center gap-2 border-t border-sidebar-border/50 pt-2 text-foreground-faint">
           <LoaderCircle className="size-3.5 animate-spin" />
-          <p className="type-meta">Refreshing PRs</p>
+          <p className="type-body">Refreshing PRs</p>
         </div>
       ) : null}
     </div>

@@ -49,7 +49,7 @@ export function SidebarPanelTabs({ tabs }: { tabs: SidebarPanelTabDefinition[] }
 export function SidebarPanelEmpty({ label }: { label: string }) {
   return (
     <div className="flex min-h-32 items-center justify-center px-4 py-8">
-      <p className="text-center type-meta text-foreground-faint">{label}</p>
+      <p className="text-center type-body text-foreground-faint">{label}</p>
     </div>
   )
 }

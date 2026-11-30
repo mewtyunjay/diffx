@@ -38,7 +38,7 @@ export function CheckoutBranchPicker({
         >
           <span className="flex min-w-0 items-center gap-1.5">
             <GitBranch className="size-3.5 shrink-0 text-muted-foreground" />
-            <span className="min-w-0 truncate type-meta font-medium text-sidebar-foreground type-data">
+            <span className="min-w-0 truncate type-label text-sidebar-foreground type-data">
               {branchName}
             </span>
           </span>

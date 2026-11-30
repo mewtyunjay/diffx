@@ -23,13 +23,13 @@ export function DiffViewerStatusBanners({
     <>
       {headerError ? (
         <div className="border-b border-border/60 px-4 py-2">
-          <p className="measure-readable type-meta text-destructive">{headerError}</p>
+          <p className="measure-readable type-body text-destructive">{headerError}</p>
         </div>
       ) : null}
       {isMergeInProgress ? (
         <div className="border-b border-border/60 px-4 py-2">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="measure-readable type-meta text-muted-foreground">
+            <p className="measure-readable type-body text-muted-foreground">
               {isConflictMode ? mergeModeSummary : "Viewing all changed files during merge."}
             </p>
             <div
@@ -62,7 +62,7 @@ export function DiffViewerStatusBanners({
       {showMergeResolvedState ? (
         <div className="border-b border-border/60 px-4 py-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="measure-readable type-meta text-muted-foreground">
+            <p className="measure-readable type-body text-muted-foreground">
               All merge conflicts are resolved. Stage and commit to finish the merge.
             </p>
             <Button type="button" size="sm" variant="outline" onClick={onShowAllFiles}>

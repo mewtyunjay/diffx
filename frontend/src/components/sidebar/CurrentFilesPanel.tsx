@@ -100,7 +100,7 @@ function CurrentFilesPanelControls({
   return (
     <SidebarPanelStickyHeader showDivider={hasScrolledFiles}>
       <div className="flex items-center justify-between gap-2 px-1">
-        <p className="whitespace-nowrap type-meta font-medium text-muted-foreground">
+        <p className="whitespace-nowrap type-label text-muted-foreground">
           {visibleFileCountLabel}
         </p>
         <div className="flex shrink-0 items-center gap-1">

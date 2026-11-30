@@ -12,7 +12,7 @@ export function DiffSavedComment({ comment, onOpen }: DiffSavedCommentProps) {
         aria-label="Edit annotation"
         onClick={onOpen}
       >
-        <p className="diff-annotation-body whitespace-pre-wrap break-words type-meta leading-5 text-foreground">
+        <p className="diff-annotation-body whitespace-pre-wrap break-words type-body text-foreground">
           {comment}
         </p>
       </button>

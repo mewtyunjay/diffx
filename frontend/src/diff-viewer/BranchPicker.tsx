@@ -59,7 +59,7 @@ export function BranchPicker({
             />
             <span
               className={cn(
-                "min-w-0 truncate type-meta font-medium",
+                "min-w-0 truncate type-label",
                 isHeader ? "text-foreground" : "text-sidebar-foreground",
               )}
             >

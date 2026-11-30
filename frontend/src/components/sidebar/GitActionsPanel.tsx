@@ -190,12 +190,12 @@ export function GitActionsPanel({
                 onSelectBranch={onCheckoutBranch}
               />
             </div>
-            <p className="shrink-0 text-right type-meta font-medium text-sidebar-foreground type-data">
+            <p className="shrink-0 text-right type-label text-sidebar-foreground type-data">
               {canUseGitActions ? `${totalStagedCount} staged` : "In comparison mode"}
             </p>
           </div>
           {!canUseGitActions ? (
-            <p className="mt-1 truncate type-meta text-muted-foreground">
+            <p className="mt-1 truncate type-body text-muted-foreground">
               Switch to HEAD to commit or push.
             </p>
           ) : null}

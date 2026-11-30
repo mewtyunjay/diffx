@@ -130,7 +130,7 @@ export function BranchCombobox({
                 placeholder={placeholder}
                 onKeyDown={handleSearchNavigation}
                 className={cn(
-                  "flex h-6 w-full min-w-0 bg-transparent type-meta outline-none",
+                  "flex h-6 w-full min-w-0 bg-transparent type-body outline-none",
                   isHeader
                     ? "text-foreground placeholder:text-muted-foreground"
                     : "text-sidebar-foreground placeholder:text-foreground-faint",
@@ -138,7 +138,7 @@ export function BranchCombobox({
               />
             </div>
             <Combobox.Empty>
-              <div className="px-3 py-6 text-center type-meta text-muted-foreground">
+              <div className="px-3 py-6 text-center type-body text-muted-foreground">
                 No matching branches.
               </div>
             </Combobox.Empty>
@@ -154,7 +154,7 @@ export function BranchCombobox({
                     {group.label ? (
                       <Combobox.GroupLabel
                         className={cn(
-                          "type-section-label px-2 pb-1 pt-1",
+                          "type-caption px-2 pb-1 pt-1",
                           isHeader ? "text-foreground-faint" : "text-foreground-faint",
                         )}
                       >
@@ -167,7 +167,7 @@ export function BranchCombobox({
                           key={branch}
                           value={branch}
                           className={cn(
-                            "flex cursor-default items-center justify-between gap-2.5 rounded-md px-2.5 py-1.5 type-meta outline-none select-none",
+                            "flex cursor-default items-center justify-between gap-2.5 rounded-md px-2.5 py-1.5 type-body outline-none select-none",
                             isHeader
                               ? "data-highlighted:bg-muted"
                               : "data-highlighted:bg-sidebar-accent/55",

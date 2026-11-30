@@ -9,7 +9,7 @@ Diffx is a dense, dark, keyboard-first code review tool. Warm near-black neutral
 1. Use role tokens, never raw values. No hex, `oklch()`, `rgb()` or Tailwind palette classes (`bg-amber-500`, `text-zinc-400`) in components.
 2. No arbitrary values (`p-[13px]`, `text-[11px]`, `bg-[var(--x)]`). If a value is missing, add a role to `frontend/src/index.css` and register it in `@theme inline`.
 3. Use the primitives in `frontend/src/components/ui/` before raw HTML. No plain `<button>` where `Button` fits.
-4. Use the `type-*` classes for text styles. Do not invent font sizes.
+4. Use exactly one `type-*` class for text. No font sizes, weights, leading or tracking utilities.
 5. Dark only. `main.tsx` forces `.dark`; do not add `dark:` modifiers for new code, the tokens already are dark.
 
 ## Tokens
@@ -80,16 +80,17 @@ Each status has three roles: text (`text-success`), fill (`bg-success-soft`, 10%
 
 Fonts: Instrument Sans (UI), JetBrains Mono (code, overridable with `--font`).
 
-| Class | Size / line height | Use for |
+Four steps plus one mono style. Weight is part of the class: never add `font-medium`, `text-xs`, `leading-*` or `tracking-*` in app code.
+
+| Class | Size / line height / weight | Use for |
 | --- | --- | --- |
-| `type-title` | 18px / 1.25, 600 | Pane and dialog titles |
-| `type-body` | 16px / 1.5 | Long-form text |
-| `type-meta` | 14px / 1.35 | Default UI text: rows, labels, banners |
-| `type-section-label` | 12px / 1.15, 500, tracked | Section headings in panels |
-| `type-overline` | 12px uppercase, tracked | Eyebrow labels |
-| `type-mono-meta` | 12px mono | Hashes, branch names, paths |
-| `text-2xs` | 11px | Keyboard hints, tiny badges |
-| `type-data` | tabular numbers | Counts, line numbers, stats |
+| `type-title` | 18px / 1.25 / 600 | Pane and dialog titles |
+| `type-label` | 14px / 1.35 / 500 | Buttons, row titles, field labels, values that need emphasis |
+| `type-body` | 14px / 1.35 / 400 | Default text: descriptions, metadata, banners, rows without emphasis |
+| `type-caption` | 12px / 1.2 / 500, tracked | Section headings, tabs, pills, keyboard hints. Add `uppercase` for eyebrow labels. |
+| `type-code` | 12px / 1.2 / 400, mono | Hashes, branch names, paths, dates in lists |
+
+`type-data` adds tabular numbers to any of them (counts, line numbers, stats).
 
 Markdown content uses `.markdown-body`.
 
@@ -143,6 +144,7 @@ Markdown content uses `.markdown-body`.
 | `shadcn/no-restyle` | Color, spacing, shape, type, effects or motion classes on a `components/ui/` component. Only layout (width, flex, position, margin) may be passed. |
 | `shadcn/no-raw-colors` | `bg-amber-500`, `text-zinc-400`, hex and `oklch()` strings |
 | `shadcn/no-arbitrary-values` | Any `-[...]` value: `p-[13px]`, `text-[11px]`, `w-[34rem]`, `max-h-[calc(...)]`. Use the scale or a size token. |
+| `diffx-design/no-type-override` | `font-medium`, `text-xs`, `leading-5`, `tracking-*`, `font-mono` in app code. Use a `type-*` class. |
 | `diffx-design/no-text-shade` | `text-foreground/45` and other opacity text shades. Use a text role. Defined in `frontend/lint/design.js`. |
 | `shadcn/no-unknown-classes` | Classes Tailwind cannot generate. `diff-*` classes from `diff-pane-theme.css` are allowed. |
 | `shadcn/no-inline-styles` | `style={{ ... }}` other than CSS custom properties |

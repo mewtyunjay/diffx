@@ -7,6 +7,7 @@ import type { UseDiffViewerPreferencesResult } from "@/app/diff-viewer/useDiffVi
 import type { DiffDetailMode, DiffViewMode } from "@/app/diff-viewer/preferences"
 import { Button } from "@/components/ui/button"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { StatusPill } from "@/components/ui/status-pill"
 import {
   Dialog,
   DialogContent,
@@ -14,7 +15,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { cn } from "@/lib/utils"
 
 type AISettingsModalProps = {
   open: boolean
@@ -103,13 +103,13 @@ export function AISettingsModal({
           {isLoading || isDiffViewerPreferencesLoading ? (
             <div className="flex items-center gap-2 border-b border-border px-5 py-3">
               <LoaderCircle className="size-4 animate-spin" />
-              <p className="type-meta text-muted-foreground">Loading settings...</p>
+              <p className="type-body text-muted-foreground">Loading settings...</p>
             </div>
           ) : null}
 
           {loadError || diffViewerPreferencesLoadError ? (
             <div className="border-b border-border bg-destructive/10 px-5 py-3">
-              <p className="type-meta text-destructive">
+              <p className="type-body text-destructive">
                 {loadError ?? diffViewerPreferencesLoadError}
               </p>
             </div>
@@ -117,13 +117,13 @@ export function AISettingsModal({
 
           <section className="space-y-3 border-b border-border px-5 py-4">
             <div className="space-y-1">
-              <p className="type-meta font-medium text-foreground">Diff viewer</p>
-              <p className="type-meta text-muted-foreground">Defaults for file diffs.</p>
+              <p className="type-label text-foreground">Diff viewer</p>
+              <p className="type-body text-muted-foreground">Defaults for file diffs.</p>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-2">
-                <label htmlFor="diff-view-mode-select" className="type-meta text-muted-foreground">
+                <label htmlFor="diff-view-mode-select" className="type-body text-muted-foreground">
                   View
                 </label>
                 <NativeSelect
@@ -145,7 +145,7 @@ export function AISettingsModal({
               <div className="space-y-2">
                 <label
                   htmlFor="diff-detail-mode-select"
-                  className="type-meta text-muted-foreground"
+                  className="type-body text-muted-foreground"
                 >
                   Context
                 </label>
@@ -167,15 +167,15 @@ export function AISettingsModal({
             </div>
 
             {diffViewerPreferencesSaveError ? (
-              <p className="type-meta text-destructive">{diffViewerPreferencesSaveError}</p>
+              <p className="type-body text-destructive">{diffViewerPreferencesSaveError}</p>
             ) : null}
           </section>
 
           <section className="space-y-3 border-b border-border px-5 py-4">
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
-                <p className="type-meta font-medium text-foreground">Commit message provider</p>
-                <p className="type-meta text-muted-foreground">
+                <p className="type-label text-foreground">Commit message provider</p>
+                <p className="type-body text-muted-foreground">
                   Select a headless-ready agent to generate commit subjects.
                 </p>
               </div>
@@ -194,7 +194,7 @@ export function AISettingsModal({
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="commit-provider-select" className="type-meta text-muted-foreground">
+              <label htmlFor="commit-provider-select" className="type-body text-muted-foreground">
                 Provider
               </label>
               <NativeSelect
@@ -221,51 +221,44 @@ export function AISettingsModal({
                   )
                 })}
               </NativeSelect>
-              <p className="type-meta text-muted-foreground">
+              <p className="type-body text-muted-foreground">
                 {selectableProviderCount > 0
                   ? `${selectableProviderCount} headless provider${selectableProviderCount === 1 ? "" : "s"} available.`
                   : "No headless providers are currently available."}
               </p>
 
               {selectedProvider !== "" && !selectedProviderIsSelectable ? (
-                <p className="type-meta text-warning">
+                <p className="type-body text-warning">
                   {agents.find((agent) => agent.id === selectedProvider)?.reason ??
                     "Selected provider is not currently selectable."}
                 </p>
               ) : null}
 
               {commitFeatureState && !commitFeatureState.providerValid ? (
-                <p className="type-meta text-warning">
+                <p className="type-body text-warning">
                   {agents.find((agent) => agent.id === commitFeatureState.provider)?.reason ??
                     "Configured provider is currently invalid."}
                 </p>
               ) : null}
 
-              {saveError ? <p className="type-meta text-destructive">{saveError}</p> : null}
+              {saveError ? <p className="type-body text-destructive">{saveError}</p> : null}
             </div>
           </section>
 
           <section className="space-y-2 px-5 py-4">
-            <p className="type-meta font-medium text-foreground">Detected agents</p>
+            <p className="type-label text-foreground">Detected agents</p>
             <div className="space-y-1.5">
               {agents.map((agent) => (
                 <div key={agent.id} className="flex items-center justify-between gap-3">
-                  <p className="type-meta text-muted-foreground">{agent.label}</p>
-                  <span
-                    className={cn(
-                      "rounded-md px-2 py-0.5 text-2xs font-medium",
-                      agent.selectable
-                        ? "bg-success-soft text-success"
-                        : "bg-warning-soft text-warning",
-                    )}
-                  >
+                  <p className="type-body text-muted-foreground">{agent.label}</p>
+                  <StatusPill tone={agent.selectable ? "success" : "warning"} size="sm">
                     {agent.selectable ? "Headless ready" : "Unavailable"}
-                  </span>
+                  </StatusPill>
                 </div>
               ))}
             </div>
             {isCheckingAgents ? (
-              <p className="type-meta text-muted-foreground">Checking provider availability...</p>
+              <p className="type-body text-muted-foreground">Checking provider availability...</p>
             ) : null}
           </section>
         </div>

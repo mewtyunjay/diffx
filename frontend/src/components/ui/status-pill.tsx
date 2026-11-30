@@ -3,29 +3,26 @@ import type { ComponentProps } from "react"
 
 import { cn } from "@/lib/utils"
 
-const statusPillVariants = cva(
-  "inline-flex max-w-full shrink-0 items-center rounded-sm border type-meta",
-  {
-    variants: {
-      tone: {
-        neutral: "border-border bg-muted/45 text-muted-foreground",
-        success: "border-success-border bg-success-soft text-success",
-        warning: "border-warning-border bg-warning-soft text-warning",
-        danger: "border-danger-border bg-danger-soft text-danger",
-        merged: "border-merged-border bg-merged-soft text-merged",
-      },
-      size: {
-        sm: "h-5 px-1.5",
-        default: "h-6 px-2",
-      },
-      emphasis: {
-        status: "font-medium",
-        meta: "",
-      },
+const statusPillVariants = cva("inline-flex max-w-full shrink-0 items-center rounded-sm border", {
+  variants: {
+    tone: {
+      neutral: "border-border bg-muted/45 text-muted-foreground",
+      success: "border-success-border bg-success-soft text-success",
+      warning: "border-warning-border bg-warning-soft text-warning",
+      danger: "border-danger-border bg-danger-soft text-danger",
+      merged: "border-merged-border bg-merged-soft text-merged",
     },
-    defaultVariants: { tone: "neutral", size: "default", emphasis: "status" },
+    size: {
+      sm: "h-5 px-1.5",
+      default: "h-6 px-2",
+    },
+    emphasis: {
+      status: "type-label",
+      meta: "type-body",
+    },
   },
-)
+  defaultVariants: { tone: "neutral", size: "default", emphasis: "status" },
+})
 
 type StatusTone = NonNullable<VariantProps<typeof statusPillVariants>["tone"]>
 

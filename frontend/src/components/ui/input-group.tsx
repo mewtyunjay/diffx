@@ -53,7 +53,7 @@ function InputGroupAddon({
 }
 
 const controlClassName =
-  "min-w-0 flex-1 bg-transparent px-2.5 type-meta text-foreground outline-none placeholder:text-foreground-faint"
+  "min-w-0 flex-1 bg-transparent px-2.5 type-body text-foreground outline-none placeholder:text-foreground-faint"
 
 function InputGroupInput({
   className,
