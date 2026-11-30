@@ -94,12 +94,12 @@ export function DiffFileHeaderBody({
           {hasRename && previousDisplayPath ? (
             <div className="min-w-0 flex flex-1 items-center gap-1.5">
               <span
-                className="min-w-0 flex-1 truncate type-meta text-muted-foreground/80"
+                className="min-w-0 flex-1 truncate type-meta text-foreground-faint"
                 title={previousDisplayPath}
               >
                 {previousDisplayPath}
               </span>
-              <span aria-hidden="true" className="type-meta text-muted-foreground/70">
+              <span aria-hidden="true" className="type-meta text-foreground-faint">
                 →
               </span>
               <span

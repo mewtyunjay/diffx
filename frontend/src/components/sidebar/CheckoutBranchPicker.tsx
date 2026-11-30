@@ -37,15 +37,15 @@ export function CheckoutBranchPicker({
           aria-label="Switch current branch"
         >
           <span className="flex min-w-0 items-center gap-1.5">
-            <GitBranch className="size-3.5 shrink-0 text-sidebar-foreground/60" />
+            <GitBranch className="size-3.5 shrink-0 text-muted-foreground" />
             <span className="min-w-0 truncate type-meta font-medium text-sidebar-foreground type-data">
               {branchName}
             </span>
           </span>
           {isSwitchPending ? (
-            <LoaderCircle className="size-3.5 shrink-0 animate-spin text-sidebar-foreground/60" />
+            <LoaderCircle className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
           ) : (
-            <ChevronDown className="size-3.5 shrink-0 text-sidebar-foreground/50 transition-transform duration-200 ease-in-out motion-reduce:transition-none group-data-popup-open/button:rotate-180" />
+            <ChevronDown className="size-3.5 shrink-0 text-foreground-faint transition-transform duration-200 ease-in-out motion-reduce:transition-none group-data-popup-open/button:rotate-180" />
           )}
         </Button>
       }

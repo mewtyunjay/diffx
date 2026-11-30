@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from "react"
 import { AlertCircle, ChevronDown, ChevronRight, LoaderCircle } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { DiffFileHeaderBody, getDiffFileChangeCounts } from "@/components/diff/DiffFileHeader"
 import type { ChangedFileItem } from "@/git/types"
 import type { StackedDiffState } from "@/app/diff-viewer/change-set/useStackedChangeSetDiffs"
@@ -75,12 +76,7 @@ export function StackedDiffFileHeader({
         }
         trailingControls={
           <label className="ml-1 inline-flex items-center gap-1.5 type-meta font-medium text-muted-foreground transition-colors hover:text-foreground">
-            <input
-              type="checkbox"
-              className="size-3.5 rounded border-border/70 accent-primary"
-              checked={viewed}
-              onChange={(event) => onViewedChange(event.currentTarget.checked)}
-            />
+            <Checkbox checked={viewed} onCheckedChange={onViewedChange} />
             <span>Viewed</span>
           </label>
         }

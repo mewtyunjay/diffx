@@ -51,7 +51,7 @@ function PullRequestPaneLoadingState() {
           <div className="min-w-0 flex-1">
             <div className="h-4 w-32 rounded-sm bg-muted/70" />
             <div className="mt-3 h-6 w-96 max-w-full rounded-sm bg-muted" />
-            <div className="mt-3 h-7 w-[34rem] max-w-full rounded-sm bg-muted/55" />
+            <div className="mt-3 h-7 w-lg max-w-full rounded-sm bg-muted/55" />
           </div>
         </div>
       </div>
@@ -75,7 +75,7 @@ function PullRequestPaneMessage({
   return (
     <div className="flex h-full min-h-0 items-center justify-center bg-background px-6">
       <div className="flex max-w-sm flex-col items-center text-center">
-        <Icon className="mb-3 size-6 text-muted-foreground/70" />
+        <Icon className="mb-3 size-6 text-foreground-faint" />
         <h2 className="type-body font-medium text-foreground">{title}</h2>
         <p className="mt-1 type-meta leading-5 text-muted-foreground">{description}</p>
       </div>
@@ -90,7 +90,7 @@ function PullRequestBody({ detail }: { detail: PullRequestDetailResult }) {
 
   return (
     <section className="border-b border-border/60 px-5 py-4">
-      <h2 className="type-section-label text-muted-foreground/70">Summary</h2>
+      <h2 className="type-section-label text-foreground-faint">Summary</h2>
       <div className="markdown-body mt-3 max-w-3xl">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{detail.pr.body}</ReactMarkdown>
       </div>
@@ -105,7 +105,7 @@ function PullRequestCommitList({ detail }: { detail: PullRequestDetailResult }) 
 
   return (
     <section className="border-b border-border/60 px-5 py-4">
-      <div className="mb-2 flex items-center gap-2 text-muted-foreground/78">
+      <div className="mb-2 flex items-center gap-2 text-foreground-faint">
         <GitCommitHorizontal className="size-4" />
         <h2 className="type-section-label">Commits</h2>
       </div>
@@ -116,10 +116,10 @@ function PullRequestCommitList({ detail }: { detail: PullRequestDetailResult }) 
           return (
             <li
               key={commit.hash}
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-md border border-border/55 bg-muted/20 px-3 py-2"
+              className="grid grid-cols-content-auto items-center gap-3 rounded-md border border-border/55 bg-muted/20 px-3 py-2"
             >
               <div className="min-w-0">
-                <p className="truncate type-meta font-medium text-foreground/88">
+                <p className="truncate type-meta font-medium text-foreground-secondary">
                   {commit.subject || "(no subject)"}
                 </p>
                 <p className="mt-0.5 truncate type-meta text-muted-foreground">
@@ -127,9 +127,9 @@ function PullRequestCommitList({ detail }: { detail: PullRequestDetailResult }) 
                 </p>
               </div>
               <div className="text-right">
-                <p className="type-mono-meta text-primary/82">{commit.shortHash}</p>
+                <p className="type-mono-meta text-primary">{commit.shortHash}</p>
                 {formattedDate ? (
-                  <p className="mt-0.5 type-mono-meta text-muted-foreground/62">{formattedDate}</p>
+                  <p className="mt-0.5 type-mono-meta text-foreground-faint">{formattedDate}</p>
                 ) : null}
               </div>
             </li>

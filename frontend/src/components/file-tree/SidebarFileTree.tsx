@@ -96,16 +96,16 @@ export function SidebarFileTree<T>({
                   <span aria-hidden="true" className="size-3.5 shrink-0" />
                 )
               ) : row.isExpanded ? (
-                <ChevronDown className="size-3.5 text-sidebar-foreground/45" />
+                <ChevronDown className="size-3.5 text-foreground-faint" />
               ) : (
-                <ChevronRight className="size-3.5 text-sidebar-foreground/40" />
+                <ChevronRight className="size-3.5 text-foreground-faint" />
               )}
               {isFile ? (
                 <FileTreeFileIcon path={row.path} language={fileLanguage} />
               ) : row.isExpanded ? (
-                <FolderOpen className="size-4 shrink-0 text-sidebar-primary/90" />
+                <FolderOpen className="size-4 shrink-0 text-sidebar-primary" />
               ) : (
-                <Folder className="size-4 shrink-0 text-sidebar-primary/75" />
+                <Folder className="size-4 shrink-0 text-sidebar-primary-muted" />
               )}
               <span className="min-w-0 truncate">{row.name}</span>
             </SidebarMenuButton>

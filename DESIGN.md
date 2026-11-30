@@ -25,12 +25,11 @@ All tokens live in `frontend/src/index.css`.
 | Role | Value | Use for |
 | --- | --- | --- |
 | `background` | taupe-950 `oklch(0.147 0.004 49.3)` | App and diff pane background |
-| `foreground` | taupe-50 `oklch(0.986 0.002 67.8)` | Primary text |
 | `card`, `popover`, `sidebar` | taupe-900 `oklch(0.214 0.009 43.1)` | Raised panels, menus, sidebar |
 | `muted`, `accent`, `sidebar-accent` | taupe-800 `oklch(0.268 0.011 36.5)` | Quiet fills, hover backgrounds |
-| `muted-foreground` | taupe-400 `oklch(0.714 0.014 41.2)` | Secondary text, metadata |
 | `primary` | sky-800 `oklch(0.443 0.11 240.79)` | Primary actions, links, focus accents |
 | `sidebar-primary` | sky-500 `oklch(0.685 0.169 237.323)` | Accent icons and labels in the sidebar |
+| `sidebar-primary-muted` | sky-600 `oklch(0.588 0.158 241.966)` | Quieter accents: PR and commit icons, hash prefixes |
 | `primary-soft` | primary at 12% | Selected rows, accent chip and hover fills |
 | `destructive` | red-400 `oklch(0.704 0.191 22.216)` | Destructive actions (buttons, confirms) |
 | `border` | white at 10% | Default borders |
@@ -42,6 +41,19 @@ All tokens live in `frontend/src/index.css`.
 | `image-backdrop` | white | Behind rendered image previews (transparent images) |
 
 CSS-only surfaces (used through the `.surface-*` classes): `surface-elevated`, `surface-field`, `surface-field-quiet`, `surface-hover`, `surface-panel-strong`, `border-subtle`, `border-strong`, `shadow-elevated` (menus, popovers), `shadow-floating` (diff overlays).
+
+### Text
+
+Four steps, darkest last. Pick by importance, never by opacity: `text-foreground/45` is a lint error.
+
+| Role | Value | Use for |
+| --- | --- | --- |
+| `foreground` | taupe-50 | Primary text: titles, selected rows, values |
+| `foreground-secondary` | taupe-300 | Body text and row titles that sit next to primary text |
+| `muted-foreground` | taupe-400 | Labels, metadata, inactive tabs, icons |
+| `foreground-faint` | taupe-500 | Timestamps, counts, placeholders, hints |
+
+`sidebar-foreground` equals `foreground`; use the same four roles inside the sidebar.
 
 ### Status
 
@@ -83,7 +95,18 @@ Markdown content uses `.markdown-body`.
 
 ## Spacing, radius, motion
 
-- Spacing: Tailwind's 4px scale only (`gap-1`, `px-2`, `py-1.5`).
+- Spacing: Tailwind's 4px scale only (`gap-1`, `px-2`, `py-1.5`, `min-w-23`).
+- Sizes: Tailwind's container scale (`max-w-md`, `w-lg`) or a size token. No arbitrary values in app code; add a token to the `@theme` block in `index.css` instead.
+
+| Token | Utility | Value | Use for |
+| --- | --- | --- | --- |
+| `--container-popover` | `w-popover` | `min(22rem, 100vw - 2rem)` | Picker and combobox popups |
+| `--max-height-popover` | `max-h-popover` | `min(30rem, 100vh - 8rem)` | Picker and combobox popups |
+| `--max-height-dialog` | `max-h-dialog` | `80vh` | Sectioned dialogs (set by `Dialog`) |
+| `--max-height-preview` | `max-h-preview` | `100vh - 10rem` | Rendered image previews |
+| `--grid-template-columns-tiles` | `grid-cols-tiles` | `repeat(auto-fit, minmax(9rem, 1fr))` | Fact tiles (author, date, files) |
+| `--grid-template-columns-content-auto` | `grid-cols-content-auto` | `minmax(0, 1fr) auto` | A truncating row with a trailing value |
+
 - Radius: `rounded-sm` for chips and pills, `rounded-md` for buttons and rows, `rounded-lg`/`rounded-xl` for tiles. Fields use `--radius-control` (10px), menus and popovers use `--radius-elevated` (21.6px) through `.surface-field` and `.surface-elevated`.
 - Motion: `--motion-fast` (150ms) with `ease` for hover and focus transitions.
 
@@ -103,7 +126,11 @@ Markdown content uses `.markdown-body`.
 | `Kbd` | Shortcut hints | |
 | `Separator` | Dividers inside panels | |
 | `toast` from `ui/sonner` | Feedback after an action | `success`, `warning`, `error`. |
-| `.surface-field` | Inputs and segmented controls | |
+| `Input`, `Textarea` | Text entry | `surface="sidebar"` inside the sidebar. |
+| `InputGroup` | A field with icons or buttons inside it (search, commit message) | Children: `InputGroupAddon` (`align="inline-start"` or `"inline-end"`), `InputGroupInput`, `InputGroupTextarea`. |
+| `NativeSelect` | Short option lists | Wraps `<select>`; children are `NativeSelectOption`. |
+| `Checkbox` | Boolean toggles such as "Viewed" | Base UI; wrap in a `<label>` with its text. |
+| `.surface-field` | Segmented controls (wrap the buttons in a `div`) | |
 | `.surface-elevated` | Floating panels | |
 | `.surface-chip` | Round metadata chips | |
 
@@ -115,11 +142,12 @@ Markdown content uses `.markdown-body`.
 | --- | --- |
 | `shadcn/no-restyle` | Color, spacing, shape, type, effects or motion classes on a `components/ui/` component. Only layout (width, flex, position, margin) may be passed. |
 | `shadcn/no-raw-colors` | `bg-amber-500`, `text-zinc-400`, hex and `oklch()` strings |
-| `shadcn/no-arbitrary-values` | `p-[13px]`, `text-[11px]`, `rounded-[3px]`. Layout sizes (`w-[34rem]`, `max-h-[calc(...)]`) and `transition-[...]` lists are allowed. |
+| `shadcn/no-arbitrary-values` | Any `-[...]` value: `p-[13px]`, `text-[11px]`, `w-[34rem]`, `max-h-[calc(...)]`. Use the scale or a size token. |
+| `diffx-design/no-text-shade` | `text-foreground/45` and other opacity text shades. Use a text role. Defined in `frontend/lint/design.js`. |
 | `shadcn/no-unknown-classes` | Classes Tailwind cannot generate. `diff-*` classes from `diff-pane-theme.css` are allowed. |
 | `shadcn/no-inline-styles` | `style={{ ... }}` other than CSS custom properties |
 | `shadcn/require-static-classes` | Class strings the linter cannot read |
-| `react/forbid-elements` | Plain `<button>`. The diff pane's own buttons (`DiffPaneRenderer`, `DiffSavedComment`, `MergeConflictPane`) are exempt. |
+| `react/forbid-elements` | Plain `<button>`, `<input>`, `<textarea>`, `<select>`. The diff pane's own controls (`DiffCommentDraft`, `DiffPaneRenderer`, `DiffSavedComment`, `MergeConflictPane`) are exempt; `diff-pane-theme.css` styles them. |
 
 Primitives in `components/ui/` own their internals and may use arbitrary values.
 

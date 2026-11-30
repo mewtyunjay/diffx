@@ -116,6 +116,8 @@
   --secondary-foreground: var(--color-neutral-50);
   --muted: var(--color-taupe-800);
   --muted-foreground: var(--color-taupe-400);
+  --foreground-secondary: var(--color-taupe-300);
+  --foreground-faint: var(--color-taupe-500);
   --accent: var(--color-taupe-800);
   --accent-foreground: var(--color-taupe-50);
   --destructive: var(--color-red-400);
@@ -125,6 +127,7 @@
   --sidebar: var(--color-taupe-900);
   --sidebar-foreground: var(--color-taupe-50);
   --sidebar-primary: var(--color-sky-500);
+  --sidebar-primary-muted: var(--color-sky-600);
   --sidebar-primary-foreground: var(--color-sky-950);
   --sidebar-accent: var(--color-taupe-800);
   --sidebar-accent-foreground: var(--color-taupe-50);
@@ -196,6 +199,15 @@ body {
   overflow: hidden;
 }
 
+@theme {
+  --container-popover: min(22rem, calc(100vw - 2rem));
+  --max-height-popover: min(30rem, calc(100vh - 8rem));
+  --max-height-dialog: 80vh;
+  --max-height-preview: calc(100vh - 10rem);
+  --grid-template-columns-tiles: repeat(auto-fit, minmax(9rem, 1fr));
+  --grid-template-columns-content-auto: minmax(0, 1fr) auto;
+}
+
 @theme inline {
   --font-sans: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono-base:
@@ -207,6 +219,7 @@ body {
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-muted: var(--sidebar-primary-muted);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
   --color-ring: var(--ring);
@@ -216,6 +229,8 @@ body {
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-faint: var(--foreground-faint);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);

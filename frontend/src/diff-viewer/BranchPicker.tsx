@@ -54,7 +54,7 @@ export function BranchPicker({
             <GitBranch
               className={cn(
                 "size-3.5 shrink-0",
-                isHeader ? "text-muted-foreground" : "text-sidebar-foreground/42",
+                isHeader ? "text-muted-foreground" : "text-foreground-faint",
               )}
             />
             <span
@@ -70,7 +70,7 @@ export function BranchPicker({
             data-icon="inline-end"
             className={cn(
               "size-3.5 shrink-0 transition-transform duration-200 ease-in-out motion-reduce:transition-none group-data-popup-open/button:rotate-180",
-              isHeader ? "text-muted-foreground" : "text-sidebar-foreground/42",
+              isHeader ? "text-muted-foreground" : "text-foreground-faint",
             )}
           />
         </Button>

@@ -11,7 +11,7 @@ export function BranchCompareLoading({ baseRef }: BranchCompareLoadingProps) {
         <LoaderCircle className="size-5 animate-spin text-primary" />
         <p className="flex max-w-full flex-wrap items-center justify-center gap-2 type-meta text-muted-foreground">
           <span>Getting data from</span>
-          <span className="surface-chip inline-flex max-w-[min(28rem,80vw)] items-center gap-1.5 px-2.5 py-1 font-medium text-foreground">
+          <span className="surface-chip inline-flex max-w-md items-center gap-1.5 px-2.5 py-1 font-medium text-foreground">
             <GitBranch className="size-3.5 shrink-0 text-muted-foreground" />
             <span className="min-w-0 truncate">{baseRef}</span>
           </span>

@@ -44,7 +44,7 @@ function DialogContent({
         data-slot="dialog-content"
         data-layout={layout}
         className={cn(
-          "group/dialog-content surface-elevated fixed top-1/2 left-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl p-5 outline-none data-[layout=sectioned]:flex data-[layout=sectioned]:flex-col data-[layout=sectioned]:gap-0 data-[layout=sectioned]:p-0 transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none",
+          "group/dialog-content surface-elevated fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl p-5 outline-none data-[layout=sectioned]:flex data-[layout=sectioned]:flex-col data-[layout=sectioned]:gap-0 data-[layout=sectioned]:max-h-dialog data-[layout=sectioned]:overflow-hidden data-[layout=sectioned]:p-0 transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none",
           className,
         )}
         {...props}

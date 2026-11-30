@@ -76,7 +76,7 @@ function BranchBadge({
   copyLabel?: string
 }) {
   const badgeClassName =
-    "inline-flex h-6 max-w-full items-center gap-1.5 rounded-sm border border-border/70 bg-muted/35 px-2 align-baseline type-mono-meta font-medium text-foreground/86"
+    "inline-flex h-6 max-w-full items-center gap-1.5 rounded-sm border border-border/70 bg-muted/35 px-2 align-baseline type-mono-meta font-medium text-foreground-secondary"
 
   if (!branchName) {
     return (
@@ -158,14 +158,14 @@ export function PullRequestHeader({
 
           <div className="mt-2 flex min-w-0 max-w-full items-center gap-x-1.5 overflow-hidden whitespace-nowrap type-meta leading-6 text-muted-foreground">
             <span className="shrink-0">
-              <span className="font-medium text-foreground/88">{authorLabel}</span> wants to merge{" "}
-              {commitsLabel} into
+              <span className="font-medium text-foreground-secondary">{authorLabel}</span> wants to
+              merge {commitsLabel} into
             </span>
             <BranchBadge className="shrink-0">{detail.base.refName}</BranchBadge>
             <span className="shrink-0">from</span>
             <BranchBadge
               branchName={detail.head.refName}
-              className="min-w-0 max-w-[min(34rem,100%)] shrink"
+              className="min-w-0 max-w-lg shrink"
               copyLabel="Copy source branch name"
             >
               {detail.head.refName}
@@ -173,7 +173,7 @@ export function PullRequestHeader({
           </div>
 
           {metaParts.length > 0 ? (
-            <p className="mt-2 type-meta leading-6 text-muted-foreground/72">
+            <p className="mt-2 type-meta leading-6 text-foreground-faint">
               {metaParts.join(" · ")}
             </p>
           ) : null}

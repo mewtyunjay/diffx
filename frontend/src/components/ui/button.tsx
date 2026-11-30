@@ -22,7 +22,7 @@ const buttonVariants = cva(
           "text-muted-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         "destructive-ghost": "text-destructive hover:bg-destructive/10 hover:text-destructive",
         row: "w-full min-w-0 justify-start rounded-md border-0 text-left font-normal whitespace-normal hover:bg-surface-sidebar-hover focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 aria-[current=true]:bg-primary-soft aria-[current=true]:text-sidebar-foreground",
-        chip: "rounded-sm border-border/70 bg-muted/35 type-mono-meta text-foreground/86 hover:border-primary/35 hover:bg-primary-soft hover:text-primary",
+        chip: "rounded-sm border-border/70 bg-muted/35 type-mono-meta text-foreground-secondary hover:border-primary/35 hover:bg-primary-soft hover:text-primary",
         picker:
           "surface-field-quiet interactive-soft justify-between text-left text-foreground hover:bg-muted/80",
         "sidebar-picker":

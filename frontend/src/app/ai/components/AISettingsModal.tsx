@@ -6,6 +6,7 @@ import { AI_PROVIDER_IDS, AI_PROVIDER_LABELS, type AIProviderID } from "@/app/ai
 import type { UseDiffViewerPreferencesResult } from "@/app/diff-viewer/useDiffViewerPreferences"
 import type { DiffDetailMode, DiffViewMode } from "@/app/diff-viewer/preferences"
 import { Button } from "@/components/ui/button"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import {
   Dialog,
   DialogContent,
@@ -31,9 +32,6 @@ const DIFF_DETAIL_MODE_OPTIONS: Array<{ value: DiffDetailMode; label: string }> 
   { value: "stacked", label: "Stacked" },
   { value: "fullFile", label: "Full file" },
 ]
-
-const settingsSelectClassName =
-  "h-9 w-full rounded-md border border-border/70 bg-background/85 px-3 text-sm text-foreground outline-none ring-0 transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-70"
 
 export function AISettingsModal({
   open,
@@ -95,10 +93,7 @@ export function AISettingsModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        layout="sectioned"
-        className="max-h-[80vh] w-[min(92vw,36rem)] overflow-hidden"
-      >
+      <DialogContent layout="sectioned">
         <DialogHeader>
           <DialogTitle>Settings</DialogTitle>
           <DialogDescription>Configure diff viewer and AI defaults.</DialogDescription>
@@ -131,21 +126,20 @@ export function AISettingsModal({
                 <label htmlFor="diff-view-mode-select" className="type-meta text-muted-foreground">
                   View
                 </label>
-                <select
+                <NativeSelect
                   id="diff-view-mode-select"
                   value={draftPreferences.viewMode}
                   disabled={isDiffViewerSelectDisabled}
                   onChange={(event) => {
                     setDraftViewMode(event.target.value as DiffViewMode)
                   }}
-                  className={settingsSelectClassName}
                 >
                   {DIFF_VIEW_MODE_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
+                    <NativeSelectOption key={option.value} value={option.value}>
                       {option.label}
-                    </option>
+                    </NativeSelectOption>
                   ))}
-                </select>
+                </NativeSelect>
               </div>
 
               <div className="space-y-2">
@@ -155,21 +149,20 @@ export function AISettingsModal({
                 >
                   Context
                 </label>
-                <select
+                <NativeSelect
                   id="diff-detail-mode-select"
                   value={draftPreferences.diffDetailMode}
                   disabled={isDiffViewerSelectDisabled}
                   onChange={(event) => {
                     setDraftDiffDetailMode(event.target.value as DiffDetailMode)
                   }}
-                  className={settingsSelectClassName}
                 >
                   {DIFF_DETAIL_MODE_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
+                    <NativeSelectOption key={option.value} value={option.value}>
                       {option.label}
-                    </option>
+                    </NativeSelectOption>
                   ))}
-                </select>
+                </NativeSelect>
               </div>
             </div>
 
@@ -204,7 +197,7 @@ export function AISettingsModal({
               <label htmlFor="commit-provider-select" className="type-meta text-muted-foreground">
                 Provider
               </label>
-              <select
+              <NativeSelect
                 id="commit-provider-select"
                 value={selectedProvider}
                 disabled={isSelectDisabled}
@@ -215,20 +208,19 @@ export function AISettingsModal({
                   }
                   setCommitProvider(provider)
                 }}
-                className={settingsSelectClassName}
               >
-                <option value="">Select provider</option>
+                <NativeSelectOption value="">Select provider</NativeSelectOption>
                 {AI_PROVIDER_IDS.map((providerID) => {
                   const agent = agents.find((item) => item.id === providerID)
                   const selectable = agent?.selectable ?? false
                   return (
-                    <option key={providerID} value={providerID} disabled={!selectable}>
+                    <NativeSelectOption key={providerID} value={providerID} disabled={!selectable}>
                       {AI_PROVIDER_LABELS[providerID]}
                       {!selectable ? " (Unavailable)" : ""}
-                    </option>
+                    </NativeSelectOption>
                   )
                 })}
-              </select>
+              </NativeSelect>
               <p className="type-meta text-muted-foreground">
                 {selectableProviderCount > 0
                   ? `${selectableProviderCount} headless provider${selectableProviderCount === 1 ? "" : "s"} available.`

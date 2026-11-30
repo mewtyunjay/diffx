@@ -97,7 +97,7 @@ export function SiteHeader({
   const sendButton = getSendButtonContents(sendState)
 
   return (
-    <header className="flex h-(--header-height) shrink-0 items-center border-b bg-background/80 backdrop-blur transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
+    <header className="flex h-(--header-height) shrink-0 items-center border-b bg-background/80 backdrop-blur">
       <div className="flex w-full items-center justify-between gap-4 px-6">
         <div className="flex min-w-0 items-center gap-3">
           <Tooltip>

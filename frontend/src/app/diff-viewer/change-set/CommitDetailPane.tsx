@@ -102,7 +102,7 @@ function CommitPaneMessage({
   return (
     <div className="flex h-full min-h-0 items-center justify-center bg-background px-6">
       <div className="flex max-w-sm flex-col items-center text-center">
-        <Icon className="mb-3 size-6 text-muted-foreground/70" />
+        <Icon className="mb-3 size-6 text-foreground-faint" />
         <h2 className="type-body font-medium text-foreground">{title}</h2>
         <p className="mt-1 type-meta leading-5 text-muted-foreground">{description}</p>
       </div>
@@ -113,7 +113,7 @@ function CommitPaneMessage({
 function CommitFact({ Icon, label, value, isMono = false }: CommitFactProps) {
   return (
     <div className="min-w-0 rounded-md border border-border/65 bg-muted/28 px-3 py-2">
-      <div className="mb-1 flex items-center gap-1.5 text-muted-foreground/70">
+      <div className="mb-1 flex items-center gap-1.5 text-foreground-faint">
         <Icon className="size-3.5" />
         <span className="type-section-label">{label}</span>
       </div>
@@ -222,7 +222,7 @@ export function CommitDetailPane({
             />
           </div>
 
-          <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2">
+          <div className="mt-4 grid grid-cols-tiles gap-2">
             <CommitFact
               Icon={UserRound}
               label="Author"

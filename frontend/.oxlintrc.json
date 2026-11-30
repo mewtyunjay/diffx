@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "react", "import", "jsx-a11y"],
-  "jsPlugins": ["@shadcn/lint"],
+  "jsPlugins": ["@shadcn/lint", "./lint/design.js"],
   "settings": {
     "shadcn": {
       "ui": "@/components/ui"
@@ -15,6 +15,21 @@
     "react/exhaustive-deps": "warn",
     // Toolbars and live regions need their ARIA role; no native tag fits them.
     "jsx-a11y/prefer-tag-over-role": "off",
+    // These primitives render labelable native controls.
+    "jsx-a11y/label-has-associated-control": [
+      "error",
+      {
+        "controlComponents": [
+          "Input",
+          "Textarea",
+          "Checkbox",
+          "NativeSelect",
+          "InputGroupInput",
+          "InputGroupTextarea"
+        ],
+        "depth": 3
+      }
+    ],
     // Vite ?worker modules have a synthetic default export; TypeScript checks the rest.
     "import/default": "off",
     // ponytail: 8 existing effects sync state from props; warn until they are refactored.
@@ -22,8 +37,8 @@
 
     // DESIGN.md: role tokens only, the spacing/type scale only, primitives own their styling.
     "shadcn/no-raw-colors": ["error", { "scanAllStrings": true }],
-    // Layout sizes (w-[34rem], max-h-[calc(...)]) and transition property lists are allowed.
-    "shadcn/no-arbitrary-values": ["error", { "allow": ["layout", "transition-[*]"] }],
+    "diffx-design/no-text-shade": "error",
+    "shadcn/no-arbitrary-values": "error",
     "shadcn/no-restyle": ["error", { "allow": ["layout"] }],
     // diff-* classes are plain CSS in components/diff/diff-pane-theme.css.
     "shadcn/no-unknown-classes": ["error", { "allow": ["diff-*"] }],
@@ -36,12 +51,27 @@
           {
             "element": "button",
             "message": "Use Button from @/components/ui/button with a variant and size."
-          }
+          },
+          {
+            "element": "input",
+            "message": "Use Input, InputGroupInput or Checkbox from @/components/ui."
+          },
+          {
+            "element": "textarea",
+            "message": "Use Textarea or InputGroupTextarea from @/components/ui."
+          },
+          { "element": "select", "message": "Use NativeSelect from @/components/ui/native-select." }
         ]
       }
     ]
   },
   "overrides": [
+    {
+      "files": ["lint/**"],
+      "rules": {
+        "shadcn/no-raw-colors": "off"
+      }
+    },
     {
       "files": ["src/components/ui/**"],
       "rules": {
@@ -53,6 +83,7 @@
     {
       // Diff pane controls are styled by diff-pane-theme.css, outside Tailwind.
       "files": [
+        "src/components/diff/DiffCommentDraft.tsx",
         "src/components/diff/DiffPaneRenderer.tsx",
         "src/components/diff/DiffSavedComment.tsx",
         "src/components/diff/MergeConflictPane.tsx"

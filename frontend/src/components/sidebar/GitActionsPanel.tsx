@@ -4,6 +4,7 @@ import { ChevronDown, LoaderCircle, Sparkles } from "lucide-react"
 import type { BranchOption, ChangedFileItem, ComparisonMode } from "@/git/types"
 import { CheckoutBranchPicker } from "@/components/sidebar/CheckoutBranchPicker"
 import { Button } from "@/components/ui/button"
+import { InputGroup, InputGroupAddon, InputGroupTextarea } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
 import { ButtonGroup } from "@/components/ui/button-group"
 import {
@@ -194,7 +195,7 @@ export function GitActionsPanel({
             </p>
           </div>
           {!canUseGitActions ? (
-            <p className="mt-1 truncate type-meta text-sidebar-foreground/65">
+            <p className="mt-1 truncate type-meta text-muted-foreground">
               Switch to HEAD to commit or push.
             </p>
           ) : null}
@@ -202,43 +203,44 @@ export function GitActionsPanel({
 
         {canUseGitActions ? (
           <div className="space-y-2">
-            <div className="relative">
-              <textarea
+            <InputGroup surface="sidebar">
+              <InputGroupTextarea
                 ref={commitMessageRef}
                 value={commitMessage}
                 onChange={(event) => onCommitMessageChange(event.target.value)}
                 onKeyDown={handleCommitMessageKeyDown}
                 placeholder="Commit message..."
-                className="surface-sidebar-field focus-ring-default min-h-14 w-full resize-y px-2.5 py-1.5 pr-8 type-meta text-sidebar-foreground placeholder:text-sidebar-foreground/40"
               />
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <span className="absolute top-1.5 right-1.5 inline-flex">
-                      <Button
-                        type="button"
-                        size="icon-xs"
-                        variant="outline"
-                        aria-label="Generate commit message"
-                        aria-description={commitSuggestionUnavailable}
-                        disabled={!canTriggerSuggestCommit}
-                        onClick={onSuggestCommitMessage}
-                      >
-                        {isSuggestCommitPending ? (
-                          <LoaderCircle className="size-3 animate-spin" />
-                        ) : (
-                          <Sparkles className="size-3" />
-                        )}
-                        <span className="sr-only">Generate commit message</span>
-                      </Button>
-                    </span>
-                  }
-                />
-                <TooltipContent side="top" sideOffset={6}>
-                  {commitSuggestionUnavailable ?? "Generate commit message"}
-                </TooltipContent>
-              </Tooltip>
-            </div>
+              <InputGroupAddon align="inline-end">
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <span className="inline-flex">
+                        <Button
+                          type="button"
+                          size="icon-xs"
+                          variant="outline"
+                          aria-label="Generate commit message"
+                          aria-description={commitSuggestionUnavailable}
+                          disabled={!canTriggerSuggestCommit}
+                          onClick={onSuggestCommitMessage}
+                        >
+                          {isSuggestCommitPending ? (
+                            <LoaderCircle className="size-3 animate-spin" />
+                          ) : (
+                            <Sparkles className="size-3" />
+                          )}
+                          <span className="sr-only">Generate commit message</span>
+                        </Button>
+                      </span>
+                    }
+                  />
+                  <TooltipContent side="top" sideOffset={6}>
+                    {commitSuggestionUnavailable ?? "Generate commit message"}
+                  </TooltipContent>
+                </Tooltip>
+              </InputGroupAddon>
+            </InputGroup>
             <div className="flex items-center gap-2">
               <Tooltip>
                 <TooltipTrigger

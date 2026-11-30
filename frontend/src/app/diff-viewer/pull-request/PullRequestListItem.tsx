@@ -64,29 +64,29 @@ export function PullRequestListItem({
       <span className="flex min-w-0 items-start gap-2">
         <StatusIcon
           className={cn(
-            "mt-0.5 size-3.5 shrink-0 text-sidebar-primary/70",
+            "mt-0.5 size-3.5 shrink-0 text-sidebar-primary-muted",
             isActive && "text-sidebar-primary",
           )}
         />
         <span className="min-w-0 flex-1">
           <span
             className={cn(
-              "block truncate type-meta font-medium text-sidebar-foreground/88",
+              "block truncate type-meta font-medium text-foreground-secondary",
               isActive && "text-sidebar-foreground",
             )}
             title={pr.title}
           >
             {pr.title}
           </span>
-          <span className="mt-1 flex min-w-0 items-center gap-1.5 type-mono-meta text-sidebar-foreground/45">
-            <span className="shrink-0 text-sidebar-primary/70">#{pr.number}</span>
+          <span className="mt-1 flex min-w-0 items-center gap-1.5 type-mono-meta text-foreground-faint">
+            <span className="shrink-0 text-sidebar-primary-muted">#{pr.number}</span>
             <span className="truncate" title={branchLabel}>
               {branchLabel}
             </span>
           </span>
         </span>
         {formattedDate ? (
-          <span className="shrink-0 pt-0.5 type-mono-meta text-sidebar-foreground/38">
+          <span className="shrink-0 pt-0.5 type-mono-meta text-foreground-faint">
             {formattedDate}
           </span>
         ) : null}

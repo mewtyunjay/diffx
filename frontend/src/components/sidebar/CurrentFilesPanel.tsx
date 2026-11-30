@@ -6,6 +6,7 @@ import { SidebarFileTree } from "@/components/file-tree/SidebarFileTree"
 import { fileStatusIndicatorClassNames } from "@/components/file-tree/status-indicator"
 import type { SidebarTreeFolderNode } from "@/components/file-tree/tree-model"
 import { Button } from "@/components/ui/button"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { SidebarPanelStickyHeader } from "@/components/sidebar/SidebarPanelStickyHeader"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
@@ -99,7 +100,7 @@ function CurrentFilesPanelControls({
   return (
     <SidebarPanelStickyHeader showDivider={hasScrolledFiles}>
       <div className="flex items-center justify-between gap-2 px-1">
-        <p className="whitespace-nowrap type-meta font-medium text-sidebar-foreground/72">
+        <p className="whitespace-nowrap type-meta font-medium text-muted-foreground">
           {visibleFileCountLabel}
         </p>
         <div className="flex shrink-0 items-center gap-1">
@@ -132,7 +133,7 @@ function CurrentFilesPanelControls({
               type="button"
               size="xs"
               variant="outline"
-              className="min-w-[5.75rem]"
+              className="min-w-23"
               disabled={bulkActionDisabled}
               onClick={onBulkAction}
             >
@@ -141,9 +142,11 @@ function CurrentFilesPanelControls({
           ) : null}
         </div>
       </div>
-      <div className="relative mt-2">
-        <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-sidebar-foreground/45" />
-        <input
+      <InputGroup surface="sidebar" className="mt-2">
+        <InputGroupAddon>
+          <Search />
+        </InputGroupAddon>
+        <InputGroupInput
           ref={searchInputRef}
           type="search"
           value={searchQuery}
@@ -163,23 +166,23 @@ function CurrentFilesPanelControls({
           }}
           placeholder="Search files"
           aria-label="Search changed files"
-          className="h-8 w-full rounded-md border border-sidebar-border/70 bg-sidebar/70 pl-7 pr-7 type-meta text-sidebar-foreground outline-none transition-colors placeholder:text-sidebar-foreground/45 focus:border-sidebar-ring/70 focus:bg-sidebar"
         />
         {searchQuery ? (
-          <Button
-            variant="quiet"
-            size="icon-2xs"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2"
-            aria-label="Clear file search"
-            onClick={() => {
-              onSearchQueryChange("")
-              searchInputRef.current?.focus()
-            }}
-          >
-            <X className="size-3.5" />
-          </Button>
+          <InputGroupAddon align="inline-end">
+            <Button
+              variant="quiet"
+              size="icon-2xs"
+              aria-label="Clear file search"
+              onClick={() => {
+                onSearchQueryChange("")
+                searchInputRef.current?.focus()
+              }}
+            >
+              <X className="size-3.5" />
+            </Button>
+          </InputGroupAddon>
         ) : null}
-      </div>
+      </InputGroup>
     </SidebarPanelStickyHeader>
   )
 }

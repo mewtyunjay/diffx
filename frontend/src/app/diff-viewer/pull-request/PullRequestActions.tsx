@@ -17,6 +17,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { toast } from "@/components/ui/sonner"
+import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
 type PullRequestActionsProps = {
@@ -128,11 +129,10 @@ export function PullRequestActions({
             <DialogFact label="Review" value={detail.reviews.decision || "No decision"} />
           </div>
           <label className="grid gap-1.5">
-            <span className="type-section-label text-muted-foreground/70">Approval body</span>
-            <textarea
+            <span className="type-section-label text-foreground-faint">Approval body</span>
+            <Textarea
               value={approvalBody}
               onChange={(event) => setApprovalBody(event.target.value)}
-              className="min-h-20 resize-y rounded-md border border-border bg-background px-3 py-2 type-meta text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             />
           </label>
           <div className="flex justify-end gap-2">
@@ -184,7 +184,7 @@ export function PullRequestActions({
           </div>
           {detail.merge.allowedMethods.length > 1 ? (
             <div className="grid gap-1.5">
-              <p className="type-section-label text-muted-foreground/70">Merge method</p>
+              <p className="type-section-label text-foreground-faint">Merge method</p>
               <div className="surface-field flex flex-wrap items-center gap-0.5 p-0.5">
                 {detail.merge.allowedMethods.map((method) => {
                   const isActive = method === selectedMergeMethod
