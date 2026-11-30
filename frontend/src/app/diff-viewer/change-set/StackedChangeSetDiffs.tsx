@@ -9,6 +9,7 @@ import {
   StackedDiffFileHeader,
   StackedDiffFileStatus,
 } from "@/app/diff-viewer/change-set/StackedDiffFileSection"
+import { Button } from "@/components/ui/button"
 import "@/components/diff/diff-pane-theme.css"
 
 type StackedChangeSetDiffsProps = {
@@ -54,6 +55,19 @@ function StackedDiffViewer({
     )
   }, [])
 
+  const collapseAllFiles = useCallback(() => {
+    setReviewedFiles((current) => {
+      const next = new Map(current)
+      for (const { path } of files) {
+        const state = current.get(path) ?? INITIAL_REVIEW_STATE
+        if (!state.collapsed) {
+          next.set(path, { ...state, collapsed: true })
+        }
+      }
+      return next
+    })
+  }, [files])
+
   const items = useMemo<CodeViewItem<undefined>[]>(
     () =>
       files.map((file) => {
@@ -73,6 +87,8 @@ function StackedDiffViewer({
     [files, diffStates, reviewedFiles],
   )
 
+  const canCollapseFiles = items.some((item) => !item.collapsed)
+
   const options = useMemo(
     () => ({
       stickyHeaders: true,
@@ -84,7 +100,8 @@ function StackedDiffViewer({
       expansionLineCount: 20,
       maxLineDiffLength: 300,
       layout: { paddingTop: 0, paddingBottom: 0, gap: 0 },
-      itemMetrics: { lineHeight: 21, diffHeaderHeight: 37 },
+      // The file header is a 20px control, 16px padding, and two borders.
+      itemMetrics: { lineHeight: 21, diffHeaderHeight: 38 },
     }),
     [expandAll, viewMode],
   )
@@ -97,10 +114,22 @@ function StackedDiffViewer({
           <div className="flex min-h-64 items-center justify-center px-6 text-center type-meta text-muted-foreground">
             No changed files.
           </div>
-        ) : null}
+        ) : (
+          <div className="flex justify-end border-b border-border/60 px-4 py-2">
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              disabled={!canCollapseFiles}
+              onClick={collapseAllFiles}
+            >
+              Collapse all files
+            </Button>
+          </div>
+        )}
       </>
     ),
-    [files.length, header],
+    [canCollapseFiles, collapseAllFiles, files.length, header],
   )
 
   const renderFileHeader = useCallback(
