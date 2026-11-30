@@ -285,7 +285,7 @@ export function GitActionsPanel({
                     <Kbd keys={SHORTCUTS.pushBranch.keys} />
                   </TooltipContent>
                 </Tooltip>
-                <DropdownMenu>
+                <DropdownMenu modal={false}>
                   <DropdownMenuTrigger
                     render={
                       <Button

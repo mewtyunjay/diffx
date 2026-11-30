@@ -70,6 +70,7 @@ type CurrentFilesPanelControlsProps = {
   areAllFoldersExpanded: boolean
   bulkActionDisabled: boolean
   bulkActionLabel: string
+  isBulkStagePending: boolean
   folderToggleLabel: string
   hasExpandableFolders: boolean
   hasScrolledFiles: boolean
@@ -86,6 +87,7 @@ function CurrentFilesPanelControls({
   areAllFoldersExpanded,
   bulkActionDisabled,
   bulkActionLabel,
+  isBulkStagePending,
   folderToggleLabel,
   hasExpandableFolders,
   hasScrolledFiles,
@@ -135,6 +137,7 @@ function CurrentFilesPanelControls({
               variant="outline"
               className="min-w-23"
               disabled={bulkActionDisabled}
+              aria-busy={isBulkStagePending}
               onClick={onBulkAction}
             >
               {bulkActionLabel}
@@ -258,6 +261,7 @@ export function CurrentFilesPanel({
         areAllFoldersExpanded={areAllFoldersExpanded}
         bulkActionDisabled={bulkActionDisabled}
         bulkActionLabel={bulkActionLabel}
+        isBulkStagePending={isBulkStagePending}
         folderToggleLabel={folderToggleLabel}
         hasExpandableFolders={hasExpandableFolders}
         hasScrolledFiles={hasScrolledFiles}

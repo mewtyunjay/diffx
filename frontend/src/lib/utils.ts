@@ -6,7 +6,7 @@ export const cn = createCn<"type-scale">({
       "type-scale": [{ type: ["title", "label", "body", "caption", "code"] }],
     },
     conflictingClassGroups: {
-      "type-scale": ["font-size", "leading", "tracking", "font-weight", "font-family"],
+      "type-scale": ["font-size", "leading", "tracking", "font-weight"],
       "font-size": ["type-scale"],
     },
   },
