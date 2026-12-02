@@ -125,7 +125,7 @@ You need the Go version in [`go.mod`](go.mod), Bun 1.4.4 or later, and Git. Run 
 
 | Command | What it does |
 | --- | --- |
-| `make dev` | Serve the API and Vite with hot reload (`go run ./cmd/diffx --dev`) |
+| `make dev` | Serve the API and the Bun frontend dev server with hot reload (`go run ./cmd/diffx --dev`) |
 | `go run ./cmd/diffx [path]` | Serve the built frontend and API, optionally scoped to a folder |
 | `make check` | Run all frontend (`bun fmt --check`, `bun lint`, `bun check -b`, `bun test`) and Go (`gofmt`, `go vet`, `go test -race`) checks in parallel |
 | `make check-frontend` / `make check-go` | Run the checks for one stack |

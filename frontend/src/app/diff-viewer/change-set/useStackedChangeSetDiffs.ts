@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 
 import type { ChangeSetFileDiffLoader } from "@/app/diff-viewer/change-set/types"
 import type { PreparedFileDiffResult } from "@/diffs/create"
-import { prepareFileDiffAsync } from "@/diffs/createAsync"
+import { prepareFileDiff } from "@/diffs/create.parser"
 import type { ChangedFileItem } from "@/git/types"
 
 export type StackedDiffState =
@@ -34,7 +34,7 @@ export function useStackedChangeSetDiffs(loadFileDiff: ChangeSetFileDiffLoader) 
       requests.set(path, controller)
 
       void loadFileDiff(file, controller.signal)
-        .then((result) => (controller.signal.aborted ? null : prepareFileDiffAsync(result)))
+        .then((result) => (controller.signal.aborted ? null : prepareFileDiff(result)))
         .then((diff) => {
           if (diff && !controller.signal.aborted) {
             setDiffStates((current) => new Map(current).set(path, { status: "loaded", diff }))

@@ -7,3 +7,7 @@ semi = false
 [lint.rules]
 "react-hooks/hooks" = "error"
 "react-hooks/exhaustive-deps" = "warn"
+
+[run]
+# Run node-shebang bins such as tailwindcss on Bun, so Node is never required.
+bun = true

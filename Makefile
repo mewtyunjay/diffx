@@ -11,7 +11,7 @@ help:
 	@echo "  make fmt              Format frontend (bun fmt) and Go (gofmt)"
 	@echo "  make build            Build embedded frontend and native ./diffx binary"
 	@echo "  make install          Build and atomically install diffx to $(INSTALL_DIR)/diffx"
-	@echo "  make dev              Run diffx with Vite hot reload (--dev)"
+	@echo "  make dev              Run diffx with Bun hot reload (--dev)"
 	@echo "  make release-patch    Tag and push next patch release (runs checks first)"
 	@echo "  make release-minor    Tag and push next minor release (runs checks first)"
 	@echo "  make release-major    Tag and push next major release (runs checks first)"

@@ -2,7 +2,7 @@ package frontend
 
 import "embed"
 
-// Dist contains the Vite production build output served by the Go binary.
+// Dist contains the Bun production build output served by the Go binary.
 //
 //go:generate bun install --frozen-lockfile
 //go:generate bun run build

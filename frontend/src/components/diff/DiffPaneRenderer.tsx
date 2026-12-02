@@ -22,6 +22,7 @@ import {
   type RenderablePreparedDiff,
 } from "@/components/diff/hunk-action-overlays"
 import type { HunkActionInput } from "@/git/types"
+import { diffHighlighterOptions } from "@/components/diff/highlighter-options"
 import "@/components/diff/diff-pane-theme.css"
 
 const DIFF_EXPANSION_LINE_COUNT = 20
@@ -155,6 +156,7 @@ function DiffPaneRenderer({
 
   const options = useMemo<NonNullable<DiffCodeViewProps["options"]>>(
     () => ({
+      ...diffHighlighterOptions,
       diffStyle: viewMode,
       diffIndicators: "bars" as const,
       enableGutterUtility: true,
