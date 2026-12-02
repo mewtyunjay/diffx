@@ -39,7 +39,7 @@ Use the Go version in [go.mod](go.mod), Bun (v1.4.4+), and Git. Run commands fro
 - Diffx reuses a reachable frontend dev server on port `5173` (it probes `/__diffx_dev`). Before checking a UI change or capturing screenshots, verify that port `5173` is serving the intended worktree. Changing the Go port leaves the dev server port at `5173`.
 
 ## Coding Style & Naming Conventions
-Frontend code uses TypeScript, JSX, and Bun's native formatter/linter configured in `frontend/bunfig.toml` (2-space indentation, no semicolons, 100-char print width). Use PascalCase for React components (`SiteHeader.tsx`) and camelCase for helpers. Keep feature code near its UI entrypoint and prefer `@/` imports inside the frontend.
+Frontend code uses TypeScript, JSX, Bun's native formatter configured in `frontend/bunfig.toml` (2-space indentation, no semicolons, 100-char print width), and Bun's built-in linter configured in `frontend/.oxlintrc.json` (Bun reads the oxlint config format; no oxlint dependency). Use PascalCase for React components (`SiteHeader.tsx`) and camelCase for helpers. Keep feature code near its UI entrypoint and prefer `@/` imports inside the frontend.
 
 Go code should stay `gofmt`-formatted, use standard mixedCaps names, and keep handlers small and explicit.
 

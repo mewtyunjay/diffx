@@ -11,4 +11,4 @@ const server = Bun.serve({
   development: { hmr: true, console: true },
 })
 
-console.log(`diffx frontend dev server: ${server.url}`)
+console.log(`diffx frontend dev server: ${server.url.href}`)
