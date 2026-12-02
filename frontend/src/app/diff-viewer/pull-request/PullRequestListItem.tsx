@@ -1,6 +1,8 @@
 import { GitMerge, GitPullRequest, GitPullRequestClosed } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import type { PullRequestListItem as PullRequestListItemType } from "@/git/types"
+import { StatusPill, type StatusTone } from "@/components/ui/status-pill"
 import { cn } from "@/lib/utils"
 
 type PullRequestListItemProps = {
@@ -23,52 +25,17 @@ function formatUpdatedDate(value: string) {
   return compactDateFormatter.format(date)
 }
 
-function statusLabel(pr: PullRequestListItemType) {
-  if (pr.state === "MERGED") return "Merged"
-  if (pr.state === "CLOSED") return "Closed"
-  if (pr.isDraft) {
-    return "Draft"
-  }
-  if (pr.reviewDecision === "APPROVED") {
-    return "Approved"
-  }
-  if (pr.reviewDecision === "CHANGES_REQUESTED") {
-    return "Changes"
-  }
-  if (pr.reviewDecision === "REVIEW_REQUIRED") {
-    return "Review"
-  }
-  if (pr.checkConclusion === "success") {
-    return "Checks"
-  }
-  if (pr.checkConclusion === "failure") {
-    return "Failing"
-  }
-  if (pr.checkConclusion === "pending") {
-    return "Pending"
-  }
-
-  return "Open"
-}
-
-function statusClassName(pr: PullRequestListItemType) {
-  if (pr.state === "MERGED") return "border-violet-500/25 bg-violet-500/10 text-violet-300"
-  if (pr.state === "CLOSED")
-    return "border-sidebar-border bg-sidebar-accent/45 text-sidebar-foreground/72"
-  if (pr.isDraft) {
-    return "border-sidebar-border bg-sidebar-accent/55 text-sidebar-foreground/62"
-  }
-  if (pr.reviewDecision === "APPROVED" || pr.checkConclusion === "success") {
-    return "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
-  }
-  if (pr.reviewDecision === "CHANGES_REQUESTED" || pr.checkConclusion === "failure") {
-    return "border-rose-500/25 bg-rose-500/10 text-rose-300"
-  }
-  if (pr.reviewDecision === "REVIEW_REQUIRED" || pr.checkConclusion === "pending") {
-    return "border-amber-500/25 bg-amber-500/10 text-amber-300"
-  }
-
-  return "border-sidebar-border bg-sidebar-accent/45 text-sidebar-foreground/72"
+function pullRequestStatus(pr: PullRequestListItemType): { label: string; tone: StatusTone } {
+  if (pr.state === "MERGED") return { label: "Merged", tone: "merged" }
+  if (pr.state === "CLOSED") return { label: "Closed", tone: "danger" }
+  if (pr.isDraft) return { label: "Draft", tone: "neutral" }
+  if (pr.reviewDecision === "APPROVED") return { label: "Approved", tone: "success" }
+  if (pr.reviewDecision === "CHANGES_REQUESTED") return { label: "Changes", tone: "danger" }
+  if (pr.reviewDecision === "REVIEW_REQUIRED") return { label: "Review", tone: "warning" }
+  if (pr.checkConclusion === "success") return { label: "Checks", tone: "success" }
+  if (pr.checkConclusion === "failure") return { label: "Failing", tone: "danger" }
+  if (pr.checkConclusion === "pending") return { label: "Pending", tone: "warning" }
+  return { label: "Open", tone: "neutral" }
 }
 
 export function PullRequestListItem({
@@ -82,75 +49,62 @@ export function PullRequestListItem({
       ? null
       : `${pr.changedFilesCount} ${pr.changedFilesCount === 1 ? "file" : "files"}`
   const branchLabel = `${pr.headRefName} -> ${pr.baseRefName}`
+  const status = pullRequestStatus(pr)
   const StatusIcon =
     pr.state === "MERGED" ? GitMerge : pr.state === "CLOSED" ? GitPullRequestClosed : GitPullRequest
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="row"
+      size="row"
       aria-current={isActive ? "true" : undefined}
-      className={cn(
-        "flex w-full min-w-0 flex-col rounded-md px-1.5 py-2 text-left transition-colors hover:bg-[var(--surface-sidebar-hover)] focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 focus-visible:outline-none",
-        isActive &&
-          "bg-[var(--surface-selected)] text-sidebar-foreground hover:bg-[var(--surface-selected)]",
-      )}
+      className="flex-col items-stretch"
       onClick={() => onSelectPullRequest(pr)}
     >
       <span className="flex min-w-0 items-start gap-2">
         <StatusIcon
           className={cn(
-            "mt-0.5 size-3.5 shrink-0 text-sidebar-primary/70",
+            "mt-0.5 size-3.5 shrink-0 text-sidebar-primary-muted",
             isActive && "text-sidebar-primary",
           )}
         />
         <span className="min-w-0 flex-1">
           <span
             className={cn(
-              "block truncate type-meta font-medium text-sidebar-foreground/88",
+              "block truncate type-label text-foreground-secondary",
               isActive && "text-sidebar-foreground",
             )}
             title={pr.title}
           >
             {pr.title}
           </span>
-          <span className="mt-1 flex min-w-0 items-center gap-1.5 type-mono-meta text-sidebar-foreground/45">
-            <span className="shrink-0 text-sidebar-primary/70">#{pr.number}</span>
+          <span className="mt-1 flex min-w-0 items-center gap-1.5 type-code text-foreground-faint">
+            <span className="shrink-0 text-sidebar-primary-muted">#{pr.number}</span>
             <span className="truncate" title={branchLabel}>
               {branchLabel}
             </span>
           </span>
         </span>
         {formattedDate ? (
-          <span className="shrink-0 pt-0.5 type-mono-meta text-sidebar-foreground/38">
-            {formattedDate}
-          </span>
+          <span className="shrink-0 pt-0.5 type-code text-foreground-faint">{formattedDate}</span>
         ) : null}
       </span>
 
-      <span className="mt-2 flex min-w-0 flex-wrap items-center gap-1">
-        <span
-          className={cn(
-            "inline-flex h-5 max-w-full items-center rounded-sm border px-1.5 type-meta font-medium",
-            statusClassName(pr),
-          )}
-        >
-          {statusLabel(pr)}
-        </span>
+      <span className="flex min-w-0 flex-wrap items-center gap-1">
+        <StatusPill tone={status.tone} size="sm">
+          {status.label}
+        </StatusPill>
         {fileCountLabel ? (
-          <span className="inline-flex h-5 max-w-full items-center rounded-sm border border-sidebar-border bg-sidebar-accent/35 px-1.5 type-meta text-sidebar-foreground/62">
+          <StatusPill size="sm" emphasis="meta">
             {fileCountLabel}
-          </span>
+          </StatusPill>
         ) : null}
         {pr.labels.slice(0, 2).map((label) => (
-          <span
-            key={label}
-            className="inline-flex h-5 max-w-24 items-center truncate rounded-sm border border-sidebar-border bg-sidebar-accent/35 px-1.5 type-meta text-sidebar-foreground/62"
-            title={label}
-          >
+          <StatusPill key={label} size="sm" emphasis="meta" className="max-w-24" title={label}>
             {label}
-          </span>
+          </StatusPill>
         ))}
       </span>
-    </button>
+    </Button>
   )
 }

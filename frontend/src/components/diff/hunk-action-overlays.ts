@@ -256,7 +256,7 @@ function createOverlay({
     background: "color-mix(in oklab, var(--popover) 88%, transparent)",
     border: "1px solid color-mix(in oklab, var(--border) 85%, transparent)",
     borderRadius: "8px",
-    boxShadow: "0 8px 24px rgb(0 0 0 / 0.22)",
+    boxShadow: "var(--shadow-floating)",
     color: "var(--foreground)",
     display: "flex",
     fontFamily: "var(--font-sans)",

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, type ReactElement } from "react"
+import { useCallback, useMemo, useRef, type CSSProperties, type ReactElement } from "react"
 import { ChevronDown, ChevronRight, Folder, FolderOpen } from "lucide-react"
 
 import {
@@ -81,10 +81,7 @@ export function SidebarFileTree<T>({
               size={density === "compact" ? "sm" : "default"}
               isActive={isSelected}
               onClick={() => (isFile ? onSelectFile(row.path, row.data) : onToggleFolder(row.path))}
-              className="justify-start gap-2 rounded-md font-normal text-sidebar-foreground/86 transition-colors hover:bg-[var(--surface-sidebar-hover)] data-active:bg-[var(--surface-selected)] data-active:!font-normal data-active:text-sidebar-foreground"
-              style={{
-                paddingLeft: `${2 + row.depth * indent}px`,
-              }}
+              style={{ "--sidebar-menu-indent": `${2 + row.depth * indent}px` } as CSSProperties}
               title={row.path === "." ? "repo root" : row.path}
             >
               {isFile ? (
@@ -99,16 +96,16 @@ export function SidebarFileTree<T>({
                   <span aria-hidden="true" className="size-3.5 shrink-0" />
                 )
               ) : row.isExpanded ? (
-                <ChevronDown className="size-3.5 text-sidebar-foreground/45" />
+                <ChevronDown className="size-3.5 text-foreground-faint" />
               ) : (
-                <ChevronRight className="size-3.5 text-sidebar-foreground/40" />
+                <ChevronRight className="size-3.5 text-foreground-faint" />
               )}
               {isFile ? (
                 <FileTreeFileIcon path={row.path} language={fileLanguage} />
               ) : row.isExpanded ? (
-                <FolderOpen className="size-4 shrink-0 text-sidebar-primary/90" />
+                <FolderOpen className="size-4 shrink-0 text-sidebar-primary" />
               ) : (
-                <Folder className="size-4 shrink-0 text-sidebar-primary/75" />
+                <Folder className="size-4 shrink-0 text-sidebar-primary-muted" />
               )}
               <span className="min-w-0 truncate">{row.name}</span>
             </SidebarMenuButton>

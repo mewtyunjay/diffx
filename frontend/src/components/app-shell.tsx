@@ -12,7 +12,6 @@ export function AppShell({ sidebarContent, header, children }: AppShellProps) {
   return (
     <SidebarProvider
       defaultWidth={288}
-      className="bg-sidebar"
       style={
         {
           "--header-height": "calc(var(--spacing) * 12)",

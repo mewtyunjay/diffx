@@ -1,11 +1,34 @@
 {
-  "plugins": ["typescript", "unicorn", "oxc", "react", "import"],
+  "plugins": ["typescript", "unicorn", "oxc", "react", "import", "jsx-a11y"],
+  "jsPlugins": ["@shadcn/lint", "./lint/design.js"],
+  "settings": {
+    "shadcn": {
+      "ui": "@/components/ui"
+    }
+  },
   "categories": {
     "correctness": "error"
   },
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
+    // Toolbars and live regions need their ARIA role; no native tag fits them.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    // These primitives render labelable native controls.
+    "jsx-a11y/label-has-associated-control": [
+      "error",
+      {
+        "controlComponents": [
+          "Input",
+          "Textarea",
+          "Checkbox",
+          "NativeSelect",
+          "InputGroupInput",
+          "InputGroupTextarea"
+        ],
+        "depth": 3
+      }
+    ],
     // ponytail: 8 existing effects sync state from props; warn until they are refactored.
     "react/set-state-in-effect": "warn",
     "react/no-unstable-nested-components": ["error", { "allowAsProps": true }],
@@ -43,8 +66,79 @@
     "import/no-self-import": "error",
     "array-callback-return": "error",
     "no-promise-executor-return": "error",
-    "eqeqeq": ["error", "always", { "null": "ignore" }]
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+
+    // DESIGN.md: role tokens only, the spacing/type scale only, primitives own their styling.
+    "shadcn/no-raw-colors": ["error", { "scanAllStrings": true }],
+    "diffx-design/no-text-shade": "error",
+    "diffx-design/no-type-override": "error",
+    "shadcn/no-arbitrary-values": "error",
+    "shadcn/no-restyle": ["error", { "allow": ["layout"] }],
+    // diff-* classes are plain CSS in components/diff/diff-pane-theme.css.
+    "shadcn/no-unknown-classes": ["error", { "allow": ["diff-*"] }],
+    "shadcn/no-inline-styles": "error",
+    "shadcn/require-static-classes": "error",
+    "react/forbid-elements": [
+      "error",
+      {
+        "forbid": [
+          {
+            "element": "button",
+            "message": "Use Button from @/components/ui/button with a variant and size."
+          },
+          {
+            "element": "input",
+            "message": "Use Input, InputGroupInput or Checkbox from @/components/ui."
+          },
+          {
+            "element": "textarea",
+            "message": "Use Textarea or InputGroupTextarea from @/components/ui."
+          },
+          { "element": "select", "message": "Use NativeSelect from @/components/ui/native-select." }
+        ]
+      }
+    ]
   },
+  "overrides": [
+    {
+      // Plain-JS lint plugins: the ESLint plugin API is untyped here, so every node is `any`.
+      "files": ["lint/**"],
+      "rules": {
+        "typescript/no-unsafe-assignment": "off",
+        "typescript/no-unsafe-call": "off",
+        "typescript/no-unsafe-member-access": "off"
+      }
+    },
+    {
+      "files": ["lint/**", "src/**/*.test.ts"],
+      "rules": {
+        "diffx-design/no-type-override": "off",
+        "diffx-design/no-text-shade": "off",
+        "shadcn/no-raw-colors": "off"
+      }
+    },
+    {
+      "files": ["src/components/ui/**"],
+      "rules": {
+        "diffx-design/no-type-override": "off",
+        "shadcn/no-restyle": "off",
+        "shadcn/no-arbitrary-values": "off",
+        "react/forbid-elements": "off"
+      }
+    },
+    {
+      // Diff pane controls are styled by diff-pane-theme.css, outside Tailwind.
+      "files": [
+        "src/components/diff/DiffCommentDraft.tsx",
+        "src/components/diff/DiffPaneRenderer.tsx",
+        "src/components/diff/DiffSavedComment.tsx",
+        "src/components/diff/MergeConflictPane.tsx"
+      ],
+      "rules": {
+        "react/forbid-elements": "off"
+      }
+    }
+  ],
   "options": {
     "typeAware": true
   },

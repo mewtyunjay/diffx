@@ -368,12 +368,12 @@ function ShortcutsHelpOverlay() {
         <div className="flex flex-col gap-4 pt-1">
           {grouped.map(([group, shortcuts]) => (
             <div key={group} className="flex flex-col gap-1.5">
-              <p className="type-overline text-muted-foreground">{group}</p>
+              <p className="type-caption uppercase text-muted-foreground">{group}</p>
               <ul className="flex flex-col gap-1">
                 {shortcuts.map((shortcut) => (
                   <li
                     key={shortcut.id}
-                    className="flex items-center justify-between gap-4 rounded-md px-2 py-1.5 type-meta text-foreground"
+                    className="flex items-center justify-between gap-4 rounded-md px-2 py-1.5 type-body text-foreground"
                   >
                     <span>{shortcut.label}</span>
                     <Kbd keys={shortcut.keys} />

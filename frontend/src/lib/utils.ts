@@ -1,6 +1,13 @@
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { createCn } from "cn/config"
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
+export const cn = createCn<"type-scale">({
+  extend: {
+    classGroups: {
+      "type-scale": [{ type: ["title", "label", "body", "caption", "code"] }],
+    },
+    conflictingClassGroups: {
+      "type-scale": ["font-size", "leading", "tracking", "font-weight"],
+      "font-size": ["type-scale"],
+    },
+  },
+})

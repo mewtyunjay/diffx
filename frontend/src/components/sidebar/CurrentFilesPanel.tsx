@@ -6,9 +6,9 @@ import { SidebarFileTree } from "@/components/file-tree/SidebarFileTree"
 import { fileStatusIndicatorClassNames } from "@/components/file-tree/status-indicator"
 import type { SidebarTreeFolderNode } from "@/components/file-tree/tree-model"
 import { Button } from "@/components/ui/button"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { SidebarPanelStickyHeader } from "@/components/sidebar/SidebarPanelStickyHeader"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { cn } from "@/lib/utils"
 
 function isPartiallyStaged(file: ChangedFileItem) {
   return file.hasStagedChanges && file.hasUnstagedChanges
@@ -70,10 +70,10 @@ type CurrentFilesPanelControlsProps = {
   areAllFoldersExpanded: boolean
   bulkActionDisabled: boolean
   bulkActionLabel: string
+  isBulkStagePending: boolean
   folderToggleLabel: string
   hasExpandableFolders: boolean
   hasScrolledFiles: boolean
-  isBulkStagePending: boolean
   searchInputRef: React.RefObject<HTMLInputElement | null>
   searchQuery: string
   showBulkStageActions: boolean
@@ -87,10 +87,10 @@ function CurrentFilesPanelControls({
   areAllFoldersExpanded,
   bulkActionDisabled,
   bulkActionLabel,
+  isBulkStagePending,
   folderToggleLabel,
   hasExpandableFolders,
   hasScrolledFiles,
-  isBulkStagePending,
   searchInputRef,
   searchQuery,
   showBulkStageActions,
@@ -102,7 +102,7 @@ function CurrentFilesPanelControls({
   return (
     <SidebarPanelStickyHeader showDivider={hasScrolledFiles}>
       <div className="flex items-center justify-between gap-2 px-1">
-        <p className="whitespace-nowrap type-meta font-medium text-sidebar-foreground/72">
+        <p className="whitespace-nowrap type-label text-muted-foreground">
           {visibleFileCountLabel}
         </p>
         <div className="flex shrink-0 items-center gap-1">
@@ -113,8 +113,7 @@ function CurrentFilesPanelControls({
                   <Button
                     type="button"
                     size="icon-xs"
-                    variant="ghost"
-                    className="text-sidebar-foreground/65 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                    variant="quiet"
                     aria-label={folderToggleLabel}
                     onClick={onToggleAllFolders}
                   >
@@ -136,11 +135,9 @@ function CurrentFilesPanelControls({
               type="button"
               size="xs"
               variant="outline"
-              className={cn(
-                "min-w-[5.75rem] border-sidebar-border/70 bg-sidebar/60 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                isBulkStagePending && "disabled:opacity-100",
-              )}
+              className="min-w-23"
               disabled={bulkActionDisabled}
+              aria-busy={isBulkStagePending}
               onClick={onBulkAction}
             >
               {bulkActionLabel}
@@ -148,9 +145,11 @@ function CurrentFilesPanelControls({
           ) : null}
         </div>
       </div>
-      <div className="relative mt-2">
-        <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-sidebar-foreground/45" />
-        <input
+      <InputGroup surface="sidebar" className="mt-2">
+        <InputGroupAddon>
+          <Search />
+        </InputGroupAddon>
+        <InputGroupInput
           ref={searchInputRef}
           type="search"
           value={searchQuery}
@@ -170,22 +169,23 @@ function CurrentFilesPanelControls({
           }}
           placeholder="Search files"
           aria-label="Search changed files"
-          className="h-8 w-full rounded-md border border-sidebar-border/70 bg-sidebar/70 pl-7 pr-7 type-meta text-sidebar-foreground outline-none transition-colors placeholder:text-sidebar-foreground/45 focus:border-sidebar-ring/70 focus:bg-sidebar"
         />
         {searchQuery ? (
-          <button
-            type="button"
-            className="absolute right-1.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-md text-sidebar-foreground/55 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-            aria-label="Clear file search"
-            onClick={() => {
-              onSearchQueryChange("")
-              searchInputRef.current?.focus()
-            }}
-          >
-            <X className="size-3.5" />
-          </button>
+          <InputGroupAddon align="inline-end">
+            <Button
+              variant="quiet"
+              size="icon-2xs"
+              aria-label="Clear file search"
+              onClick={() => {
+                onSearchQueryChange("")
+                searchInputRef.current?.focus()
+              }}
+            >
+              <X className="size-3.5" />
+            </Button>
+          </InputGroupAddon>
         ) : null}
-      </div>
+      </InputGroup>
     </SidebarPanelStickyHeader>
   )
 }
@@ -261,10 +261,10 @@ export function CurrentFilesPanel({
         areAllFoldersExpanded={areAllFoldersExpanded}
         bulkActionDisabled={bulkActionDisabled}
         bulkActionLabel={bulkActionLabel}
+        isBulkStagePending={isBulkStagePending}
         folderToggleLabel={folderToggleLabel}
         hasExpandableFolders={hasExpandableFolders}
         hasScrolledFiles={hasScrolledFiles}
-        isBulkStagePending={isBulkStagePending}
         searchInputRef={searchInputRef}
         searchQuery={searchQuery}
         showBulkStageActions={showBulkStageActions}
@@ -292,17 +292,13 @@ export function CurrentFilesPanel({
                 const actionLabel = getStageActionLabel(file)
 
                 return (
-                  <button
-                    type="button"
+                  <Button
+                    variant="quiet"
+                    size="icon-2xs"
                     aria-label={`${actionLabel}: ${file.displayPath}`}
                     title={actionLabel}
-                    className={cn(
-                      "flex size-5 items-center justify-center rounded-md text-sidebar-foreground/75 transition-colors",
-                      isDisabled
-                        ? "cursor-not-allowed opacity-45"
-                        : "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                    )}
                     disabled={isDisabled}
+                    focusableWhenDisabled
                     onClick={(event) => {
                       event.stopPropagation()
                       if (!isDisabled) {
@@ -311,7 +307,7 @@ export function CurrentFilesPanel({
                     }}
                   >
                     <StageActionIcon file={file} />
-                  </button>
+                  </Button>
                 )
               }
         }

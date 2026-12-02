@@ -474,10 +474,10 @@ export function DiffViewerPage() {
     <AppShell
       sidebarContent={
         <>
-          <SidebarHeader className="relative h-(--header-height) justify-center gap-0 px-0 py-0">
+          <SidebarHeader className="relative h-(--header-height) justify-center">
             <div className="flex h-full items-center px-4">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl border border-sidebar-border/70 bg-[var(--surface-sidebar-accent)] p-1.5 text-sidebar-primary">
+                <div className="rounded-xl border border-sidebar-border/70 bg-surface-sidebar-accent p-1.5 text-sidebar-primary">
                   <FolderTree className="size-4" />
                 </div>
                 <div className="min-w-0">
@@ -634,9 +634,9 @@ export function DiffViewerPage() {
           ref={fileWindowScrollRef}
           className={
             shouldUseCodeScroller
-              ? "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden px-[2px]"
+              ? "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden px-0.5"
               : isWorkingTreeSource
-                ? "min-h-0 min-w-0 flex-1 overflow-auto overscroll-none px-[2px]"
+                ? "min-h-0 min-w-0 flex-1 overflow-auto overscroll-none px-0.5"
                 : "min-h-0 min-w-0 flex-1 overflow-hidden overscroll-none"
           }
         >

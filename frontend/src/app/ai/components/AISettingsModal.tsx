@@ -6,6 +6,8 @@ import { AI_PROVIDER_IDS, AI_PROVIDER_LABELS, type AIProviderID } from "@/app/ai
 import type { UseDiffViewerPreferencesResult } from "@/app/diff-viewer/useDiffViewerPreferences"
 import type { DiffDetailMode, DiffViewMode } from "@/app/diff-viewer/preferences"
 import { Button } from "@/components/ui/button"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { StatusPill } from "@/components/ui/status-pill"
 import {
   Dialog,
   DialogContent,
@@ -13,7 +15,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { cn } from "@/lib/utils"
 
 type AISettingsModalProps = {
   open: boolean
@@ -31,9 +32,6 @@ const DIFF_DETAIL_MODE_OPTIONS: Array<{ value: DiffDetailMode; label: string }> 
   { value: "stacked", label: "Stacked" },
   { value: "fullFile", label: "Full file" },
 ]
-
-const settingsSelectClassName =
-  "h-9 w-full rounded-md border border-border/70 bg-background/85 px-3 text-sm text-foreground outline-none ring-0 transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-70"
 
 export function AISettingsModal({
   open,
@@ -95,8 +93,8 @@ export function AISettingsModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[80vh] w-[min(92vw,36rem)] flex-col overflow-hidden p-0">
-        <DialogHeader className="shrink-0 border-b border-border px-5 py-4 pr-10">
+      <DialogContent layout="sectioned">
+        <DialogHeader>
           <DialogTitle>Settings</DialogTitle>
           <DialogDescription>Configure diff viewer and AI defaults.</DialogDescription>
         </DialogHeader>
@@ -105,13 +103,13 @@ export function AISettingsModal({
           {isLoading || isDiffViewerPreferencesLoading ? (
             <div className="flex items-center gap-2 border-b border-border px-5 py-3">
               <LoaderCircle className="size-4 animate-spin" />
-              <p className="type-meta text-muted-foreground">Loading settings...</p>
+              <p className="type-body text-muted-foreground">Loading settings...</p>
             </div>
           ) : null}
 
           {loadError || diffViewerPreferencesLoadError ? (
             <div className="border-b border-border bg-destructive/10 px-5 py-3">
-              <p className="type-meta text-destructive">
+              <p className="type-body text-destructive">
                 {loadError ?? diffViewerPreferencesLoadError}
               </p>
             </div>
@@ -119,67 +117,65 @@ export function AISettingsModal({
 
           <section className="space-y-3 border-b border-border px-5 py-4">
             <div className="space-y-1">
-              <p className="type-meta font-medium text-foreground">Diff viewer</p>
-              <p className="type-meta text-muted-foreground">Defaults for file diffs.</p>
+              <p className="type-label text-foreground">Diff viewer</p>
+              <p className="type-body text-muted-foreground">Defaults for file diffs.</p>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-2">
-                <label htmlFor="diff-view-mode-select" className="type-meta text-muted-foreground">
+                <label htmlFor="diff-view-mode-select" className="type-body text-muted-foreground">
                   View
                 </label>
-                <select
+                <NativeSelect
                   id="diff-view-mode-select"
                   value={draftPreferences.viewMode}
                   disabled={isDiffViewerSelectDisabled}
                   onChange={(event) => {
                     setDraftViewMode(event.target.value as DiffViewMode)
                   }}
-                  className={settingsSelectClassName}
                 >
                   {DIFF_VIEW_MODE_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
+                    <NativeSelectOption key={option.value} value={option.value}>
                       {option.label}
-                    </option>
+                    </NativeSelectOption>
                   ))}
-                </select>
+                </NativeSelect>
               </div>
 
               <div className="space-y-2">
                 <label
                   htmlFor="diff-detail-mode-select"
-                  className="type-meta text-muted-foreground"
+                  className="type-body text-muted-foreground"
                 >
                   Context
                 </label>
-                <select
+                <NativeSelect
                   id="diff-detail-mode-select"
                   value={draftPreferences.diffDetailMode}
                   disabled={isDiffViewerSelectDisabled}
                   onChange={(event) => {
                     setDraftDiffDetailMode(event.target.value as DiffDetailMode)
                   }}
-                  className={settingsSelectClassName}
                 >
                   {DIFF_DETAIL_MODE_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
+                    <NativeSelectOption key={option.value} value={option.value}>
                       {option.label}
-                    </option>
+                    </NativeSelectOption>
                   ))}
-                </select>
+                </NativeSelect>
               </div>
             </div>
 
             {diffViewerPreferencesSaveError ? (
-              <p className="type-meta text-destructive">{diffViewerPreferencesSaveError}</p>
+              <p className="type-body text-destructive">{diffViewerPreferencesSaveError}</p>
             ) : null}
           </section>
 
           <section className="space-y-3 border-b border-border px-5 py-4">
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
-                <p className="type-meta font-medium text-foreground">Commit message provider</p>
-                <p className="type-meta text-muted-foreground">
+                <p className="type-label text-foreground">Commit message provider</p>
+                <p className="type-body text-muted-foreground">
                   Select a headless-ready agent to generate commit subjects.
                 </p>
               </div>
@@ -198,10 +194,10 @@ export function AISettingsModal({
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="commit-provider-select" className="type-meta text-muted-foreground">
+              <label htmlFor="commit-provider-select" className="type-body text-muted-foreground">
                 Provider
               </label>
-              <select
+              <NativeSelect
                 id="commit-provider-select"
                 value={selectedProvider}
                 disabled={isSelectDisabled}
@@ -212,65 +208,57 @@ export function AISettingsModal({
                   }
                   setCommitProvider(provider)
                 }}
-                className={settingsSelectClassName}
               >
-                <option value="">Select provider</option>
+                <NativeSelectOption value="">Select provider</NativeSelectOption>
                 {AI_PROVIDER_IDS.map((providerID) => {
                   const agent = agents.find((item) => item.id === providerID)
                   const selectable = agent?.selectable ?? false
                   return (
-                    <option key={providerID} value={providerID} disabled={!selectable}>
+                    <NativeSelectOption key={providerID} value={providerID} disabled={!selectable}>
                       {AI_PROVIDER_LABELS[providerID]}
                       {!selectable ? " (Unavailable)" : ""}
-                    </option>
+                    </NativeSelectOption>
                   )
                 })}
-              </select>
-              <p className="type-meta text-muted-foreground">
+              </NativeSelect>
+              <p className="type-body text-muted-foreground">
                 {selectableProviderCount > 0
                   ? `${selectableProviderCount} headless provider${selectableProviderCount === 1 ? "" : "s"} available.`
                   : "No headless providers are currently available."}
               </p>
 
               {selectedProvider !== "" && !selectedProviderIsSelectable ? (
-                <p className="type-meta text-amber-300">
+                <p className="type-body text-warning">
                   {agents.find((agent) => agent.id === selectedProvider)?.reason ??
                     "Selected provider is not currently selectable."}
                 </p>
               ) : null}
 
               {commitFeatureState && !commitFeatureState.providerValid ? (
-                <p className="type-meta text-amber-300">
+                <p className="type-body text-warning">
                   {agents.find((agent) => agent.id === commitFeatureState.provider)?.reason ??
                     "Configured provider is currently invalid."}
                 </p>
               ) : null}
 
-              {saveError ? <p className="type-meta text-destructive">{saveError}</p> : null}
+              {saveError ? <p className="type-body text-destructive">{saveError}</p> : null}
             </div>
           </section>
 
           <section className="space-y-2 px-5 py-4">
-            <p className="type-meta font-medium text-foreground">Detected agents</p>
+            <p className="type-label text-foreground">Detected agents</p>
             <div className="space-y-1.5">
               {agents.map((agent) => (
                 <div key={agent.id} className="flex items-center justify-between gap-3">
-                  <p className="type-meta text-muted-foreground">{agent.label}</p>
-                  <span
-                    className={cn(
-                      "rounded-md px-2 py-0.5 text-[11px] font-medium",
-                      agent.selectable
-                        ? "bg-emerald-500/15 text-emerald-300"
-                        : "bg-amber-500/15 text-amber-300",
-                    )}
-                  >
+                  <p className="type-body text-muted-foreground">{agent.label}</p>
+                  <StatusPill tone={agent.selectable ? "success" : "warning"} size="sm">
                     {agent.selectable ? "Headless ready" : "Unavailable"}
-                  </span>
+                  </StatusPill>
                 </div>
               ))}
             </div>
             {isCheckingAgents ? (
-              <p className="type-meta text-muted-foreground">Checking provider availability...</p>
+              <p className="type-body text-muted-foreground">Checking provider availability...</p>
             ) : null}
           </section>
         </div>

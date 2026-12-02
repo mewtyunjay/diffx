@@ -9,6 +9,7 @@ import {
   UserRound,
 } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import { CommitReviewOptions } from "@/app/diff-viewer/change-set/CommitReviewOptions"
 import { StackedChangeSetDiffs } from "@/app/diff-viewer/change-set/StackedChangeSetDiffs"
 import type { DiffDetailMode, DiffViewMode } from "@/app/diff-viewer/preferences"
@@ -83,7 +84,7 @@ function CommitPaneLoadingState() {
       </div>
       <div className="flex flex-1 items-center justify-center gap-2 text-muted-foreground">
         <LoaderCircle className="size-4 animate-spin" />
-        <span className="type-meta">Loading commit</span>
+        <span className="type-body">Loading commit</span>
       </div>
     </div>
   )
@@ -101,9 +102,9 @@ function CommitPaneMessage({
   return (
     <div className="flex h-full min-h-0 items-center justify-center bg-background px-6">
       <div className="flex max-w-sm flex-col items-center text-center">
-        <Icon className="mb-3 size-6 text-muted-foreground/70" />
-        <h2 className="type-body font-medium text-foreground">{title}</h2>
-        <p className="mt-1 type-meta leading-5 text-muted-foreground">{description}</p>
+        <Icon className="mb-3 size-6 text-foreground-faint" />
+        <h2 className="type-label text-foreground">{title}</h2>
+        <p className="mt-1 type-body text-muted-foreground">{description}</p>
       </div>
     </div>
   )
@@ -112,15 +113,13 @@ function CommitPaneMessage({
 function CommitFact({ Icon, label, value, isMono = false }: CommitFactProps) {
   return (
     <div className="min-w-0 rounded-md border border-border/65 bg-muted/28 px-3 py-2">
-      <div className="mb-1 flex items-center gap-1.5 text-muted-foreground/70">
+      <div className="mb-1 flex items-center gap-1.5 text-foreground-faint">
         <Icon className="size-3.5" />
-        <span className="type-section-label">{label}</span>
+        <span className="type-caption">{label}</span>
       </div>
       <p
         className={
-          isMono
-            ? "truncate type-mono-meta font-medium text-foreground"
-            : "truncate type-meta font-medium text-foreground"
+          isMono ? "truncate type-code text-foreground" : "truncate type-label text-foreground"
         }
         title={value}
       >
@@ -135,15 +134,16 @@ function CopyableCommitShortHash({ fullHash, shortHash }: { fullHash: string; sh
     <Tooltip>
       <TooltipTrigger
         render={
-          <button
-            type="button"
-            className="inline-flex h-6 translate-y-[-0.0625rem] items-center gap-1.5 rounded-sm border border-border/70 bg-muted/35 px-2 align-baseline type-mono-meta font-medium text-muted-foreground transition-colors hover:border-primary/35 hover:bg-[var(--accent-soft)] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          <Button
+            variant="chip"
+            size="chip"
+            className="-translate-y-px align-baseline"
             aria-label={`Copy full commit hash ${fullHash}`}
             onClick={() => void copyFullCommitHash(fullHash, shortHash)}
           >
             {shortHash}
             <Copy className="size-3" />
-          </button>
+          </Button>
         }
       />
       <TooltipContent side="bottom" sideOffset={6}>
@@ -197,7 +197,7 @@ export function CommitDetailPane({
         <header className="border-b border-border/70 bg-background px-5 py-4">
           <div className="flex min-w-0 flex-wrap items-start justify-between gap-4">
             <div className="flex min-w-0 flex-1 items-center gap-3">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary/30 bg-[var(--accent-soft)] text-primary">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary/30 bg-primary-soft text-primary">
                 <GitCommitHorizontal className="size-4" />
               </div>
               <div className="min-w-0 flex-1">
@@ -220,7 +220,7 @@ export function CommitDetailPane({
             />
           </div>
 
-          <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2">
+          <div className="mt-4 grid grid-cols-tiles gap-2">
             <CommitFact
               Icon={UserRound}
               label="Author"

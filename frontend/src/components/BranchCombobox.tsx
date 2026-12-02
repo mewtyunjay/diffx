@@ -116,7 +116,7 @@ export function BranchCombobox({
             data-slot="branch-picker-popup"
             initialFocus={searchRef}
             className={cn(
-              "flex min-h-0 max-h-[min(30rem,calc(100vh-8rem))] min-w-(--anchor-width) w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden p-0 origin-(--transform-origin) outline-none transition-[opacity,scale,translate] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:data-[side=bottom]:-translate-y-2 data-starting-style:data-[side=top]:translate-y-2 motion-reduce:transition-none",
+              "flex min-h-0 max-h-popover min-w-(--anchor-width) w-popover flex-col overflow-hidden p-0 origin-(--transform-origin) outline-none transition duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:data-[side=bottom]:-translate-y-2 data-starting-style:data-[side=top]:translate-y-2 motion-reduce:transition-none",
               isHeader
                 ? "surface-elevated text-foreground"
                 : "surface-sidebar-elevated text-sidebar-foreground",
@@ -130,15 +130,15 @@ export function BranchCombobox({
                 placeholder={placeholder}
                 onKeyDown={handleSearchNavigation}
                 className={cn(
-                  "flex h-6 w-full min-w-0 bg-transparent type-meta outline-none",
+                  "flex h-6 w-full min-w-0 bg-transparent type-body outline-none",
                   isHeader
                     ? "text-foreground placeholder:text-muted-foreground"
-                    : "text-sidebar-foreground placeholder:text-sidebar-foreground/45",
+                    : "text-sidebar-foreground placeholder:text-foreground-faint",
                 )}
               />
             </div>
             <Combobox.Empty>
-              <div className="px-3 py-6 text-center type-meta text-muted-foreground">
+              <div className="px-3 py-6 text-center type-body text-muted-foreground">
                 No matching branches.
               </div>
             </Combobox.Empty>
@@ -154,8 +154,8 @@ export function BranchCombobox({
                     {group.label ? (
                       <Combobox.GroupLabel
                         className={cn(
-                          "type-section-label px-2 pb-1 pt-1",
-                          isHeader ? "text-muted-foreground/62" : "text-sidebar-foreground/46",
+                          "type-caption px-2 pb-1 pt-1",
+                          isHeader ? "text-foreground-faint" : "text-foreground-faint",
                         )}
                       >
                         {group.label}
@@ -167,7 +167,7 @@ export function BranchCombobox({
                           key={branch}
                           value={branch}
                           className={cn(
-                            "flex cursor-default items-center justify-between gap-2.5 rounded-md px-2.5 py-1.5 type-meta outline-none select-none",
+                            "flex cursor-default items-center justify-between gap-2.5 rounded-md px-2.5 py-1.5 type-body outline-none select-none",
                             isHeader
                               ? "data-highlighted:bg-muted"
                               : "data-highlighted:bg-sidebar-accent/55",
@@ -177,7 +177,7 @@ export function BranchCombobox({
                             <GitBranch
                               className={cn(
                                 "size-3.5 shrink-0",
-                                isHeader ? "text-muted-foreground" : "text-sidebar-foreground/42",
+                                isHeader ? "text-muted-foreground" : "text-foreground-faint",
                               )}
                             />
                             <span className="truncate">{branchLabel(branch)}</span>
@@ -185,7 +185,7 @@ export function BranchCombobox({
                           <Combobox.ItemIndicator
                             aria-hidden="true"
                             className={
-                              isHeader ? "text-foreground/82" : "text-sidebar-foreground/82"
+                              isHeader ? "text-foreground-secondary" : "text-foreground-secondary"
                             }
                           >
                             <Check className="size-3.5" />

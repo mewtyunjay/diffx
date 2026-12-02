@@ -38,6 +38,10 @@ Use the Go version in [go.mod](go.mod), Bun (v1.4.4+), and Git. Run commands fro
 - Use a worktree-local dependency directory before running `bun install` or `go generate ./frontend`, so installs do not mutate a shared symlinked `node_modules`.
 - Diffx reuses a reachable frontend dev server on port `5173` (it probes `/__diffx_dev`). Before checking a UI change or capturing screenshots, verify that port `5173` is serving the intended worktree. Changing the Go port leaves the dev server port at `5173`.
 
+## Design System
+
+Read [DESIGN.md](DESIGN.md) before any UI change. Use its role tokens and `components/ui/` primitives; never add raw colors, Tailwind palette classes, arbitrary values, or one-off font sizes. If a value is missing, add a role token in `frontend/src/index.css` and document it in DESIGN.md. `bun lint` (Bun's built-in linter with the `@shadcn/lint` plugin) enforces this; after UI changes, run it and fix every error.
+
 ## Coding Style & Naming Conventions
 Frontend code uses TypeScript, JSX, Bun's native formatter configured in `frontend/bunfig.toml` (2-space indentation, no semicolons, 100-char print width), and Bun's built-in linter configured in `frontend/.oxlintrc.json` (Bun reads the oxlint config format; no oxlint dependency). Use PascalCase for React components (`SiteHeader.tsx`) and camelCase for helpers. Keep feature code near its UI entrypoint and prefer `@/` imports inside the frontend.
 
@@ -79,6 +83,7 @@ Keep commits focused and use short, imperative subjects. Keep the PR diff easy t
 
 - In plain English, explain what changed, why, and how you verified it. Link the related issue when available.
 - For every user-visible UI change, attach screenshots from the actual build. Use before-and-after screenshots when useful or a short recording for interactions.
+- When raising a PR, attach screenshots with the `gh` CLI (`gh pr create` / `gh pr edit --body`), not by driving a browser with computer use.
 
 ## Configuration Notes
 When `--dev` is passed, the Go server proxies frontend traffic to the Bun dev server and still serves `/api` itself on port `8080`. Keep local config changes out of commits unless they are required for all contributors.

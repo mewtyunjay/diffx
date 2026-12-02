@@ -18,7 +18,6 @@ import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { SHORTCUTS } from "@/lib/shortcuts"
-import { cn } from "@/lib/utils"
 
 type DiffViewerToolbarProps = {
   diff: PreparedFileDiffResult | null
@@ -182,7 +181,7 @@ export function DiffViewerToolbar({
     <div className="flex items-center justify-between gap-3 border-b border-border/60 bg-background/94 px-4 py-2 backdrop-blur">
       <div className="flex min-w-0 items-center gap-3">
         <div
-          className="surface-segmented flex items-center gap-0.5 p-0.5"
+          className="surface-field flex items-center gap-0.5 p-0.5"
           role="group"
           aria-label="View mode"
         >
@@ -216,51 +215,53 @@ export function DiffViewerToolbar({
           })}
         </div>
 
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <Button
-                type="button"
-                size="icon-sm"
-                variant={renderMode === "preview" ? "secondary" : "ghost"}
-                className="surface-segmented p-0.5"
-                aria-label={previewLabel}
-                aria-description={previewUnavailable}
-                aria-pressed={renderMode === "preview"}
-                disabled={!canPreview}
-                onClick={onToggleRenderMode}
-              >
-                <PreviewIcon className="size-3.5" />
-              </Button>
-            }
-          />
-          <TooltipContent side="bottom" sideOffset={6}>
-            {previewUnavailable ?? previewLabel}
-            <Kbd keys={SHORTCUTS.toggleRenderMode.keys} />
-          </TooltipContent>
-        </Tooltip>
-
-        {showExpandToggle ? (
+        <div className="surface-field flex p-0.5">
           <Tooltip>
             <TooltipTrigger
               render={
                 <Button
                   type="button"
                   size="icon-sm"
-                  variant={isExpanded ? "secondary" : "ghost"}
-                  className="surface-segmented p-0.5"
-                  aria-label={expandLabel}
-                  aria-pressed={isExpanded}
-                  onClick={onToggleExpandAll}
+                  variant={renderMode === "preview" ? "secondary" : "ghost"}
+                  aria-label={previewLabel}
+                  aria-description={previewUnavailable}
+                  aria-pressed={renderMode === "preview"}
+                  disabled={!canPreview}
+                  onClick={onToggleRenderMode}
                 >
-                  <ChevronsUpDown className="size-3.5" />
+                  <PreviewIcon className="size-3.5" />
                 </Button>
               }
             />
             <TooltipContent side="bottom" sideOffset={6}>
-              {expandLabel}
+              {previewUnavailable ?? previewLabel}
+              <Kbd keys={SHORTCUTS.toggleRenderMode.keys} />
             </TooltipContent>
           </Tooltip>
+        </div>
+
+        {showExpandToggle ? (
+          <div className="surface-field flex p-0.5">
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    variant={isExpanded ? "secondary" : "ghost"}
+                    aria-label={expandLabel}
+                    aria-pressed={isExpanded}
+                    onClick={onToggleExpandAll}
+                  >
+                    <ChevronsUpDown className="size-3.5" />
+                  </Button>
+                }
+              />
+              <TooltipContent side="bottom" sideOffset={6}>
+                {expandLabel}
+              </TooltipContent>
+            </Tooltip>
+          </div>
         ) : null}
       </div>
 
@@ -289,7 +290,7 @@ export function DiffViewerToolbar({
             </Tooltip>
 
             <span
-              className="min-w-10 px-1 text-center type-meta tabular-nums text-muted-foreground"
+              className="min-w-10 px-1 text-center type-body tabular-nums text-muted-foreground"
               aria-live="polite"
               aria-label={`File ${fileIndex + 1} of ${totalFiles}`}
             >
@@ -327,16 +328,10 @@ export function DiffViewerToolbar({
                   <Button
                     type="button"
                     size="sm"
-                    variant="ghost"
+                    variant="stage"
                     aria-label={stageAriaLabel}
                     aria-description={stageHasAction ? undefined : stageTooltipDescription}
                     aria-pressed={stageIsActive}
-                    className={cn(
-                      "surface-field shrink-0 gap-1.5 px-2 shadow-none",
-                      stageIsActive
-                        ? "border-[var(--toggle-staged-border)] bg-[var(--toggle-staged-bg)] text-[var(--toggle-staged-text)] hover:bg-[var(--toggle-staged-bg-hover)] hover:text-[var(--toggle-staged-text)]"
-                        : "text-muted-foreground hover:text-foreground",
-                    )}
                     disabled={stageIsDisabled || isDiscardPending}
                     onClick={() => onToggleStage(selectedFile)}
                   >
@@ -357,10 +352,9 @@ export function DiffViewerToolbar({
                   <Button
                     type="button"
                     size="sm"
-                    variant="ghost"
+                    variant="discard"
                     aria-label={discardAriaLabel}
                     aria-description={stageHasAction ? undefined : discardTooltipDescription}
-                    className="surface-field shrink-0 gap-1.5 px-2 text-muted-foreground shadow-none hover:border-destructive/30 hover:bg-destructive/10 hover:text-destructive"
                     disabled={discardIsDisabled}
                     onClick={() => onDiscardFile(selectedFile)}
                   >

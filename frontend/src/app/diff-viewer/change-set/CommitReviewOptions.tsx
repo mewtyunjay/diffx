@@ -38,7 +38,7 @@ export function CommitReviewOptions({
   return (
     <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
       <div
-        className="surface-segmented flex items-center gap-0.5 p-0.5"
+        className="surface-field flex items-center gap-0.5 p-0.5"
         role="group"
         aria-label="Commit diff layout"
       >
@@ -71,27 +71,28 @@ export function CommitReviewOptions({
         })}
       </div>
 
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <Button
-              type="button"
-              size="icon-sm"
-              variant={isExpanded ? "secondary" : "ghost"}
-              className="surface-segmented p-0.5"
-              aria-label={expandLabel}
-              aria-pressed={isExpanded}
-              onClick={onToggleExpandAll}
-            >
-              <ChevronsUpDown className="size-3.5" />
-            </Button>
-          }
-        />
-        <TooltipContent side="bottom" sideOffset={6}>
-          {expandLabel}
-          <Kbd keys={SHORTCUTS.toggleExpandFile.keys} />
-        </TooltipContent>
-      </Tooltip>
+      <div className="surface-field flex p-0.5">
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button
+                type="button"
+                size="icon-sm"
+                variant={isExpanded ? "secondary" : "ghost"}
+                aria-label={expandLabel}
+                aria-pressed={isExpanded}
+                onClick={onToggleExpandAll}
+              >
+                <ChevronsUpDown className="size-3.5" />
+              </Button>
+            }
+          />
+          <TooltipContent side="bottom" sideOffset={6}>
+            {expandLabel}
+            <Kbd keys={SHORTCUTS.toggleExpandFile.keys} />
+          </TooltipContent>
+        </Tooltip>
+      </div>
     </div>
   )
 }

@@ -1,6 +1,7 @@
 import { AlertCircle, GitBranch, GitCommitHorizontal, LoaderCircle } from "lucide-react"
 import * as React from "react"
 
+import { Button } from "@/components/ui/button"
 import type { CommitItem } from "@/git/types"
 import { SidebarPanelStickyHeader } from "@/components/sidebar/SidebarPanelStickyHeader"
 import { cn } from "@/lib/utils"
@@ -69,29 +70,29 @@ export function CommitsPanel({
   return (
     <div className="flex min-h-0 flex-col">
       <SidebarPanelStickyHeader>
-        <div className="flex items-center gap-2 px-1 text-sidebar-foreground/72">
-          <GitBranch className="size-3.5 shrink-0 text-sidebar-foreground/45" />
-          <p className="min-w-0 truncate type-meta font-medium">Commits on {refLabel}</p>
+        <div className="flex items-center gap-2 px-1 text-muted-foreground">
+          <GitBranch className="size-3.5 shrink-0 text-foreground-faint" />
+          <p className="min-w-0 truncate type-label">Commits on {refLabel}</p>
         </div>
       </SidebarPanelStickyHeader>
 
       {isLoading && commits.length === 0 ? (
-        <div className="flex min-h-32 items-center justify-center gap-2 px-4 py-8 text-sidebar-foreground/50">
+        <div className="flex min-h-32 items-center justify-center gap-2 px-4 py-8 text-foreground-faint">
           <LoaderCircle className="size-4 animate-spin" />
-          <p className="type-meta">Loading commits</p>
+          <p className="type-body">Loading commits</p>
         </div>
       ) : null}
 
       {error && commits.length === 0 ? (
-        <div className="flex min-h-32 items-center justify-center gap-2 px-4 py-8 text-sidebar-foreground/50">
+        <div className="flex min-h-32 items-center justify-center gap-2 px-4 py-8 text-foreground-faint">
           <AlertCircle className="size-4" />
-          <p className="type-meta">{error}</p>
+          <p className="type-body">{error}</p>
         </div>
       ) : null}
 
       {!isLoading && !error && commits.length === 0 ? (
         <div className="flex min-h-32 items-center justify-center px-4 py-8">
-          <p className="text-center type-meta text-sidebar-foreground/50">No commits found</p>
+          <p className="text-center type-body text-foreground-faint">No commits found</p>
         </div>
       ) : null}
 
@@ -104,28 +105,25 @@ export function CommitsPanel({
 
               return (
                 <li key={commit.hash}>
-                  <button
-                    type="button"
+                  <Button
+                    variant="row"
+                    size="row"
                     aria-current={isActive ? "true" : undefined}
                     aria-label={`${commit.subject || "No subject"}, ${commit.shortHash}${formattedDate ? `, ${formattedDate}` : ""}`}
-                    className={cn(
-                      "flex h-11 w-full items-start gap-2 rounded-md px-1.5 py-1.5 text-left transition-colors hover:bg-[var(--surface-sidebar-hover)] focus-visible:ring-2 focus-visible:ring-sidebar-ring/60 focus-visible:outline-none",
-                      isActive &&
-                        "bg-[var(--surface-selected)] text-sidebar-foreground hover:bg-[var(--surface-selected)]",
-                    )}
+                    className="h-11 items-start"
                     data-active={isActive}
                     onClick={() => onSelectCommit(commit)}
                   >
                     <GitCommitHorizontal
                       className={cn(
-                        "mt-0.5 size-3.5 shrink-0 text-sidebar-foreground/38",
-                        isActive && "text-sidebar-primary/90",
+                        "mt-0.5 size-3.5 shrink-0 text-foreground-faint",
+                        isActive && "text-sidebar-primary",
                       )}
                     />
                     <span className="min-w-0 flex-1">
                       <span
                         className={cn(
-                          "block truncate type-meta font-medium text-sidebar-foreground/86",
+                          "block truncate type-label text-foreground-secondary",
                           isActive && "text-sidebar-foreground",
                         )}
                       >
@@ -133,24 +131,24 @@ export function CommitsPanel({
                       </span>
                       <span
                         className={cn(
-                          "mt-0.5 flex min-w-0 items-center type-mono-meta text-sidebar-foreground/45",
-                          isActive && "text-sidebar-foreground/62",
+                          "mt-0.5 flex min-w-0 items-center type-code text-foreground-faint",
+                          isActive && "text-muted-foreground",
                         )}
                       >
-                        <span className="shrink-0 text-[0.625rem] leading-none text-sidebar-primary/70">
+                        <span className="shrink-0 text-sidebar-primary-muted">
                           {commit.shortHash}
                         </span>
                       </span>
                     </span>
                     <span
                       className={cn(
-                        "shrink-0 pt-0.5 type-mono-meta text-sidebar-foreground/38",
-                        isActive && "text-sidebar-foreground/58",
+                        "shrink-0 pt-0.5 type-code text-foreground-faint",
+                        isActive && "text-muted-foreground",
                       )}
                     >
                       {formattedDate}
                     </span>
-                  </button>
+                  </Button>
                 </li>
               )
             })}
@@ -158,20 +156,20 @@ export function CommitsPanel({
           {hasMore || isLoading || error ? (
             <div
               ref={loadMoreSentinelRef}
-              className="mt-2 flex min-h-10 items-center justify-center gap-2 border-t border-sidebar-border/50 pt-2 text-sidebar-foreground/45"
+              className="mt-2 flex min-h-10 items-center justify-center gap-2 border-t border-sidebar-border/50 pt-2 text-foreground-faint"
             >
               {isLoading ? (
                 <>
                   <LoaderCircle className="size-3.5 animate-spin" />
-                  <p className="type-meta">Loading more commits</p>
+                  <p className="type-body">Loading more commits</p>
                 </>
               ) : error ? (
                 <>
                   <AlertCircle className="size-3.5" />
-                  <p className="type-meta">{error}</p>
+                  <p className="type-body">{error}</p>
                 </>
               ) : (
-                <p className="type-meta">{commits.length} commits loaded</p>
+                <p className="type-body">{commits.length} commits loaded</p>
               )}
             </div>
           ) : null}
