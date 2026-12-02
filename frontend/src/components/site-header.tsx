@@ -44,7 +44,7 @@ function getCopyButtonContents(copyState: SiteHeaderProps["copyState"]) {
         icon: <AlertCircle />,
         label: "Copy failed",
       }
-    default:
+    case "idle":
       return {
         icon: <Copy />,
         label: "Copy annotations",
@@ -69,7 +69,7 @@ function getSendButtonContents(sendState: SiteHeaderProps["sendState"]) {
         icon: <AlertCircle />,
         label: "Send failed",
       }
-    default:
+    case "idle":
       return {
         icon: <Send />,
         label: "Send to agent",

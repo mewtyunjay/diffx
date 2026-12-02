@@ -9,6 +9,7 @@ import {
   StackedDiffFileHeader,
   StackedDiffFileStatus,
 } from "@/app/diff-viewer/change-set/StackedDiffFileSection"
+import { diffHighlighterOptions } from "@/components/diff/highlighter-options"
 import "@/components/diff/diff-pane-theme.css"
 
 type StackedChangeSetDiffsProps = {
@@ -75,6 +76,7 @@ function StackedDiffViewer({
 
   const options = useMemo(
     () => ({
+      ...diffHighlighterOptions,
       stickyHeaders: true,
       diffStyle: viewMode,
       diffIndicators: "bars" as const,

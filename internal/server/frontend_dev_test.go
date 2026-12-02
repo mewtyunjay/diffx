@@ -3,6 +3,7 @@ package server
 import (
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 
@@ -93,5 +94,56 @@ func newFrontendDevTestApp(t *testing.T, frontendHandler http.Handler) *App {
 	return &App{
 		service:         gitstatus.NewService("/tmp/repo", "."),
 		frontendHandler: frontendHandler,
+	}
+}
+
+func TestDevServerReachable(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		handler http.HandlerFunc
+		want    bool
+	}{
+		{
+			name: "diffx bun dev server",
+			handler: func(w http.ResponseWriter, r *http.Request) {
+				if r.URL.Path != "/__diffx_dev" {
+					http.NotFound(w, r)
+					return
+				}
+				_, _ = w.Write([]byte("diffx-dev"))
+			},
+			want: true,
+		},
+		{
+			name: "spa server answering every path with index.html",
+			handler: func(w http.ResponseWriter, r *http.Request) {
+				_, _ = w.Write([]byte("<!doctype html><div id=\"root\"></div>"))
+			},
+			want: false,
+		},
+		{
+			name:    "unrelated server on the port",
+			handler: http.NotFound,
+			want:    false,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			server := httptest.NewServer(tt.handler)
+			defer server.Close()
+
+			target, err := url.Parse(server.URL)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := devServerReachable(target); got != tt.want {
+				t.Fatalf("devServerReachable() = %v, want %v", got, tt.want)
+			}
+		})
 	}
 }

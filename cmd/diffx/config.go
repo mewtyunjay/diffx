@@ -54,7 +54,7 @@ func parseConfig(args []string, stderr io.Writer) (config, error) {
 	flagSet.BoolVar(&cfg.openBrowser, "open-browser", cfg.openBrowser, "Open the app URL in your browser on startup")
 	noBrowser := false
 	flagSet.BoolVar(&noBrowser, "no-browser", false, "Do not open the app URL in your browser")
-	flagSet.BoolVar(&cfg.dev, "dev", cfg.dev, "Start the Vite dev server for frontend development")
+	flagSet.BoolVar(&cfg.dev, "dev", cfg.dev, "Start the Bun frontend dev server with hot reload")
 	flagSet.BoolVar(&cfg.debug, "debug", cfg.debug, "Print structured backend debug logs")
 	flagSet.StringVar(&cfg.font, "font", cfg.font, "Code font family to try before the default JetBrains Mono stack")
 	flagSet.DurationVar(&cfg.reviewTimeout, "review-timeout", cfg.reviewTimeout, "Max time to keep `diffx review` waiting for feedback (0 disables timeout)")

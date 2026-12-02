@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { useWorkerPool } from "@pierre/diffs/react"
 
 import { fetchDiffForSource } from "@/git/api"
 import type { ChangedFileItem, FileDiffResult } from "@/git/types"
 import { clonePreparedFileDiff, type PreparedFileDiffResult } from "@/diffs/create"
-import { prepareFileDiffAsync } from "@/diffs/createAsync"
+import { prepareFileDiff } from "@/diffs/create.parser"
 
 function createDiffCacheKey(
   baseCommit: string,
@@ -50,7 +49,6 @@ export function useSelectedDiff({
   initialDiffs,
   onDiffLoaded,
 }: UseSelectedDiffOptions) {
-  const workerPool = useWorkerPool()
   const [displayedDiff, setDisplayedDiff] = useState<PreparedFileDiffResult | null>(null)
   const [diffError, setDiffError] = useState<string | null>(null)
   const [isDiffLoading, setIsDiffLoading] = useState(false)
@@ -59,7 +57,6 @@ export function useSelectedDiff({
   const diffPrepareRequestCacheRef = useRef(new Map<string, Promise<PreparedFileDiffResult>>())
   const diffRequestCacheRef = useRef(new Map<string, Promise<PreparedFileDiffResult>>())
   const diffAbortRef = useRef<AbortController | null>(null)
-  const primedDiffHighlightKeysRef = useRef(new Set<string>())
 
   const readCachedDiff = useCallback((cacheKey: string) => {
     const cachedDiff = diffCacheRef.current.get(cacheKey)
@@ -87,7 +84,8 @@ export function useSelectedDiff({
         return inFlightRequest
       }
 
-      const request = prepareFileDiffAsync(diff)
+      const request = Promise.resolve(diff)
+        .then(prepareFileDiff)
         .then((preparedDiff) => {
           diffCacheRef.current.set(cacheKey, clonePreparedFileDiff(preparedDiff))
           return preparedDiff
@@ -101,35 +99,6 @@ export function useSelectedDiff({
       return request
     },
     [readCachedDiff],
-  )
-
-  const primePreparedDiffHighlights = useCallback(
-    (diff: PreparedFileDiffResult) => {
-      const parsedDiffs = [diff.parsedDiff, diff.stagedParsedDiff].filter(
-        (parsedDiff) => parsedDiff?.cacheKey,
-      )
-
-      if (!workerPool) {
-        return
-      }
-
-      for (const parsedDiff of parsedDiffs) {
-        const cacheKey = parsedDiff?.cacheKey
-        if (
-          !cacheKey ||
-          primedDiffHighlightKeysRef.current.has(cacheKey) ||
-          workerPool.shouldHighlightOnMainThread(parsedDiff)
-        ) {
-          continue
-        }
-
-        primedDiffHighlightKeysRef.current.add(cacheKey)
-        void workerPool.primeDiffHighlightCache(parsedDiff).catch(() => {
-          primedDiffHighlightKeysRef.current.delete(cacheKey)
-        })
-      }
-    },
-    [workerPool],
   )
 
   const loadDiff = useCallback(
@@ -181,25 +150,11 @@ export function useSelectedDiff({
       return
     }
 
-    let cancelled = false
-    const preloadRequests = initialDiffs.map(({ file, diff }) =>
-      prepareLoadedDiff(baseCommit, file, diff)
-        .then((preparedDiff) => {
-          if (!cancelled) {
-            primePreparedDiffHighlights(preparedDiff)
-          }
-        })
-        .catch(() => {
-          // Individual preloads should not block the selected-file fallback path.
-        }),
-    )
-
-    void Promise.all(preloadRequests)
-
-    return () => {
-      cancelled = true
+    for (const { file, diff } of initialDiffs) {
+      // Individual preloads should not block the selected-file fallback path.
+      void prepareLoadedDiff(baseCommit, file, diff).catch(() => {})
     }
-  }, [baseCommit, initialDiffs, prepareLoadedDiff, primePreparedDiffHighlights])
+  }, [baseCommit, initialDiffs, prepareLoadedDiff])
 
   useEffect(() => {
     if (!selectedFile || !baseCommit) {
@@ -251,7 +206,6 @@ export function useSelectedDiff({
 
         setDisplayedDiff(result)
         setIsDiffLoading(false)
-        primePreparedDiffHighlights(result)
         onDiffLoaded?.(result)
       })
       .catch((error: Error) => {
@@ -271,7 +225,6 @@ export function useSelectedDiff({
     loadDiff,
     onDiffLoaded,
     prepareLoadedDiff,
-    primePreparedDiffHighlights,
     readCachedDiff,
     selectedBaseRef,
     selectedFile,

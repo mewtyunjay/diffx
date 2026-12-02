@@ -15,6 +15,7 @@ import { DiffSavedComment } from "@/components/diff/DiffSavedComment"
 import { resolveMergeConflictContents } from "@/components/diff/merge-conflict-resolution"
 import type { PreparedFileDiffResult } from "@/diffs/create"
 import type { ConflictFileResult } from "@/git/types"
+import { diffHighlighterOptions } from "@/components/diff/highlighter-options"
 import "@/components/diff/diff-pane-theme.css"
 
 type DiffLinePointerEvent = DiffLineEventBaseProps & { event: PointerEvent }
@@ -91,6 +92,7 @@ function MergeConflictResolver({
         cacheKey: file.contentKey,
       }}
       options={{
+        ...diffHighlighterOptions,
         onLineNumberClick: (line: DiffLinePointerEvent) => {
           line.event.preventDefault()
           line.event.stopPropagation()
