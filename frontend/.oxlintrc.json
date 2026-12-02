@@ -1,5 +1,4 @@
 {
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "react", "import", "jsx-a11y"],
   "jsPlugins": ["@shadcn/lint", "./lint/design.js"],
   "settings": {
@@ -30,10 +29,44 @@
         "depth": 3
       }
     ],
-    // Vite ?worker modules have a synthetic default export; TypeScript checks the rest.
-    "import/default": "off",
     // ponytail: 8 existing effects sync state from props; warn until they are refactored.
     "react/set-state-in-effect": "warn",
+    "react/no-unstable-nested-components": ["error", { "allowAsProps": true }],
+
+    // Safety rules from Syncify/Cloudflare; the typescript/* ones need options.typeAware.
+    // Intentional background work is marked with void; JSX owns its event boundary.
+    "typescript/no-floating-promises": ["error", { "ignoreVoid": true }],
+    "typescript/no-misused-promises": ["error", { "checksVoidReturn": { "attributes": false } }],
+    "typescript/return-await": ["error", "error-handling-correctness-only"],
+    "typescript/await-thenable": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      { "considerDefaultExhaustiveForUnions": false }
+    ],
+    "typescript/no-explicit-any": "error",
+    "typescript/consistent-type-imports": "error",
+    // Inline-only type imports leave runtime imports that load otherwise unused modules.
+    "typescript/no-import-type-side-effects": "error",
+    "typescript/ban-ts-comment": [
+      "error",
+      {
+        "ts-ignore": true,
+        "ts-nocheck": true,
+        "ts-expect-error": "allow-with-description",
+        "ts-check": false,
+        "minimumDescriptionLength": 10
+      }
+    ],
+    "import/no-cycle": ["error", { "ignoreTypes": true }],
+    "import/no-self-import": "error",
+    "array-callback-return": "error",
+    "no-promise-executor-return": "error",
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
 
     // DESIGN.md: role tokens only, the spacing/type scale only, primitives own their styling.
     "shadcn/no-raw-colors": ["error", { "scanAllStrings": true }],
@@ -68,6 +101,15 @@
   },
   "overrides": [
     {
+      // Plain-JS lint plugins: the ESLint plugin API is untyped here, so every node is `any`.
+      "files": ["lint/**"],
+      "rules": {
+        "typescript/no-unsafe-assignment": "off",
+        "typescript/no-unsafe-call": "off",
+        "typescript/no-unsafe-member-access": "off"
+      }
+    },
+    {
       "files": ["lint/**", "src/**/*.test.ts"],
       "rules": {
         "diffx-design/no-type-override": "off",
@@ -97,5 +139,8 @@
       }
     }
   ],
+  "options": {
+    "typeAware": true
+  },
   "ignorePatterns": ["dist"]
 }

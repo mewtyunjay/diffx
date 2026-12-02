@@ -44,7 +44,7 @@ function InputGroupAddon({
 }: ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
   return (
     // Mouse shortcut to focus the field; keyboard users tab to the control itself.
-    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
     <div
       data-slot="input-group-addon"
       data-align={align ?? "inline-start"}

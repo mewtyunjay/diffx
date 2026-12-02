@@ -5,7 +5,7 @@
 - `cmd/diffx/`: the Go application entrypoint. It resolves the target workspace and serves the embedded UI plus API.
 - `internal/server/`: HTTP routing, JSON handlers, and SPA/static asset serving.
 - `internal/gitstatus/`: git-aware backend logic for branches, changed files, and file diffs.
-- `frontend/`: Vite + React 19 + TypeScript UI. App entry is `frontend/src/main.tsx`, with page composition in `frontend/src/App.tsx`.
+- `frontend/`: React 19 + TypeScript UI, built and served entirely by Bun (Tailwind via `@tailwindcss/cli`). App entry is `frontend/src/main.tsx`, with page composition in `frontend/src/App.tsx`.
 - `frontend/src/components/`: shared UI and layout components. Low-level primitives live in `frontend/src/components/ui/`.
 - `frontend/src/app/`: app-specific data and feature folders.
 - `frontend/src/lib/`: reusable helpers.
@@ -25,25 +25,25 @@ Use the Go version in [go.mod](go.mod), Bun (v1.4.4+), and Git. Run commands fro
 
 - `make check` runs all frontend (`bun fmt --check`, `bun lint`, `bun check -b`, `bun test`) and Go (`gofmt`, `go vet`, `go test -race`) checks in parallel. Use `make check-frontend` or `make check-go` to run a single stack, or `make test` for unit tests only.
 - `make fmt` formats both frontend (`bun fmt`) and Go (`gofmt`) sources.
-- `make build` runs `go generate ./frontend` (which installs via `bun install --frozen-lockfile` and bundles with Vite) and builds `./diffx`.
+- `make build` runs `go generate ./frontend` (which installs via `bun install --frozen-lockfile`, generates Tailwind CSS into `frontend/generated/`, and bundles with `bun build`) and builds `./diffx`.
 - `make install` builds and atomically installs `diffx` to `~/.local/bin/diffx` (override with `INSTALL_DIR=...`).
-- `make dev` (or `go run ./cmd/diffx --dev`) serves the API and Vite with hot reload.
+- `make dev` (or `go run ./cmd/diffx --dev`) serves the API and the Bun frontend dev server (`frontend/dev.ts`) with hot reload.
 - `go run ./cmd/diffx` serves the built frontend and API. Pass a path such as `./frontend` to scope Diffx to that folder.
 - Releases are maintainer-only via `make release-patch` / `make release-minor` / `make release-major` (or `make release-dry-run`), which verify a clean, synced `main`, preview commits since the last tag, run `scripts/check.sh`, and push a `vX.Y.Z` tag.
 
 ## Worktrees
 
 - When `frontend/package.json` and `frontend/bun.lock` match an existing checkout, symlink that checkout's installed `frontend/node_modules` into the worktree. Use a worktree-local install when either file differs.
-- Use `--dev` for UI previews to skip the production bundle. For a production bundle with dependencies already available, run `bun --cwd frontend run build` and keep `frontend/dist` local to each worktree.
+- Use `--dev` for UI previews to skip the production bundle. For a production bundle with dependencies already available, run `cd frontend && bun run build` and keep `frontend/dist` local to each worktree.
 - Use a worktree-local dependency directory before running `bun install` or `go generate ./frontend`, so installs do not mutate a shared symlinked `node_modules`.
-- Diffx reuses a reachable Vite server on port `5173`. Before checking a UI change or capturing screenshots, verify that Vite is serving the intended worktree. Changing the Go port leaves the Vite port at `5173`.
+- Diffx reuses a reachable frontend dev server on port `5173` (it probes `/__diffx_dev`). Before checking a UI change or capturing screenshots, verify that port `5173` is serving the intended worktree. Changing the Go port leaves the dev server port at `5173`.
 
 ## Design System
 
-Read [DESIGN.md](DESIGN.md) before any UI change. Use its role tokens and `components/ui/` primitives; never add raw colors, Tailwind palette classes, arbitrary values, or one-off font sizes. If a value is missing, add a role token in `frontend/src/index.css` and document it in DESIGN.md. `bun lint` (oxlint with `@shadcn/lint`) enforces this; after UI changes, run it and fix every error.
+Read [DESIGN.md](DESIGN.md) before any UI change. Use its role tokens and `components/ui/` primitives; never add raw colors, Tailwind palette classes, arbitrary values, or one-off font sizes. If a value is missing, add a role token in `frontend/src/index.css` and document it in DESIGN.md. `bun lint` (Bun's built-in linter with the `@shadcn/lint` plugin) enforces this; after UI changes, run it and fix every error.
 
 ## Coding Style & Naming Conventions
-Frontend code uses TypeScript, JSX, Bun's native formatter configured in `frontend/bunfig.toml` (2-space indentation, no semicolons, 100-char print width), and oxlint configured in `frontend/.oxlintrc.json` (`bun lint` runs the package's `lint` script). Use PascalCase for React components (`SiteHeader.tsx`) and camelCase for helpers. Keep feature code near its UI entrypoint and prefer `@/` imports inside the frontend.
+Frontend code uses TypeScript, JSX, Bun's native formatter configured in `frontend/bunfig.toml` (2-space indentation, no semicolons, 100-char print width), and Bun's built-in linter configured in `frontend/.oxlintrc.json` (Bun reads the oxlint config format; no oxlint dependency). Use PascalCase for React components (`SiteHeader.tsx`) and camelCase for helpers. Keep feature code near its UI entrypoint and prefer `@/` imports inside the frontend.
 
 Go code should stay `gofmt`-formatted, use standard mixedCaps names, and keep handlers small and explicit.
 
@@ -86,4 +86,4 @@ Keep commits focused and use short, imperative subjects. Keep the PR diff easy t
 - When raising a PR, attach screenshots with the `gh` CLI (`gh pr create` / `gh pr edit --body`), not by driving a browser with computer use.
 
 ## Configuration Notes
-When `--dev` is passed, the Go server proxies frontend traffic to Vite and still serves `/api` itself on port `8080`. Keep local config changes out of commits unless they are required for all contributors.
+When `--dev` is passed, the Go server proxies frontend traffic to the Bun dev server and still serves `/api` itself on port `8080`. Keep local config changes out of commits unless they are required for all contributors.

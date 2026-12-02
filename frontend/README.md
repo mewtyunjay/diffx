@@ -1,14 +1,14 @@
 # Frontend
 
-This directory contains the Vite + React UI for `diffx`.
+This directory contains the React UI for `diffx`, built and served with Bun.
 
 ## Commands
 
 ```sh
-npm ci
-npm run dev
-npm run build
-npm run lint
+bun install
+bun run dev     # Tailwind watcher + Bun dev server (dev.ts) on :5173
+bun run build   # Tailwind CLI -> generated/tailwind.css, then bun build -> dist/
+bun run lint
 ```
 
-`npm run build` writes the production bundle to `frontend/dist/`. The Go server embeds that directory at build time.
+`bun run build` writes the production bundle to `frontend/dist/`. The Go server embeds that directory at build time.

@@ -11,21 +11,6 @@ export type PreparedFileDiffResult = FileDiffResult & {
   isPureRename: boolean
 }
 
-export type PrepareDiffWorkerRequest = {
-  id: number
-  diff: FileDiffResult
-}
-
-export type PrepareDiffWorkerResponse =
-  | {
-      id: number
-      preparedDiff: PreparedFileDiffResult
-    }
-  | {
-      id: number
-      error: string
-    }
-
 export function isPureRenameDiff(diff: FileDiffResult) {
   return diff.status === "renamed" && diff.before.cacheKey === diff.after.cacheKey
 }

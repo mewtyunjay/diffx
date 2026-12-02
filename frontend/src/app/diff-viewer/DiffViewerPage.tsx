@@ -351,18 +351,18 @@ export function DiffViewerPage() {
   })
 
   useShortcut("toggleStage", () => {
-    if (isWorkingTreeSource && selectedFile) gitActions.handleToggleStage(selectedFile)
+    if (isWorkingTreeSource && selectedFile) void gitActions.handleToggleStage(selectedFile)
   })
   useShortcut("discardFile", () => {
     if (isWorkingTreeSource && comparisonMode === "head" && selectedFile) {
-      gitActions.handleDiscardFile(selectedFile)
+      void gitActions.handleDiscardFile(selectedFile)
     }
   })
   useShortcut("copyAnnotations", () => {
-    if (canCopyAnnotations) copyAnnotations()
+    if (canCopyAnnotations) void copyAnnotations()
   })
   useShortcut("sendToAgent", () => {
-    if (canSendAnnotations) sendAnnotations()
+    if (canSendAnnotations) void sendAnnotations()
   })
 
   const viewMode = diffViewerPreferences.viewMode

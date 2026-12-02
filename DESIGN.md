@@ -137,7 +137,7 @@ Markdown content uses `.markdown-body`.
 
 ## Enforcement
 
-`bun lint` runs [oxlint](https://oxc.rs) with [`@shadcn/lint`](https://github.com/shadcn-ui/lint), configured in `frontend/.oxlintrc.json`. `make check-frontend` and CI fail on:
+`bun lint` (Bun's built-in linter) runs with the [`@shadcn/lint`](https://github.com/shadcn-ui/lint) plugin, configured in `frontend/.oxlintrc.json` (Bun reads this oxlint-format file natively). `make check-frontend` and CI fail on:
 
 | Rule | Catches |
 | --- | --- |

@@ -4,9 +4,8 @@ import { useCallback, useMemo, useState } from "react"
 import {
   createAnnotationTargetKey,
   createDraftDiffAnnotation,
-  type DraftDiffAnnotation,
-  type SavedDiffAnnotation,
-} from "@/diff-viewer/annotations"
+} from "@/diff-viewer/annotations/identity"
+import type { DraftDiffAnnotation, SavedDiffAnnotation } from "@/diff-viewer/annotations/types"
 import type { PreparedFileDiffResult } from "@/diffs/create"
 
 export type DraftTarget = {

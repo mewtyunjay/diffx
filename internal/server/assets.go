@@ -45,7 +45,7 @@ func loadLocalAssets() (fs.FS, error) {
 }
 
 func buildLocalAssets() error {
-	command := exec.Command("npm", "run", "build")
+	command := exec.Command("bun", "run", "build")
 	command.Dir = "frontend"
 
 	var output bytes.Buffer
@@ -54,7 +54,7 @@ func buildLocalAssets() error {
 
 	if err := command.Run(); err != nil {
 		return fmt.Errorf(
-			"embedded frontend assets are missing index.html and automatic `npm run build` failed:\n%s",
+			"embedded frontend assets are missing index.html and automatic `bun run build` failed:\n%s",
 			strings.TrimSpace(output.String()),
 		)
 	}

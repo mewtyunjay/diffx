@@ -1,7 +1,6 @@
 const TEXT_SHADE =
   /(?:^|[\s"'`])(?:[^\s"'`]+:)?(?:text|placeholder)-(?!(?:xs|sm|base|lg|\d*xl)\/)[a-z][a-z-]*\/\d+(?=$|[\s"'`])/
 
-/** @type {Parameters<import("oxlint/plugins-dev").RuleTester["run"]>[1]} */
 const noTextShade = {
   meta: {
     type: "problem",
@@ -26,7 +25,6 @@ const noTextShade = {
 const TYPE_OVERRIDE =
   /(?:^|[\s"'`])(?:[^\s"'`]+:)?(?:text-(?:xs|sm|base|lg|\d*xl)|font-(?:thin|extralight|light|normal|medium|semibold|bold|extrabold|black|mono|sans|serif)|leading-[\w.]+|tracking-[\w.]+)(?=$|[\s"'`])/
 
-/** @type {Parameters<import("oxlint/plugins-dev").RuleTester["run"]>[1]} */
 const noTypeOverride = {
   meta: {
     type: "problem",

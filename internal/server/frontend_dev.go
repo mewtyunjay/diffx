@@ -20,6 +20,7 @@ const (
 	frontendReadyTimeout = 15 * time.Second
 	frontendProbeDelay   = 150 * time.Millisecond
 	frontendStopTimeout  = 5 * time.Second
+	frontendDevProbeBody = "diffx-dev"
 )
 
 func shouldUseFrontendDev(cfg FrontendConfig) bool {
@@ -37,18 +38,13 @@ func newFrontendDevServer(cfg FrontendConfig) (http.Handler, func() error, error
 	}
 
 	frontendDir := filepath.Join(cfg.WorkingDir, "frontend")
-	command := exec.Command(
-		"bun",
-		"run",
-		"dev",
-		"--",
-		"--host",
-		target.Hostname(),
-		"--port",
-		target.Port(),
-		"--strictPort",
-	)
+	command := exec.Command("bun", "run", "--no-orphans", "dev")
 	command.Dir = frontendDir
+	command.Env = append(
+		os.Environ(),
+		"DIFFX_DEV_HOST="+target.Hostname(),
+		"DIFFX_DEV_PORT="+target.Port(),
+	)
 
 	output := &lockedBuffer{}
 	command.Stdout = output
@@ -115,7 +111,7 @@ func newFrontendDevProxy(target *url.URL) http.Handler {
 }
 
 func devServerReachable(target *url.URL) bool {
-	probeURL := target.ResolveReference(&url.URL{Path: "/@vite/client"})
+	probeURL := target.ResolveReference(&url.URL{Path: "/__diffx_dev"})
 	request, err := http.NewRequest(http.MethodGet, probeURL.String(), nil)
 	if err != nil {
 		return false
@@ -126,9 +122,10 @@ func devServerReachable(target *url.URL) bool {
 		return false
 	}
 	defer response.Body.Close()
-	_, _ = io.Copy(io.Discard, response.Body)
+	body, _ := io.ReadAll(io.LimitReader(response.Body, 64))
 
-	return response.StatusCode == http.StatusOK
+	// SPA servers answer every path with index.html, so the status alone proves nothing.
+	return response.StatusCode == http.StatusOK && string(body) == frontendDevProbeBody
 }
 
 func stopFrontendProcess(command *exec.Cmd, waitCh <-chan error) error {

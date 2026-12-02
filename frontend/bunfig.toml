@@ -1,3 +1,7 @@
 [fmt]
 printWidth = 100
 semi = false
+
+[run]
+# Run node-shebang bins such as tailwindcss on Bun, so Node is never required.
+bun = true
