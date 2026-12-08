@@ -50,18 +50,24 @@ export function SidebarFileTree<T>({
       : flattenVisibleTreeNodes(root.children, expandedPathSet)
   }, [expandedPaths, root, showRoot])
 
+  const menuRef = useRef<HTMLUListElement>(null)
   const prevSelectedPath = useRef(selectedPath)
-  const scrollRef = useCallback(
-    (el: HTMLLIElement | null) => {
-      if (!el || selectedPath === prevSelectedPath.current) return
+  const selectedFileRef = useCallback(
+    (button: HTMLButtonElement | null) => {
+      if (!button || selectedPath === prevSelectedPath.current) return
       prevSelectedPath.current = selectedPath
-      el.scrollIntoView({ block: "nearest" })
+
+      const focused = button.ownerDocument.activeElement
+      if (focused?.hasAttribute("aria-current") && menuRef.current?.contains(focused)) {
+        button.focus({ preventScroll: true })
+      }
+      button.scrollIntoView({ block: "nearest" })
     },
     [selectedPath],
   )
 
   return (
-    <SidebarMenu>
+    <SidebarMenu ref={menuRef}>
       {rows.map((row) => {
         const isFile = row.kind === "file"
         const isSelected = isFile && row.path === selectedPath
@@ -75,13 +81,15 @@ export function SidebarFileTree<T>({
           isFile && row.data && renderFileAction ? renderFileAction(row.data) : null
 
         return (
-          <SidebarMenuItem key={row.path} ref={isSelected ? scrollRef : undefined}>
+          <SidebarMenuItem key={row.path}>
             <SidebarMenuButton
+              ref={isSelected ? selectedFileRef : undefined}
               type="button"
               size={density === "compact" ? "sm" : "default"}
               isActive={isSelected}
+              aria-current={isFile ? isSelected : undefined}
               onClick={() => (isFile ? onSelectFile(row.path, row.data) : onToggleFolder(row.path))}
-              className="justify-start gap-2 rounded-md font-normal text-sidebar-foreground/86 transition-colors hover:bg-[var(--surface-sidebar-hover)] data-active:bg-[var(--surface-selected)] data-active:!font-normal data-active:text-sidebar-foreground"
+              className="justify-start gap-2 rounded-md font-normal text-sidebar-foreground/86 transition-colors hover:bg-[var(--surface-sidebar-hover)] data-active:bg-primary data-active:!font-normal data-active:text-sidebar-foreground"
               style={{
                 paddingLeft: `${2 + row.depth * indent}px`,
               }}
