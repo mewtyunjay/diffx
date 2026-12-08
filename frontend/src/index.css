@@ -135,6 +135,7 @@
   --surface-sidebar-panel: color-mix(in oklab, var(--sidebar) 95%, transparent);
   --surface-sidebar-field: color-mix(in oklab, var(--sidebar) 32%, transparent);
   --surface-sidebar-hover: color-mix(in oklab, var(--sidebar-accent) 36%, transparent);
+  --surface-sidebar-selected: color-mix(in oklab, var(--primary) 40%, transparent);
   --surface-sidebar-accent: color-mix(in oklab, var(--sidebar-accent) 60%, transparent);
   --surface-sidebar-elevated: var(--sidebar);
   --border-subtle: color-mix(in oklab, var(--border) 50%, transparent);
@@ -221,6 +222,7 @@ body {
     "JetBrains Mono", "SFMono-Regular", "SF Mono", "Cascadia Code", "Roboto Mono", monospace;
   --font-mono: var(--font-mono-override, var(--font-mono-base));
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-surface-sidebar-selected: var(--surface-sidebar-selected);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-accent: var(--sidebar-accent);

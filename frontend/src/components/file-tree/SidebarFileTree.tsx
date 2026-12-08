@@ -89,7 +89,7 @@ export function SidebarFileTree<T>({
               isActive={isSelected}
               aria-current={isFile ? isSelected : undefined}
               onClick={() => (isFile ? onSelectFile(row.path, row.data) : onToggleFolder(row.path))}
-              className="justify-start gap-2 rounded-md font-normal text-sidebar-foreground/86 transition-colors hover:bg-[var(--surface-sidebar-hover)] data-active:bg-primary data-active:!font-normal data-active:text-sidebar-foreground"
+              className="justify-start gap-2 rounded-md font-normal text-sidebar-foreground/86 transition-colors hover:bg-[var(--surface-sidebar-hover)] data-active:bg-surface-sidebar-selected data-active:hover:bg-surface-sidebar-selected data-active:!font-normal data-active:text-sidebar-foreground"
               style={{
                 paddingLeft: `${2 + row.depth * indent}px`,
               }}
